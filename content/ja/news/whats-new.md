@@ -8,6 +8,14 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-11-30 · 前日のアップデート
+
+- **[Amazon S3 Files が VPC 外部のエージェントからのマウントをサポート](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-files-mount-agents-outside-vpc/)** — Amazon S3 Files のファイルシステムを、VPC 設定なしで Amazon Bedrock AgentCore Runtime や AWS Lambda MicroVM 上で動作するエージェントから直接マウントできるようになりました。これにより、エージェント向け共有ファイルストレージのセットアップが大幅に簡素化されます。
+- **[AWS、エッジでの Amazon EC2 のゲーテッドプレビューを発表](https://aws.amazon.com/about-aws/whats-new/2026/11/announces-amazon-ec2-at-the-edge-preview/)** — AWS ネットワークのエッジロケーションで仮想エッジネットワークと M8iden-edge インスタンスを実行できる Amazon EC2 at the edge のゲーテッドプレビューが発表されました。コンテンツ配信やリアルタイム通信、テルコ/5G 仮想機能など、ネットワーク集約型ワークロードに対してルーティング制御とパケット性能を提供します。
+- **[Amazon VPC SSE Connect が AWS ネットワークへのセキュアなアクセスを簡素化](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-vpc-sse-connect-ga/)** — Amazon VPC SSE Connect は、AWS Transit Gateway および AWS Cloud WAN 上に構築されたネットワークに対して、好みの SSE (Security Service Edge) プロバイダーのサービスを通じてネットワークアクセス制御とセキュリティを組み込む新機能です。既存のネットワーク設計を変更することなく、数クリックでセキュアなアクセス管理を統合できます。
+- **[AWS Backup がオンプレミスおよびセルフマネージドワークロードの保護に対応](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-backup-on-premises-self-managed-workloads/)** — AWS Backup が Cohesity のデータ保護技術を活用し、オンプレミスの物理サーバー、NAS ファイル共有、VMware 仮想マシン、Oracle および Microsoft SQL Server データベースまで保護範囲を拡張しました。既存の AWS Backup ポリシー、ボールト、セキュリティ制御をそのまま使用して、AWS とオンプレミスのワークロードを一元管理できます。
+- **[Amazon EC2 High Memory U8inh インスタンスの提供開始](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ec2-high-memory-u8inh-instances/)** — Amazon EC2 High Memory U8inh インスタンスが提供開始され、最大 2,064 vCPU と 48 TB のメモリを搭載し、Amazon EC2 インスタンスの中で最大のメモリ容量を誇ります。U7inh-32TB インスタンスと比較してネットワーキングおよび EBS 帯域幅が 50% 向上、EBS IOPS が 43% 増加しており、大規模な SAP HANA インメモリデータベース向けに最適化されています。
+
 ## 2026-11-27 · 前日のアップデート
 
 - **[Elastic Load Balancing for Envoy が一般提供開始](https://aws.amazon.com/about-aws/whats-new/2026/11/elastic-load-balancing-for-envoy-generally-available)** — AWS は、オープンソースの Envoy プロキシを実行する新しいロードバランサータイプ ELB for Envoy の一般提供を開始しました。AWS Nitro System によるハードウェア分離が施された専用の Amazon EC2 インスタンス上で動作し、Envoy のゼロデイ脆弱性の影響範囲をロードバランサー内に封じ込めるとともに、CVE の監視やセキュリティパッチ適用を AWS が自動的に管理します。

@@ -8,6 +8,14 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-11-30 · 전일 업데이트
+
+- **[Amazon S3 Files, VPC 외부 에이전트에서의 마운트 지원](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-files-mount-agents-outside-vpc/)** — Amazon S3 Files 파일 시스템을 VPC 구성 없이 Amazon Bedrock AgentCore Runtime 또는 AWS Lambda MicroVM에서 실행되는 에이전트에서 직접 마운트할 수 있게 되었습니다. 이를 통해 에이전트용 공유 파일 스토리지 설정이 간소화되고 VPC 액세스 구성 없이도 S3 데이터를 파일로 활용할 수 있습니다.
+- **[AWS, 엣지에서의 Amazon EC2 게이티드 프리뷰 발표](https://aws.amazon.com/about-aws/whats-new/2026/11/announces-amazon-ec2-at-the-edge-preview/)** — AWS 네트워크 엣지 위치에서 가상 엣지 네트워크와 M8iden-edge 인스턴스를 실행할 수 있는 Amazon EC2 at the edge의 게이티드 프리뷰가 발표되었습니다. 이를 통해 콘텐츠 전송, 실시간 통신, 네트워크 보안, 텔코/5G 가상 기능 등 네트워크 집약적 워크로드에서 라우팅 제어와 패킷 성능을 자체 관리 코로케이션 시설 없이 구현할 수 있습니다.
+- **[Amazon VPC SSE Connect, AWS 네트워크의 보안 액세스 간소화](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-vpc-sse-connect-ga/)** — Amazon VPC SSE Connect는 AWS Transit Gateway 및 AWS Cloud WAN 기반 네트워크에서 선호하는 SSE(Security Service Edge) 공급자의 서비스를 통해 네트워크 액세스 제어와 보안을 내장하는 새로운 기능입니다. 기존 네트워크 패브릭을 재설계하지 않고도 몇 번의 클릭만으로 보안 액세스 관리를 통합할 수 있습니다.
+- **[AWS Backup, 온프레미스 및 자체 관리 워크로드 보호 지원 확대](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-backup-on-premises-self-managed-workloads/)** — AWS Backup이 Cohesity 데이터 보호 기술을 활용하여 온프레미스 물리 서버, NAS 파일 공유, VMware 가상 머신, Oracle 및 Microsoft SQL Server 데이터베이스까지 보호 범위를 확장했습니다. 기존 AWS 백업 정책, 볼트, 보안 제어를 그대로 사용하여 AWS와 온프레미스 워크로드를 단일 백업 전략으로 통합 관리할 수 있습니다.
+- **[Amazon EC2 High Memory U8inh 인스턴스 출시](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ec2-high-memory-u8inh-instances/)** — Amazon EC2 High Memory U8inh 인스턴스가 출시되어 최대 2,064 vCPU와 48TB 메모리를 제공하며, 이는 Amazon EC2 인스턴스 중 최대 메모리 용량입니다. U7inh-32TB 인스턴스 대비 네트워킹 및 EBS 대역폭이 50% 향상되고 EBS IOPS가 43% 증가하여 대규모 SAP HANA 인메모리 데이터베이스 워크로드에 최적화되어 있습니다.
+
 ## 2026-11-27 · 전일 업데이트
 
 - **[Elastic Load Balancing for Envoy 정식 출시](https://aws.amazon.com/about-aws/whats-new/2026/11/elastic-load-balancing-for-envoy-generally-available)** — AWS가 오픈소스 Envoy 프록시를 기반으로 하는 새로운 로드 밸런서 유형인 ELB for Envoy를 정식 출시했습니다. AWS Nitro System의 하드웨어 격리가 적용된 전용 Amazon EC2 인스턴스에서 실행되어 Envoy의 제로데이 취약점 장애 반경을 로드 밸런서 내로 제한하며, CVE 모니터링 및 보안 패치를 AWS가 자동으로 관리합니다.
