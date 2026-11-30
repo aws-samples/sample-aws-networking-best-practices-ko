@@ -23,12 +23,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  news-deploy:
+  news:
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    # AWS 키가 github-pages environment secret으로 등록돼 있어 빌드 job도 environment가 필요하다.
+    environment: github-pages
     steps:
       - uses: actions/checkout@v4
 
@@ -69,8 +68,18 @@ jobs:
         run: mkdocs build --strict
 
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: site
+
+  # 배포를 별도 job으로 분리한다. 같은 job에서 upload 직후 deploy를 호출하면
+  # artifact 목록 API 반영 지연으로 "No artifacts named github-pages" 실패가 간헐적으로 난다.
+  deploy:
+    needs: news
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
