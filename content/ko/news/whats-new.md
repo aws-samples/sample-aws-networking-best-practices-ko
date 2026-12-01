@@ -8,6 +8,14 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-01 · 전일 업데이트
+
+- **[AWS Interconnect - last mile, AT&T와 함께 정식 출시](https://aws.amazon.com/about-aws/whats-new/2026/11/interconnect-last-mile-ga-att/)** — AWS Interconnect - last mile이 AT&T 네트워크를 통해 정식 출시되어, 데이터 센터·지사·코로케이션 시설을 AWS에 관리형 프라이빗 연결로 이을 수 있습니다. 기본적으로 물리적으로 분리된 두 위치에 4개의 이중화 링크가 프로비저닝되며, Direct Connect 포트까지 99.99% 가용성 SLA와 무중단 유지보수를 보장합니다.
+- **[AgentCore 하네스의 외부 도구 통합 간소화 기능, 프리뷰로 제공](https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-connections-preview/)** — Amazon Bedrock AgentCore가 외부 도구를 AgentCore 하네스 에이전트에 연결하는 간소화된 콘솔 경험을 프리뷰로 제공합니다. 관리자가 도구를 한 번 설정하고 허용 작업을 승인하면, 개발자는 자격 증명이나 Gateway 리소스를 직접 다루지 않고도 에이전트에 도구를 연결할 수 있습니다.
+- **[Amazon EC2 M9i 인스턴스 프리뷰 발표](https://aws.amazon.com/about-aws/whats-new/2026/11/ec2-m9i-instances-preview/)** — Intel 차세대 Xeon 프로세서(코드명 Diamond Rapids)를 탑재한 Amazon EC2 M9i 인스턴스가 프리뷰로 출시되었습니다. M8i 대비 컴퓨팅 성능이 최대 47% 향상되었으며, 네트워킹 및 Amazon EBS 대역폭도 증가해 웹 애플리케이션, Java 워크로드, CPU 기반 추론 등 다양한 용도에 활용할 수 있습니다.
+- **[Amazon Bedrock AgentCore 런타임, x86 아키텍처 지원 추가](https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-runtime-x86-support/)** — Amazon Bedrock AgentCore 런타임 v2가 x86(x86_64) 아키텍처를 지원하여, 기존에 ARM64만 지원하던 제약이 해소되었습니다. x86 네이티브 라이브러리나 벤더 바이너리에 의존하는 에이전트를 크로스 컴파일 없이 그대로 배포할 수 있으며, 동일한 하드웨어 격리 microVM 세션과 일관된 콜드 스타트 시간이 유지됩니다.
+- **[Amazon EC2 컴퓨팅 최적화 C9a 인스턴스 프리뷰 발표](https://aws.amazon.com/about-aws/whats-new/2026/11/ec2-c9a-instances-preview/)** — 6세대 AMD EPYC 프로세서를 탑재한 Amazon EC2 C9a 인스턴스가 프리뷰로 출시되었습니다. C8a 대비 컴퓨팅 성능이 최대 20% 향상되고 네트워킹 및 Amazon EBS 대역폭도 증가하였으며, 비디오 인코딩과 CPU 기반 AI 추론 워크로드에서 특히 높은 성능 향상을 제공합니다.
+
 ## 2026-11-30 · 전일 업데이트
 
 - **[Amazon S3 Files, VPC 외부 에이전트에서의 마운트 지원](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-files-mount-agents-outside-vpc/)** — Amazon S3 Files 파일 시스템을 VPC 구성 없이 Amazon Bedrock AgentCore Runtime 또는 AWS Lambda MicroVM에서 실행되는 에이전트에서 직접 마운트할 수 있게 되었습니다. 이를 통해 에이전트용 공유 파일 스토리지 설정이 간소화되고 VPC 액세스 구성 없이도 S3 데이터를 파일로 활용할 수 있습니다.

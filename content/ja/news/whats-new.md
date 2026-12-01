@@ -8,6 +8,14 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-01 · 前日のアップデート
+
+- **[AWS Interconnect - last mile が AT&T との連携で一般提供開始](https://aws.amazon.com/about-aws/whats-new/2026/11/interconnect-last-mile-ga-att/)** — AWS Interconnect - last mile が AT&T のネットワークを通じて一般提供 (GA) となり、データセンター・支社・コロケーション施設を AWS にマネージドかつプライベートな接続で繋げられるようになりました。各接続はデフォルトで物理的に分離された 2 拠点に 4 つの冗長リンクがプロビジョニングされ、Direct Connect ポートまで 99.99% の可用性 SLA とゼロダウンタイムメンテナンスが保証されます。
+- **[AgentCore ハーネス向け外部ツール統合の簡素化機能がプレビューで提供開始](https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-connections-preview/)** — Amazon Bedrock AgentCore が、外部ツールを AgentCore ハーネスエージェントに接続するための簡素化されたコンソール体験をプレビューで提供開始しました。管理者がツールを一度設定して許可アクションを承認すれば、開発者は認証情報や Gateway リソースを直接管理することなくエージェントにツールを接続できます。
+- **[Amazon EC2 M9i インスタンスのプレビュー発表](https://aws.amazon.com/about-aws/whats-new/2026/11/ec2-m9i-instances-preview/)** — Intel 次世代 Xeon プロセッサ (コードネーム Diamond Rapids) を搭載した Amazon EC2 M9i インスタンスがプレビューで利用可能になりました。M8i インスタンスと比較してコンピューティング性能が最大 47% 向上し、ネットワーキングおよび Amazon EBS 帯域幅も増加しており、Web アプリケーションや Java ワークロード、CPU ベースの推論など幅広い用途に対応します。
+- **[Amazon Bedrock AgentCore ランタイムが x86 アーキテクチャをサポート](https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-runtime-x86-support/)** — Amazon Bedrock AgentCore ランタイム v2 が x86 (x86_64) アーキテクチャをサポートし、これまで ARM64 のみだった制約が解消されました。x86 ネイティブのライブラリやベンダーバイナリに依存するエージェントをクロスコンパイルなしにそのままデプロイでき、他の Runtime v2 エージェントと同様のハードウェア分離 microVM セッションと一貫したコールドスタート時間が維持されます。
+- **[Amazon EC2 コンピューティング最適化 C9a インスタンスのプレビュー発表](https://aws.amazon.com/about-aws/whats-new/2026/11/ec2-c9a-instances-preview/)** — 第 6 世代 AMD EPYC プロセッサを搭載した Amazon EC2 C9a インスタンスがプレビューで利用可能になりました。C8a インスタンスと比較してコンピューティング性能が最大 20% 向上し、ネットワーキングおよび Amazon EBS 帯域幅も増加しており、ビデオエンコーディングで最大 20%、CPU ベースの AI 推論で最大 37% の高速化を実現しています。
+
 ## 2026-11-30 · 前日のアップデート
 
 - **[Amazon S3 Files が VPC 外部のエージェントからのマウントをサポート](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-files-mount-agents-outside-vpc/)** — Amazon S3 Files のファイルシステムを、VPC 設定なしで Amazon Bedrock AgentCore Runtime や AWS Lambda MicroVM 上で動作するエージェントから直接マウントできるようになりました。これにより、エージェント向け共有ファイルストレージのセットアップが大幅に簡素化されます。
