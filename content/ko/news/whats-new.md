@@ -8,6 +8,16 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-02 · 전일 업데이트
+
+- **[Amazon Bedrock AgentCore 런타임, Strands Box 지원 발표](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-runtime-strands-box/)** — Amazon Bedrock AgentCore 런타임이 AI 에이전트를 격리하고 오픈소스 정책 언어 Dogwood로 동작을 제어하는 오픈소스 샌드박스 Strands Box를 지원합니다. AgentCore CLI를 통해 프로젝트 생성부터 로컬 테스트, 프로덕션 배포까지 몇 가지 명령으로 처리할 수 있으며, 각 세션은 계층적 격리 환경에서 실행됩니다.
+- **[Amazon Redshift Serverless, 설정 없이 약 2초 만에 SQL 실행 가능](https://aws.amazon.com/about-aws/whats-new/2026/12/redshift-serverless-express-configuration/)** — Amazon Redshift Serverless가 컴퓨팅 및 네트워킹 설정 없이 약 2초 만에 SQL을 실행할 수 있는 익스프레스 구성 환경을 제공합니다. 서비스 관리형 리전 엔드포인트를 통해 AWS Glue Data Catalog에 등록된 데이터, Amazon S3 Tables, Apache Iceberg 등 오픈 포맷 데이터를 쿼리할 수 있으며, 쿼리 실행 중에만 비용이 발생합니다.
+- **[DuckDB용 Amazon Redshift 익스텐션, 로컬 SQL에서 웨어하우스 규모 쿼리 지원](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-redshift-duckdb-extension/)** — Amazon Redshift가 로컬 DuckDB 세션에서 Amazon Redshift SQL을 실행할 수 있는 오픈소스 DuckDB 익스텐션을 출시했습니다. 쿼리 결과는 DuckDB 릴레이션으로 반환되어 로컬 Parquet·CSV 파일과 동일한 구문에서 조인할 수 있으며, 프로비저닝 클러스터와 Amazon Redshift Serverless 모두 지원합니다.
+- **[AWS Greenlight (프리뷰) 발표](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview)** — AWS가 에이전트의 동작 범위를 자동으로 제어하는 자동화 추론 서비스 AWS Greenlight 프리뷰를 발표했습니다. 규정·절차·전문가 지식에서 규칙을 자동으로 도출하고, 에이전트 추적에서 명시되지 않은 규칙을 추론하며, 승인된 도구와 네트워크 액세스만 허용하는 안전한 기본 설정으로 에이전트를 시작합니다.
+- **[Amazon EC2 P7-VeraRubin UltraServer 및 P7-Rubin 인스턴스 정식 출시](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-p7-verarubin-rubin-available/)** — AWS가 NVIDIA Vera Rubin NVL72로 가속되는 Amazon EC2 P7-VeraRubin UltraServer와 NVIDIA Rubin GPU 기반 P7-Rubin 인스턴스를 정식 출시했습니다. P7-VeraRubin UltraServer는 단일 NVLink 도메인에 72개의 NVIDIA Rubin GPU를 연결하여 P6e-GB300 UltraServer 대비 GPU 컴퓨팅 2.3배, GPU 메모리 대역폭 2.4배를 제공하며, AI 훈련 및 추론에서 Amazon EC2 최고 수준의 GPU 성능을 실현합니다.
+- **[스토리지 최적화 Amazon EC2 I9g 및 I9ge 인스턴스 출시](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-i9g-and-i9ge-instances/)** — AWS Graviton5 프로세서와 3세대 AWS Nitro SSD를 탑재한 스토리지 최적화 인스턴스 Amazon EC2 I9g 및 I9ge가 정식 출시되었습니다. I9g 인스턴스는 최대 45TB NVMe 스토리지와 이전 세대 대비 최대 100% 향상된 실시간 스토리지 성능을 제공하며, 주요 클라우드 공급자 중 스토리지 최적화 인스턴스 기준 최고의 실시간 스토리지 가격 대비 성능을 자랑합니다.
+- **[AWS Graviton5 기반 네트워크 최적화 Amazon EC2 C9gn 인스턴스 프리뷰 출시](https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-c9gn-instances-preview/)** — AWS Graviton5 프로세서를 탑재한 네트워크 최적화 Amazon EC2 C9gn 인스턴스가 프리뷰로 제공됩니다. C9gn 인스턴스는 차세대 AWS 네트워킹 기술인 AWS Nitro v7 카드를 최초로 탑재하여 네트워크 최적화 EC2 인스턴스 중 최고 수준인 최대 600 Gbps 네트워크 대역폭과 최대 50% 향상된 패킷 처리 성능을 제공합니다.
+
 ## 2026-12-01 · 전일 업데이트
 
 - **[AWS Interconnect - last mile, AT&T와 함께 정식 출시](https://aws.amazon.com/about-aws/whats-new/2026/11/interconnect-last-mile-ga-att/)** — AWS Interconnect - last mile이 AT&T 네트워크를 통해 정식 출시되어, 데이터 센터·지사·코로케이션 시설을 AWS에 관리형 프라이빗 연결로 이을 수 있습니다. 기본적으로 물리적으로 분리된 두 위치에 4개의 이중화 링크가 프로비저닝되며, Direct Connect 포트까지 99.99% 가용성 SLA와 무중단 유지보수를 보장합니다.
