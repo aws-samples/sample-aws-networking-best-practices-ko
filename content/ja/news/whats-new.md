@@ -8,6 +8,12 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-03 · 前日のアップデート
+
+- **[ネットワーク運用を簡素化する AWS Ops Agent のネットワーキング機能がプレビューで利用可能に](https://aws.amazon.com/about-aws/whats-new/2026/12/announcing-AWS-ops-agent-for-networking-preview/)** — AWS Ops Agent にネットワーキング専門機能がプレビューとして追加されました。自動化された推論を活用し、全アカウントおよびリージョンにわたる接続のトラブルシューティング、ネットワークセキュリティの強化、復元力の向上を支援します。
+- **[AWS Ops Agent がネットワーキング・AI・FinOps・アーキテクチャの専門機能を追加](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-adds-domain-expertise/)** — AWS Ops Agent（旧 AWS DevOps Agent）が、ネットワーキング、AI ワークロード運用、FinOps、Well-Architected 最適化の領域へ専門機能を拡張しました。ネットワーキング機能（プレビュー）では自動化された推論により、アカウント間・リージョン間の接続問題の診断や、誤設定されたファイアウォールの検出、復元力向上の提案が可能です。
+- **[AWS AI Factories が顧客のデータセンターで Anthropic および OpenAI モデルをサポート](https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/)** — AWS AI Factories が、顧客自身のデータセンターで Amazon Bedrock を通じて Anthropic の Claude モデルと OpenAI モデルの推論をサポートするようになりました。AI アクセラレーター、高性能ネットワーキング、コンピューティング、ストレージを組み合わせた完全マネージド型インフラにより、厳格なセキュリティ・規制・データ主権要件を持つワークロードに対応します。
+
 ## 2026-12-02 · 前日のアップデート
 
 - **[Amazon Bedrock AgentCore ランタイムが Strands Box をサポート](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-runtime-strands-box/)** — Amazon Bedrock AgentCore ランタイムが、AI エージェントを隔離しオープンソースのポリシー言語 Dogwood でアクションを制御するサンドボックス Strands Box をサポートしました。AgentCore CLI を使うことで、プロジェクトの作成からローカルテスト、プロダクションへのデプロイまで数コマンドで完結し、各セッションは階層的な隔離環境で実行されます。

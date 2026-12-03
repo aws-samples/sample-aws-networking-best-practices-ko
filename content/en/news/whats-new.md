@@ -8,6 +8,12 @@ Networking-related items from [AWS What's New](https://aws.amazon.com/new/), aut
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-03 · Daily update
+
+- **[Simplify your network operations with AWS Ops Agent for networking, now available in preview](https://aws.amazon.com/about-aws/whats-new/2026/12/announcing-AWS-ops-agent-for-networking-preview/)** — AWS Ops Agent now includes a networking specialist capability in preview, using automated reasoning to troubleshoot connectivity issues, strengthen network security, and improve resiliency across all accounts and Regions. It delivers accurate, verified answers at network scale faster than the previous individual API call approach.
+- **[AWS Ops Agent adds expertise for networking, AI, FinOps, and architecture](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-adds-domain-expertise/)** — AWS Ops Agent (formerly AWS DevOps Agent) expands its capabilities into networking, AI workload operations, FinOps, and Well-Architected optimization without requiring separate tools or setup. The networking feature (preview) uses automated reasoning to troubleshoot cross-account and cross-Region connectivity, detect misconfigured firewalls, and recommend resiliency improvements.
+- **[AWS AI Factories now bring Anthropic and OpenAI models to customers' own data centers](https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/)** — AWS AI Factories now support Claude models from Anthropic and OpenAI models via Amazon Bedrock, with inference running directly in customers' own data centers. The fully managed infrastructure combines AI accelerators, high-performance networking, compute, and storage to meet strict security, regulatory, and data sovereignty requirements.
+
 ## 2026-12-02 · Daily update
 
 - **[Amazon Bedrock AgentCore Runtime Now Supports Strands Box](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-runtime-strands-box/)** — Amazon Bedrock AgentCore runtime now supports Strands Box, an open-source sandbox that isolates AI agents and governs their actions using Dogwood, an open-source policy language. With the AgentCore CLI, developers can create, test locally, and deploy agent projects to AgentCore runtime in just a few commands, with each session running in layered isolation.
