@@ -8,6 +8,10 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-04 · 전일 업데이트
+
+- **[AWS Cloud WAN, Policy Dry Run 기능 지원 시작](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cloud-wan-policy-dry-run/)** — AWS Cloud WAN에서 코어 네트워크 정책 변경 사항을 실제 적용 전에 미리 검토할 수 있는 Policy Dry Run 기능이 출시되었습니다. 모든 세그먼트, 네트워크 기능 그룹, 엣지 위치별로 추가·삭제·변경될 경로를 사전에 확인해 잘못된 설정으로 인한 장애를 예방할 수 있습니다.
+
 ## 2026-12-03 · 전일 업데이트
 
 - **[네트워크 운영 간소화를 위한 AWS Ops Agent 네트워킹 전문 기능, 프리뷰 출시](https://aws.amazon.com/about-aws/whats-new/2026/12/announcing-AWS-ops-agent-for-networking-preview/)** — AWS Ops Agent에 네트워킹 전문 기능이 추가되어 프리뷰로 제공됩니다. 자동화된 추론을 활용해 계정 및 리전 전반의 연결 문제 해결, 네트워크 보안 강화, 복원력 개선을 지원하며 기존 개별 API 호출 방식보다 빠르고 정확한 답변을 제공합니다.

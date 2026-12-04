@@ -8,6 +8,10 @@ Networking-related items from [AWS What's New](https://aws.amazon.com/new/), aut
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-04 · Daily update
+
+- **[AWS Cloud WAN Now Supports Policy Dry Run](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cloud-wan-policy-dry-run/)** — AWS Cloud WAN has introduced Policy Dry Run, allowing network administrators to preview the impact of core network policy changes before they take effect. The feature compares routes produced by the new policy version against currently active routes across all segments, network function groups, and edge locations, marking each route as added, removed, or modified to help prevent misconfigurations and outages.
+
 ## 2026-12-03 · Daily update
 
 - **[Simplify your network operations with AWS Ops Agent for networking, now available in preview](https://aws.amazon.com/about-aws/whats-new/2026/12/announcing-AWS-ops-agent-for-networking-preview/)** — AWS Ops Agent now includes a networking specialist capability in preview, using automated reasoning to troubleshoot connectivity issues, strengthen network security, and improve resiliency across all accounts and Regions. It delivers accurate, verified answers at network scale faster than the previous individual API call approach.
