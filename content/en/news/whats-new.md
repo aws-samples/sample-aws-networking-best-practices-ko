@@ -8,6 +8,10 @@ Networking-related items from [AWS What's New](https://aws.amazon.com/new/), aut
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-05 · Daily update
+
+- **[AWS Interconnect - Last Mile is Now Generally Available with Megaport](https://aws.amazon.com/about-aws/whats-new/2026/12/interconnect-last-mile-ga-megaport/)** — AWS Interconnect - last mile is now generally available with Megaport, enabling connections from data centers, branch offices, or colocation facilities to AWS across Megaport's network of 1,200+ enabled data centers in 31 countries. Each connection is provisioned by default across two physically diverse locations with four redundant links, backed by a 99.99% availability SLA up to the Direct Connect port.
+
 ## 2026-12-04 · Daily update
 
 - **[AWS Cloud WAN Now Supports Policy Dry Run](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cloud-wan-policy-dry-run/)** — AWS Cloud WAN has introduced Policy Dry Run, allowing network administrators to preview the impact of core network policy changes before they take effect. The feature compares routes produced by the new policy version against currently active routes across all segments, network function groups, and edge locations, marking each route as added, removed, or modified to help prevent misconfigurations and outages.

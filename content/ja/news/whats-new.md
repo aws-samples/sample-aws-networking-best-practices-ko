@@ -8,6 +8,10 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-05 · 前日のアップデート
+
+- **[AWS Interconnect - last mile が Megaport との組み合わせで一般提供開始](https://aws.amazon.com/about-aws/whats-new/2026/12/interconnect-last-mile-ga-megaport/)** — AWS Interconnect - last mile が Megaport との組み合わせで一般提供開始となり、31 か国 1,200 か所以上のデータセンターからデータセンター・支社・コロケーション施設を AWS に接続できるようになりました。クロスコネクトの注文やルーター設定が不要で、物理的に分離された 2 拠点・4 つの冗長リンクでデフォルトプロビジョニングされ、Direct Connect ポートまで 99.99% の可用性 SLA が提供されます。
+
 ## 2026-12-04 · 前日のアップデート
 
 - **[AWS Cloud WAN が Policy Dry Run をサポート開始](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cloud-wan-policy-dry-run/)** — AWS Cloud WAN に Policy Dry Run 機能が追加され、コアネットワークポリシーの変更を本番適用前にプレビューできるようになりました。すべてのセグメント、ネットワーク機能グループ、エッジロケーションごとに追加・削除・変更されるルートを事前に確認でき、設定ミスによる障害を防ぐことができます。
