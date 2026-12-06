@@ -12,7 +12,7 @@ AWS를 외부 네트워크에 연결하는 것은 두 가지 별개의 과제를
 
 온프레미스 연결의 경우, [AWS Direct Connect](https://aws.amazon.com/directconnect/)는 전용 회선을 통해 프라이빗하고 예측 가능한 대역폭을 제공하며, 대부분의 프로덕션 하이브리드 배포의 기반이 됩니다. 네트워크 공급자가 지원하는 경우, [AWS Interconnect - 라스트 마일](https://aws.amazon.com/interconnect/lastmile/)은 해당 프라이빗 경로를 하나의 관리형 복원력 있는 연결로 프로비저닝합니다. [AWS Site-to-Site VPN](https://aws.amazon.com/vpn/site-to-site-vpn/)은 인터넷을 통한 암호화 연결을 제공하며, 프라이빗 회선이 필요하지 않거나 레이어 3 암호화를 위해 Direct Connect를 보완하는 용도로 유용합니다. **SD-WAN 통합**은 Transit Gateway Connect 또는 AWS Cloud WAN Connect 어태치먼트를 사용하여 서드파티 SD-WAN 오버레이를 AWS 네트워크 플레인에 통합합니다.
 
-멀티 클라우드의 경우, 먼저 애플리케이션 및 데이터 배치를 통해 불필요한 클라우드 간 트래픽 이동을 줄이세요. 반드시 경계를 넘어야 하는 트래픽에는 [AWS Interconnect](https://docs.aws.amazon.com/interconnect/latest/userguide/what-is-interconnect.html)가 권장 옵션입니다. 이는 코로케이션에서의 크로스 커넥트, 파트너 조율, 또는 수동 라우터 구성 없이 AWS VPC와 다른 클라우드 공급자 네트워크 간에 직접적인 프라이빗 연결을 생성하는 관리형 서비스입니다. 기존 대안(파트너 기반 Direct Connect 크로스 커넥트 또는 클라우드 간 Site-to-Site VPN)은 AWS Interconnect가 아직 다른 클라우드를 지원하지 않는 경우에도 유효하지만, 운영 오버헤드가 더 큽니다. 리전 쌍 간격만의 문제라면 일반적으로 각 클라우드 내부를 확장하는 방식으로 해결하는 것이 낫습니다.
+멀티 클라우드의 경우, 먼저 애플리케이션 및 데이터 배치를 통해 불필요한 클라우드 간 트래픽 이동을 줄이세요. 반드시 경계를 넘어야 하는 트래픽에는 [AWS Interconnect](https://docs.aws.amazon.com/interconnect/latest/userguide/what-is-interconnect.html)가 권장 옵션입니다. 이는 코로케이션에서의 크로스 커넥트, 파트너 조율, 또는 수동 라우터 구성 없이 AWS VPC와 다른 클라우드 공급자 네트워크 간에 직접적인 프라이빗 연결을 생성하는 관리형 서비스입니다. 기존 대안(파트너 기반 Direct Connect 크로스 커넥트 또는 클라우드 간 Site-to-Site VPN)은 AWS Interconnect가 아직 다른 클라우드를 지원하지 않는 경우에도 유효하지만, 운영 오버헤드가 더 큽니다. 리전 쌍 간격만의 문제라면 일반적으로 각 클라우드 내부에서 확장하는 방식으로 해결하는 것이 낫습니다.
 
 대부분의 조직은 이러한 서비스를 동시에 두 개 이상 사용합니다. 목표는 각 서비스가 가장 큰 가치를 제공하는 곳에 활용하는 것입니다. 이러한 서비스를 결합한 권장 아키텍처는 이 페이지 하단의 [하이브리드 및 멀티 클라우드 스택 구축](#building-your-hybrid-and-multi-cloud-stack)을 참조하세요.
 
@@ -46,7 +46,7 @@ AWS를 외부 네트워크에 연결하는 것은 두 가지 별개의 과제를
 
     ---
 
-    AWS 리전을 거치지 않고 AWS 글로벌 백본을 통해 두 Direct Connect 위치 간에 트래픽을 라우팅합니다. 해당 경로가 WAN보다 짧거나 더 안정적인 경우, AWS 네트워크를 통해 온프레미스 사이트 간을 연결하는 데 유용합니다.
+    AWS 리전을 거치지 않고 AWS 글로벌 백본을 통해 두 Direct Connect 위치 간에 트래픽을 라우팅합니다. WAN보다 해당 경로가 더 짧거나 안정적인 경우, AWS 네트워크를 통해 온프레미스 사이트 간을 연결하는 데 유용합니다.
 
 *   :material-shield-check: **MACsec 암호화**
 
@@ -58,27 +58,27 @@ AWS를 외부 네트워크에 연결하는 것은 두 가지 별개의 과제를
 
     ---
 
-    프라이빗, Transit, 퍼블릭 VIF 모두 IPv4 및 IPv6 BGP 세션을 지원합니다. 듀얼 스택은 VIF별로 구성되므로 동일한 물리적 연결에서 IPv4와 IPv6를 함께 운영할 수 있습니다.
+    프라이빗, Transit, 퍼블릭 VIF 모두 IPv4 및 IPv6 BGP 세션을 지원합니다. 듀얼 스택은 VIF별로 구성되므로 동일한 물리적 연결에서 IPv4와 IPv6를 함께 실행할 수 있습니다.
 
 </div>
 
 ### AWS Direct Connect 모범 사례 {#aws-direct-connect-best-practices}
 
-#### 위치 및 디바이스 전반에 걸쳐 복원력 설계 {#design-resiliency-across-locations-and-devices}
+#### 위치 및 디바이스 전반에 걸친 복원력 설계 {#design-resiliency-across-locations-and-devices}
 
 네트워크가 견뎌야 할 장애 시나리오를 먼저 정의한 후, 이를 충족하는 AWS Direct Connect 복원력 툴킷 모델과 물리적 경로를 선택하세요. 최대 복원력은 중요한 프로덕션 트래픽의 기본값이며, 남은 연결이 워크로드의 가용성 및 용량 요건을 충족하는 경우 높은 복원력도 합리적인 선택입니다. 워크로드가 해당 위치 손실을 허용할 수 있는 경우에만 단일 위치를 사용하세요.
 
 | 결정 사항 | 권장 사항 | 이유 |
 | --- | --- | --- |
-| **위치 및 디바이스** | 독립적인 연결을 둘 이상의 Direct Connect 위치에 있는 별도의 AWS 디바이스에 배치하고, 온프레미스의 별도 라우터에서 종료하며, 하나의 공급자가 두 경로 모두에 영향을 줄 수 있는 경우 통신사 다양성을 추가하세요 | 한 위치 또는 한 디바이스의 연결은 동일한 장애를 공유합니다 |
+| **위치 및 디바이스** | 독립적인 연결을 둘 이상의 Direct Connect 위치에 있는 별도의 AWS 디바이스에 배치하고, 온프레미스의 별도 라우터에서 종료하며, 하나의 공급자가 두 경로 모두에 영향을 줄 수 있는 경우 통신사 다양성을 추가하세요 | 동일한 위치 또는 동일한 디바이스의 연결은 동일한 장애를 공유합니다 |
 | **링크 집계 그룹** | LAG를 복원력 측면에서 하나의 연결로 취급하고, 가용성을 위해 디바이스 및 위치 전반에 걸쳐 별도의 연결 또는 LAG를 사용하세요. 남은 멤버가 과부하되기 전에 LAG가 철회되도록 최소 링크 수를 설정하세요 | 모든 멤버는 동일한 Direct Connect 엔드포인트에서 종료되며, 기본 최솟값 0은 용량 보호 기능을 제공하지 않습니다. LAG는 대역폭을 추가하지만 디바이스 또는 위치 다양성은 제공하지 않습니다 |
-| **감지 및 검증** | AWS는 자체 측에서 BFD를 활성화합니다. 온프레미스 라우터에서도 호환 가능한 BFD를 활성화하세요. BFD 없이는 경로 철회가 약 90초의 기본 [BGP 홀드 타이머](https://docs.aws.amazon.com/directconnect/latest/UserGuide/bgp-specific-settings.html)로 대체됩니다. 모든 멤버의 `ConnectionState`에 알람을 설정하고, 프로덕션 전 및 주요 라우팅 변경 후에 Direct Connect 장애 조치 테스트를 실행하세요 | 중복 경로는 장애가 감지되고, 경로가 수렴되며, 남은 경로가 트래픽을 전달할 때만 워크로드를 보호합니다 |
+| **감지 및 검증** | AWS는 자체 측에서 BFD를 활성화합니다. 온프레미스 라우터에서 호환 가능한 BFD를 활성화하세요. BFD 없이는 경로 철회가 약 90초의 기본 [BGP 홀드 타이머](https://docs.aws.amazon.com/directconnect/latest/UserGuide/bgp-specific-settings.html)로 대체됩니다. 모든 멤버의 `ConnectionState`에 알람을 설정하고, 프로덕션 전 및 주요 라우팅 변경 후에 Direct Connect 장애 조치 테스트를 실행하세요 | 중복 경로는 장애가 감지되고, 경로가 수렴되며, 남은 경로가 트래픽을 전달할 때만 워크로드를 보호합니다 |
 
 #### 네트워크 공급자가 지원하는 경우 AWS Interconnect - last mile 사용 {#use-aws-interconnect-last-mile-where-your-network-provider-supports-it}
 
 [AWS Interconnect - last mile](https://docs.aws.amazon.com/interconnect/latest/userguide/getting-started-lastmile.html)은 Direct Connect 최대 복원력 설계를 하나의 관리형 연결로 제공합니다. AWS와 네트워크 공급자가 두 사이트에 걸쳐 4개의 연결을 프로비저닝하고, BGP와 VLAN을 구성하며, Interconnect를 Direct Connect 게이트웨이에 직접 연결합니다. IPv4와 IPv6를 모두 지원합니다.
 
-사이트가 이미 [리전 가용성 문서](https://docs.aws.amazon.com/interconnect/latest/userguide/region-availability.html)에 나열된 지원 공급자와 지원 메트로에서 연결되어 있는 경우 last mile을 사용하세요. 그 외의 경우에는 Direct Connect를 사용하세요.
+[지역 가용성 문서](https://docs.aws.amazon.com/interconnect/latest/userguide/region-availability.html)에 나열된 대로, 사이트가 이미 지원되는 공급자를 통해 해당 메트로에 연결되어 있는 경우 last mile을 사용하세요. 그 외의 경우에는 Direct Connect를 사용하세요.
 
 설계의 세 가지 부분은 여전히 사용자의 책임입니다:
 
@@ -90,15 +90,15 @@ AWS를 외부 네트워크에 연결하는 것은 두 가지 별개의 과제를
 
 #### 장애 상태를 기준으로 용량 산정 {#size-capacity-for-the-failure-state}
 
-연결 크기를 선택하기 전에 워크로드 수요를 처리량으로 환산하세요. 영구 용량이 처리해야 하는 반복 트래픽과, 임시 용량이나 마이그레이션 도구가 정당화될 수 있는 일회성 대량 전송을 구분하세요. 하나의 대형 포트보다는 ECMP를 사용하는 여러 개의 독립적이고 동일한 용량의 연결을 선호하세요. 단일 포트는 하나의 용량 장애 지점으로 남는 반면, 불균등한 ECMP 경로는 더 작은 연결에 과부하를 줄 수 있습니다. ECMP 경로 전반에 걸쳐 일치하는 BGP 속성으로 동일한 프리픽스를 광고하세요.
+연결 크기를 선택하기 전에 워크로드 수요를 처리량으로 환산하세요. 영구 용량이 처리해야 하는 반복 트래픽과, 임시 용량이나 마이그레이션 도구가 정당화될 수 있는 일회성 대량 전송을 구분하세요. 더 큰 단일 포트보다는 ECMP를 사용하는 여러 개의 독립적이고 동일한 용량의 연결을 선호하세요. 단일 포트는 하나의 용량 장애 지점으로 남는 반면, 불균등한 ECMP 경로는 더 작은 연결에 과부하를 줄 수 있습니다. ECMP 경로 전반에 걸쳐 동일한 BGP 속성으로 동일한 프리픽스를 광고하세요.
 
 모든 경로가 사용 가능한 정상 상태의 사용률이 아닌, 설계가 견뎌야 하는 연결 또는 위치를 제거한 후의 네트워크를 기준으로 용량을 산정하세요. 두 개의 독립적인 장애를 포함해야 하는 경우, 남은 경로가 피크 트래픽을 처리할 수 있을 때까지 독립적인 디바이스, 연결 또는 위치를 추가하세요. 하나의 LAG 내의 추가 멤버는 공유 엔드포인트 손실에 대한 보호를 제공하지 않습니다.
 
-고정된 포트 속도 비율이 아닌, 필요한 장애 이후의 예상 사용률을 기준으로 [모니터링](../observability/service-monitoring.md) 경고 및 조치 임계값을 설정하세요. 공급자, 포트, 위치 납기 시간을 충족할 수 있도록 충분히 일찍 트래픽 증가를 검토하세요. 선호하는 시설에서 필요한 포트 용량을 제공할 수 없는 경우, 공급자 관리형 이더넷 또는 파장 서비스를 통해 다른 Direct Connect 위치에서 연결을 확장할 수 있습니다.
+고정된 포트 속도 비율이 아닌, 필요한 장애 이후의 예상 사용률을 기준으로 [모니터링](../observability/service-monitoring.md) 경고 및 조치 임계값을 설정하세요. 공급자, 포트, 위치 납기 시간을 충족할 수 있도록 충분히 일찍 트래픽 증가를 검토하세요. 원하는 시설에서 필요한 포트 용량을 제공할 수 없는 경우, 공급자 관리형 이더넷 또는 파장 서비스를 통해 다른 Direct Connect 위치에서 연결을 확장할 수 있습니다.
 
 #### 라우팅 도메인에 맞게 Direct Connect 게이트웨이 정렬 {#align-direct-connect-gateways-with-routing-domains}
 
-Direct Connect 게이트웨이는 데이터 경로 외부에 있는 전 세계에 분산된 BGP 경로 리플렉터 집합입니다. VIF가 리전별 게이트웨이나 리전별 VIF를 생성하지 않고도 리전 전반에 걸쳐 연결된 가상 프라이빗 게이트웨이, Transit Gateway 또는 AWS Cloud WAN 코어 네트워크에 도달할 수 있게 합니다. 따라서 여러 게이트웨이는 가용성 메커니즘이 아닙니다.
+Direct Connect 게이트웨이는 데이터 경로 외부에 있는 전 세계에 분산된 BGP 경로 리플렉터 집합입니다. 리전별 게이트웨이나 리전별 VIF를 생성하지 않고도 VIF가 리전 전반에 걸쳐 연결된 가상 프라이빗 게이트웨이, Transit Gateway 또는 AWS Cloud WAN 코어 네트워크에 도달할 수 있게 합니다. 따라서 여러 게이트웨이는 가용성 메커니즘이 아닙니다.
 
 연결이 라우팅 소유권과 프리픽스 정책을 공유하고, 결합된 VIF 할당 및 어태치먼트 수가 게이트웨이의 현재 [프리픽스 할당](https://docs.aws.amazon.com/directconnect/latest/UserGuide/prefix-controls.html) 및 [어태치먼트 할당량](https://docs.aws.amazon.com/directconnect/latest/UserGuide/limits.html) 범위에 맞는 경우 하나의 Direct Connect 게이트웨이를 사용하세요. 연결된 모든 VIF는 게이트웨이의 공유 프리픽스 풀의 일부를 소비합니다. 소유권, 프리픽스 정책 또는 용량 차원 중 하나라도 독립적인 경계가 필요한 경우 게이트웨이를 분리하세요.
 
@@ -110,7 +110,7 @@ Direct Connect는 각각 다른 사용 사례에 적합한 세 가지 VIF 유형
 * **특정 VPC에 대한 프라이빗 VIF**는 전용 경로가 정당화되는 워크로드에 적합합니다. 허브의 데이터 처리가 오버헤드를 추가하는 지속적인 고처리량 데이터 전송이나 지연 시간에 민감한 트래픽, 또는 워크로드가 어태치 포인트를 공유할 수 없는 컴플라이언스 사례가 해당됩니다.
 * **퍼블릭 VIF**는 Direct Connect 경로를 통해 AWS 퍼블릭 서비스 엔드포인트(예: Amazon S3 또는 Amazon DynamoDB)를 직접 사용하는 경우에 적합한 선택입니다.
 
-대부분의 프로덕션 환경은 세 가지를 모두 운영합니다. 하나 이상의 Transit VIF를 백본으로, 소수의 까다로운 워크로드에는 프라이빗 VIF를, AWS 퍼블릭 엔드포인트 트래픽이 상당한 경우(S3가 가장 일반적인 사용 사례)에는 퍼블릭 VIF를 사용합니다.
+대부분의 프로덕션 환경은 세 가지 모두를 실행합니다. 하나 이상의 Transit VIF를 백본으로, 소수의 까다로운 워크로드에는 프라이빗 VIF를, AWS 퍼블릭 엔드포인트 트래픽이 상당한 경우(S3가 가장 일반적인 사용 사례)에는 퍼블릭 VIF를 사용합니다.
 
 #### 여러 Direct Connect 경로에서 트래픽 엔지니어링을 위한 BGP 속성 사용 {#use-bgp-attributes-for-traffic-engineering-across-multiple-direct-connect-paths}
 
@@ -130,26 +130,26 @@ AWS Cloud WAN 배포의 경우, Cloud WAN [라우팅 정책](https://docs.aws.am
 
 * 자체 ASN으로 경로에 태그를 지정하세요. 위 표의 `7224:*` 커뮤니티는 Direct Connect에서 소비되며 Cloud WAN에 도달하지 않습니다.
 * 두 위치가 동일한 프리픽스를 광고하는 경우, 최적 경로의 커뮤니티만 Cloud WAN에 도달합니다.
-* 요약된 경로는 커뮤니티 없이 온프레미스로 돌아가므로, 태그를 매칭하는 온프레미스 정책은 매칭이 중단됩니다.
+* 요약된 경로는 커뮤니티 없이 온프레미스로 돌아가므로, 태그를 매칭하는 온프레미스 정책이 매칭을 중단합니다.
 
 VIF에서 [BGP 경로를 확인](https://docs.aws.amazon.com/directconnect/latest/UserGuide/bgp-route-visibility.html)하여 AWS 측에서 결과를 검증하세요. 수락된 경로에는 AWS가 각 프리픽스와 함께 실제로 수신한 커뮤니티가 표시됩니다.
 
-#### 전환 전 프리픽스 용량 계획 { #monitor-bgp-and-vif-metrics-and-verify-the-routes-themselves }
+#### 서비스 시작 전 프리픽스 용량 계획 { #monitor-bgp-and-vif-metrics-and-verify-the-routes-themselves }
 
 프리픽스 용량을 마이그레이션 후 추가하는 알람이 아닌 설계의 일부로 취급하세요:
 
-| 단계 | 모범 사례 |
+| 단계 | 실천 사항 |
 | --- | --- |
 | **요약** | 주소 계획이 허용하는 경우 모든 서브넷 대신 온프레미스에서 집계를 광고하세요. 연속적인 할당은 하이브리드 경로 전반에 걸쳐 BGP 및 라우팅 테이블 소비를 줄입니다 |
-| **할당** | 각 프라이빗 또는 Transit VIF는 각 주소 패밀리에 대한 기본 인바운드 할당으로 시작하며 VIF별 상한이 있습니다. 전용 연결에서 해당 할당은 연결 풀을 소비하며, Direct Connect 게이트웨이에 연결된 경우 공유 게이트웨이 풀도 소비합니다. 각 중복 VIF는 동일한 경로를 광고하더라도 자체 할당을 소비합니다. 현재 값은 [Direct Connect 할당량](https://docs.aws.amazon.com/directconnect/latest/UserGuide/limits.html)에서 확인하세요 |
+| **할당** | 각 프라이빗 또는 Transit VIF는 각 주소 패밀리에 대한 기본 인바운드 할당으로 시작하며 VIF별 상한이 있습니다. 전용 연결에서 해당 할당은 연결 풀을 소비하며, Direct Connect 게이트웨이에 연결된 경우 공유 게이트웨이 풀도 소비합니다. 각 중복 VIF는 동일한 경로를 광고하더라도 자체 할당을 소비합니다. [Direct Connect 할당량](https://docs.aws.amazon.com/directconnect/latest/UserGuide/limits.html)에서 현재 값을 확인하세요 |
 | **AWS 어태치먼트 매칭** | Transit Gateway 연결은 구성된 허용 프리픽스만 광고하며, 해당 목록에는 자체 할당량이 있습니다. [Cloud WAN 게이트웨이 어태치먼트](https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-cloud-wan.html)에는 허용 프리픽스 목록이 없습니다. 광고된 경로 할당량 및 Cloud WAN 라우팅 정책에 따라 연결된 세그먼트의 프리픽스를 광고합니다 |
-| **검증** | 전환 시 계획된, 할당된, 수락된, 광고된 프리픽스를 비교하세요. [BGP 경로 가시성](https://docs.aws.amazon.com/directconnect/latest/UserGuide/bgp-route-visibility.html)을 사용하여 경로를 검사하고, 사용량이 VIF 할당에 근접하면 [`VirtualInterfaceBgpPrefixesAccepted`](../observability/service-monitoring.md)에 알람을 설정하세요 |
+| **검증** | 서비스 시작 시 계획된, 할당된, 수락된, 광고된 프리픽스를 비교하세요. [BGP 경로 가시성](https://docs.aws.amazon.com/directconnect/latest/UserGuide/bgp-route-visibility.html)을 사용하여 경로를 검사하고, 사용량이 VIF 할당에 근접하면 [`VirtualInterfaceBgpPrefixesAccepted`](../observability/service-monitoring.md)에 알람을 설정하세요 |
 
 기본 VIF 할당은 단편화된 경로 집합보다 작을 수 있으며, 할당보다 많은 프리픽스를 광고하면 BGP 세션이 중단됩니다. 할당량 증가는 VIF별 상한에 의해 제한되며 다운스트림 라우팅 테이블 한도를 높이지 않습니다. 먼저 요약하고, 남은 경로에 대한 용량을 할당하세요.
 
 #### 처음부터 IPv6 계획 {#plan-ipv6-from-the-start}
 
-모든 VIF 유형은 IPv6 BGP 세션을 지원합니다. 현재 온프레미스 호스트가 IPv4 전용이더라도 처음부터 각 VIF에서 IPv4와 함께 IPv6를 구성하세요. AWS 측은 듀얼 스택을 지원하며, 어려운 부분은 온프레미스 전환입니다. AWS 측을 미리 준비해 두면 VIF 구성을 다시 열지 않고도 온프레미스 네트워크가 준비되었을 때 IPv6를 도입할 수 있습니다.
+모든 VIF 유형은 IPv6 BGP 세션을 지원합니다. 온프레미스 호스트가 현재 IPv4 전용이더라도 처음부터 각 VIF에서 IPv4와 함께 IPv6를 구성하세요. AWS 측은 듀얼 스택을 지원하며, 어려운 부분은 온프레미스 롤아웃입니다. AWS 측을 미리 준비해 두면 VIF 구성을 다시 열지 않고도 온프레미스 네트워크가 준비되었을 때 IPv6를 도입할 수 있습니다.
 
 ### AWS Direct Connect 사용 시기 {#when-to-use-aws-direct-connect}
 
@@ -157,21 +157,21 @@ VIF에서 [BGP 경로를 확인](https://docs.aws.amazon.com/directconnect/lates
 
 | 요건 | 권장 경로 | 이유 |
 | --- | --- | --- |
-| 공용 인터넷이 제공할 수 없는 예측 가능한 대역폭 또는 지연 시간 | **Direct Connect** | 전용 프라이빗 경로가 더 일관된 네트워크 성능을 제공합니다 |
+| 공용 인터넷이 제공하는 것 이상의 예측 가능한 대역폭 또는 지연 시간 | **Direct Connect** | 전용 프라이빗 경로가 더 일관된 네트워크 성능을 제공합니다 |
 | AWS에서의 지속적인 데이터 전송 | **Direct Connect** | 낮은 이그레스 가격이 연결 및 공급자 비용을 상쇄할 수 있습니다 |
 | 컴플라이언스상 트래픽이 공용 인터넷을 피해야 하는 경우 | **Direct Connect** | 트래픽이 프라이빗 연결 경로에 유지됩니다 |
-| 며칠 내에 연결이 필요한 경우 | **Site-to-Site VPN**, 또는 사이트가 이미 메트로의 지원 공급자와 연결된 경우 **AWS Interconnect - last mile** | Direct Connect는 공급자 조율과 물리적 프로비저닝이 필요합니다. Interconnect - last mile은 AWS와 공급자가 이미 프로비저닝한 용량을 사용합니다 |
+| 며칠 내에 연결이 필요한 경우 | **Site-to-Site VPN**, 또는 사이트가 이미 해당 메트로의 지원되는 공급자에 연결된 경우 **AWS Interconnect - last mile** | Direct Connect는 공급자 조율과 물리적 프로비저닝이 필요합니다. Interconnect - last mile은 AWS와 공급자가 이미 프로비저닝한 용량을 사용합니다 |
 | 트래픽이 소량이거나 단기간인 경우 | **Site-to-Site VPN** | 전용 연결은 워크로드가 정당화하지 않는 비용과 프로비저닝 작업을 추가합니다 |
 
-프로덕션 복원력을 위해 위치 전반에 걸쳐 독립적인 Direct Connect 연결을 사용하고, 하나의 통신사가 두 경로 모두에 영향을 줄 수 있는 경우 공급자 다양성을 추가하세요. Site-to-Site VPN은 빠른 시작 연결 또는 암호화 오버레이를 제공할 수 있지만, 복원력 있는 Direct Connect 연결을 대체하지는 않습니다.
+프로덕션 복원력을 위해 위치 전반에 걸쳐 독립적인 Direct Connect 연결을 사용하고, 하나의 통신사가 두 경로 모두에 영향을 줄 수 있는 경우 공급자 다양성을 추가하세요. Site-to-Site VPN은 빠른 시작 연결이나 암호화 오버레이를 제공할 수 있지만, 복원력 있는 Direct Connect 연결을 대체하지는 않습니다.
 
 ### AWS Direct Connect와 다른 하이브리드 네트워킹 서비스 결합 {#combining-aws-direct-connect-with-other-hybrid-networking-services}
 
 | 조합 | AWS Direct Connect 담당 | 다른 서비스 담당 |
 | --- | --- | --- |
-| **Direct Connect + Site-to-Site VPN** | AWS로의 프라이빗 경로 | MACsec을 사용할 수 없는 경우(예: 10 Gbps 미만의 호스팅 연결 또는 레이어 3 암호화가 필요한 컴플라이언스 기준) Direct Connect 위에 IPsec 오버레이 |
+| **Direct Connect + Site-to-Site VPN** | AWS로의 프라이빗 경로 | MACsec을 사용할 수 없는 경우(예: 10 Gbps 미만 호스팅 연결 또는 레이어 3 암호화가 필요한 컴플라이언스 기준) Direct Connect 위에 IPsec 오버레이 |
 | **Direct Connect + SD-WAN (TGW/Cloud WAN Connect를 통해)** | 온프레미스 SD-WAN 어플라이언스와 AWS 간의 기본 전송 | SD-WAN 솔루션이 제공하는 오버레이 |
-| **Direct Connect + AWS Interconnect - last mile** | Interconnect - last mile이 커버하지 않는 사이트 및 메트로를 위한 프라이빗 경로 | 지원 네트워크 공급자가 서비스하는 사이트를 위한 관리형 프라이빗 경로. 두 서비스 모두 동일한 Direct Connect 게이트웨이에 연결할 수 있습니다 |
+| **Direct Connect + AWS Interconnect - last mile** | Interconnect - last mile이 커버하지 않는 사이트 및 메트로를 위한 프라이빗 경로 | 지원되는 네트워크 공급자가 서비스하는 사이트를 위한 관리형 프라이빗 경로. 두 서비스 모두 동일한 Direct Connect 게이트웨이에 연결할 수 있습니다 |
 | **Direct Connect + AWS Interconnect - multicloud** | 온프레미스 하이브리드 경로 | AWS와 다른 공급자 간의 클라우드 간 경로. 두 서비스는 Direct Connect 게이트웨이를 공유할 수 있습니다 |
 | **Direct Connect + Route 53 Global Resolver (Cloud WAN을 통해)** | 온프레미스 DNS 쿼리를 AWS Cloud WAN으로 전달하는 프라이빗 경로 | 리전별 인바운드 엔드포인트 없이 온프레미스 클라이언트를 위한 DNS 필터링이 포함된 애니캐스트 멀티 리전 DNS 확인. 리졸버가 Direct Connect 인터페이스의 리전에서 실행되지 않으면 쿼리가 가장 가까운 리전 대신 동일 대륙의 모든 리졸버 리전에 분산되므로, Direct Connect 인터페이스가 종료되는 리전에서 리졸버를 실행하세요. [DNS 아키텍처](../foundation/dns.md#global-resolver-for-clients-outside-vpcs) 참조 |
 | **Direct Connect + Route 53 프라이빗 엔드포인트 상태 확인** | 상태 확인 소스 VPC에서 온프레미스 대상으로의 프라이빗 경로 | AWS와 온프레미스 엔드포인트 간 프라이빗 호스팅 영역 레코드의 상태 감지 및 DNS 장애 조치. 확인은 소스에서의 도달 가능성을 측정하므로, Direct Connect 장애 시 온프레미스 대상이 비정상으로 표시되어 여전히 도달할 수 있는 클라이언트가 장애 조치됩니다. [DNS 아키텍처](../foundation/dns.md#use-private-endpoint-health-checks-for-dns-failover-of-private-and-hybrid-endpoints) 참조 |
@@ -192,7 +192,7 @@ VIF에서 [BGP 경로를 확인](https://docs.aws.amazon.com/directconnect/lates
 
     ---
 
-    지원 네트워크 공급자를 통한 관리형 온프레미스 연결: 사전 요건, 어태치 포인트, 네트워크 계획 선택 사항.
+    지원되는 네트워크 공급자를 통한 관리형 온프레미스 연결: 사전 요건, 어태치 포인트, 네트워크 계획 선택 사항.
 
     [:octicons-arrow-right-24: 문서](https://docs.aws.amazon.com/interconnect/latest/userguide/getting-started-lastmile.html)
 
@@ -200,7 +200,7 @@ VIF에서 [BGP 경로를 확인](https://docs.aws.amazon.com/directconnect/lates
 
     ---
 
-    AWS의 권장 복원력 모델(개발, 높음, 최대)과 이를 구현하기 위한 안내 워크플로입니다.
+    AWS의 권장 복원력 모델(개발, 높음, 최대)과 이를 구현하기 위한 안내 워크플로우입니다.
 
     [:octicons-arrow-right-24: 문서](https://docs.aws.amazon.com/directconnect/latest/UserGuide/resilency_toolkit.html)
 
@@ -224,7 +224,7 @@ VIF에서 [BGP 경로를 확인](https://docs.aws.amazon.com/directconnect/lates
 
     ---
 
-    프로비저닝된 대역폭과 메트로 및 연결된 가장 먼 AWS 리전을 기반으로 한 가격 계층에 따른 시간당 요금이며, GB당 데이터 전송 요금은 없습니다. 공급자는 서비스 요금을 별도로 청구합니다.
+    프로비저닝된 대역폭과 메트로 및 연결된 가장 먼 AWS 리전을 기준으로 한 가격 계층에 따른 시간당 요금이며, GB당 데이터 전송 요금은 없습니다. 공급자는 서비스 요금을 별도로 청구합니다.
 
     [:octicons-arrow-right-24: 요금](https://aws.amazon.com/interconnect/lastmile/pricing/)
 
@@ -234,7 +234,7 @@ VIF에서 [BGP 경로를 확인](https://docs.aws.amazon.com/directconnect/lates
 
 [AWS Site-to-Site VPN](https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html)은 공용 인터넷을 통해 온프레미스 네트워크와 AWS 간에 암호화된 IPsec 연결을 제공합니다. 각 VPN 연결은 이중화를 위해 별도의 AWS 엔드포인트에서 종료되는 두 개의 IPsec 터널로 구성되며, 정적 라우팅과 BGP를 이용한 동적 라우팅을 모두 지원합니다. Site-to-Site VPN은 VPC에 연결된 가상 프라이빗 게이트웨이, Transit Gateway, 또는 AWS Cloud WAN 코어 네트워크에서 종료될 수 있습니다.
 
-Site-to-Site VPN은 하이브리드 연결을 구축하는 가장 빠른 방법입니다. 전용 회선이 필요하지 않은 사이트의 기본 경로로, 데이터 마이그레이션과 같이 단기간 연결이 필요한 경우에, 그리고 MACsec을 사용할 수 없고 레이어 3 암호화가 필요할 때 Direct Connect 위에 IPsec 오버레이로 일반적으로 활용됩니다.
+Site-to-Site VPN은 하이브리드 연결을 구축하는 가장 빠른 방법입니다. 프라이빗 회선이 필요하지 않은 사이트의 기본 경로로, 데이터 마이그레이션과 같이 단기간 연결이 필요한 경우에, 그리고 MACsec을 사용할 수 없고 레이어 3 암호화가 필요할 때 Direct Connect 위에 IPsec 오버레이로 일반적으로 활용됩니다.
 
 **주요 기능**:
 
@@ -246,23 +246,23 @@ Site-to-Site VPN은 하이브리드 연결을 구축하는 가장 빠른 방법�
 
     모든 VPN 연결은 별도의 가용 영역에 있는 엔드포인트에서 종료되는 두 개의 IPsec 터널을 제공합니다.
 
-*   :material-speedometer: **Standard 및 Large 터널 대역폭**
+*   :material-speedometer: **표준 및 대용량 터널 대역폭**
 
     ---
 
-    Standard 터널은 터널당 최대 1.25 Gbps를 제공합니다. Large 터널은 터널당 최대 5 Gbps를 제공하여 고처리량 워크로드에서 복잡한 ECMP 본딩이 필요 없습니다. Large 터널은 Transit Gateway VPN 및 AWS Cloud WAN VPN 어태치먼트에서 사용할 수 있습니다.
+    대용량 터널은 표준 터널보다 터널당 더 높은 처리량을 제공하므로, 고처리량 워크로드에서 복잡한 ECMP 본딩이 필요하지 않습니다. 현재 터널당 값은 [Site-to-Site VPN 할당량](https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-limits.html)을 참조하세요. 대용량 터널은 Transit Gateway VPN 및 AWS Cloud WAN VPN 어태치먼트에서 사용할 수 있습니다.
 
 *   :material-office-building-marker: **다수의 원격 사이트를 위한 VPN Concentrator**
 
     ---
 
-    다수의 저대역폭(100 Mbps 미만) VPN 연결을 단일 어태치먼트로 집계하는 Transit Gateway 어태치먼트로, Concentrator당 최대 100개 사이트와 5 Gbps 집계 대역폭을 지원합니다. AWS에서 여러 가상 Concentrator 어플라이언스를 관리해야 했던 수십 개의 지사(소매, 숙박, 의료)를 보유한 분산형 기업을 위해 설계되었습니다.
+    다수의 저대역폭 VPN 연결을 단일 어태치먼트로 집계하는 Transit Gateway 어태치먼트입니다. Concentrator당 사이트 수, 사이트당 대역폭, Concentrator당 집계 대역폭을 기준으로 크기를 조정하세요. 현재 값은 [VPN Concentrator 어태치먼트](https://docs.aws.amazon.com/vpc/latest/tgw/tgw-vpn-concentrator-attachments.html) 및 [Site-to-Site VPN 할당량](https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-limits.html)을 참조하세요. 이전에 AWS에서 여러 가상 Concentrator 어플라이언스를 관리해야 했던 수십 개의 지사(소매, 호스피탈리티, 헬스케어)를 보유한 분산형 기업을 위해 설계되었습니다.
 
-*   :material-rocket-launch: **Accelerated VPN**
+*   :material-rocket-launch: **가속 VPN**
 
     ---
 
-    VPN 트래픽을 AWS Global Accelerator 및 AWS 엣지 네트워크를 통해 라우팅하여 AWS 리전에서 멀리 떨어진 고객의 지터를 줄이고 처리량을 향상시킵니다. Transit Gateway VPN 연결에서 사용할 수 있습니다.
+    VPN 트래픽을 AWS Global Accelerator 및 AWS 엣지 네트워크를 통해 라우팅하여, AWS 리전에서 멀리 떨어진 고객의 지터를 줄이고 처리량을 향상시킵니다. Transit Gateway VPN 연결에서 사용할 수 있습니다.
 
 *   :material-router: **Direct Connect를 통한 프라이빗 IP VPN**
 
@@ -270,7 +270,7 @@ Site-to-Site VPN은 하이브리드 연결을 구축하는 가장 빠른 방법�
 
     공용 인터넷 대신 Direct Connect 연결을 통해 도달 가능한 프라이빗 IP 주소에서 VPN을 종료합니다. 터널 엔드포인트를 인터넷에 노출하지 않고 Direct Connect 회선 위에 IPsec 암호화를 원할 때 유용합니다.
 
-*   :material-network: **BGP를 통한 동적 라우팅**
+*   :material-network: **BGP를 이용한 동적 라우팅**
 
     ---
 
@@ -280,62 +280,63 @@ Site-to-Site VPN은 하이브리드 연결을 구축하는 가장 빠른 방법�
 
     ---
 
-    VPN 터널은 IPv4 또는 IPv6 내부 주소를 지원합니다. 듀얼 스택 통신을 위해서는 각 프로토콜에 대해 별도의 VPN 터널이 필요합니다.
+    VPN 연결은 터널 내부에서 IPv4 또는 IPv6 트래픽을 전달합니다. 듀얼 스택을 사용하려면 각 프로토콜에 대해 별도의 VPN 연결이 필요합니다.
 
 </div>
 
 ### AWS Site-to-Site VPN 모범 사례 {#aws-site-to-site-vpn-best-practices}
 
-#### 다양한 ISP 경로와 동적 라우팅을 사용하는 다중 VPN 연결 활용 {#use-multiple-vpn-connections-with-diverse-isp-paths-and-dynamic-routing}
+#### 다양한 ISP 경로와 동적 라우팅을 사용하는 여러 VPN 연결 활용 {#use-multiple-vpn-connections-with-diverse-isp-paths-and-dynamic-routing}
 
-모든 VPN 연결은 두 개의 IPsec 터널을 제공하지만, 두 터널 모두 동일한 연결 내의 AWS 엔드포인트에서 종료됩니다. 프로덕션 복원력을 위해 **두 개 이상의 VPN 연결**을 프로비저닝하고, 서로 다른 온프레미스 라우터에서 종료하며, 각 라우터가 **서로 다른 ISP**를 통해 AWS에 도달하도록 구성하여 단일 공급자 장애로 두 경로가 동시에 중단되지 않도록 합니다. 모든 터널에서 BGP를 사용하면 AWS가 경로를 자동으로 학습하고 장애 조치를 수행하며, 세션 상태를 통해 도달 가능성을 보고하고, BGP 속성으로 트래픽을 조정할 수 있습니다. 정적 라우팅은 이러한 기능을 모두 사용할 수 없으므로 프로덕션 환경에는 거의 적합하지 않습니다. 온프레미스 디바이스가 BGP를 지원하지 않는 경우, 우회 방법을 구축하기보다 디바이스를 교체하는 것이 올바른 해결책입니다.
+모든 VPN 연결은 두 개의 IPsec 터널을 제공하지만, 두 터널 모두 동일한 연결 내의 AWS 엔드포인트에서 종료됩니다. 프로덕션 복원력을 위해 **두 개 이상의 VPN 연결**을 프로비저닝하고, 서로 다른 온프레미스 라우터에서 종료하며, 각 라우터가 **서로 다른 ISP**를 통해 AWS에 도달하도록 구성하여 단일 공급자 장애로 두 경로가 동시에 중단되지 않도록 하세요. 모든 터널에서 BGP를 사용하면 AWS가 경로를 자동으로 학습하고 장애 조치를 수행하며, 세션 상태를 통해 도달 가능성을 보고하고, BGP 속성으로 트래픽을 조정할 수 있습니다. 정적 라우팅은 이러한 기능을 모두 사용할 수 없으므로 프로덕션 환경에 거의 적합하지 않습니다. 온프레미스 디바이스가 BGP를 지원하지 않는다면, 이를 우회하는 방법을 찾기보다 디바이스를 교체하는 것이 올바른 해결책입니다.
 
-#### 가상 프라이빗 게이트웨이가 아닌 Transit Gateway 또는 AWS Cloud WAN에서 VPN 종료 {#terminate-vpn-on-transit-gateway-or-aws-cloud-wan-not-virtual-private-gateways}
+#### VPN을 가상 프라이빗 게이트웨이가 아닌 Transit Gateway 또는 AWS Cloud WAN에서 종료 {#terminate-vpn-on-transit-gateway-or-aws-cloud-wan-not-virtual-private-gateways}
 
-가상 프라이빗 게이트웨이에 연결된 VPN은 정확히 하나의 VPC에만 도달합니다. Transit Gateway 또는 AWS Cloud WAN 코어 네트워크에 연결된 VPN은 허브가 라우팅하는 모든 VPC에 도달하며, 라우팅 테이블 또는 네트워크 정책을 통해 세분화가 적용됩니다. VPC가 두 개 이상인 환경에서는 Transit Gateway 또는 AWS Cloud WAN에서 VPN을 종료하십시오.
+가상 프라이빗 게이트웨이에 연결된 VPN은 정확히 하나의 VPC에만 도달합니다. Transit Gateway 또는 AWS Cloud WAN 코어 네트워크에 연결된 VPN은 허브가 라우팅하는 모든 VPC에 도달하며, 라우팅 테이블 또는 네트워크 정책을 통해 세분화가 적용됩니다. VPC가 두 개 이상인 환경에서는 Transit Gateway 또는 AWS Cloud WAN에서 VPN을 종료하세요.
 
-이를 통해 Large 터널(터널당 5 Gbps), Accelerated VPN, 다중 VPN 어태치먼트에 걸친 ECMP도 활성화할 수 있으며, 이 기능들은 가상 프라이빗 게이트웨이 VPN에서는 사용할 수 없습니다.
+이를 통해 표준 터널보다 터널당 더 많은 처리량을 제공하는 대용량 터널과 여러 VPN 어태치먼트에 걸친 ECMP를 사용할 수 있으며, 이 두 기능은 가상 프라이빗 게이트웨이 VPN에서는 사용할 수 없습니다. 가속 VPN도 Transit Gateway가 필요합니다. 현재 터널당 값은 [Site-to-Site VPN 할당량](https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-limits.html)을 참조하세요.
 
-#### 다수의 저대역폭 사이트에는 VPN Concentrator 활용 {#use-vpn-concentrator-for-many-low-bandwidth-sites}
+#### 사이트 프로필에 맞는 VPN 옵션 선택 {#match-the-vpn-option-to-the-site-profile}
 
-[VPN Concentrator](https://docs.aws.amazon.com/vpc/latest/tgw/tgw-vpn-concentrator-attachments.html)는 다수의 지사 사용 사례를 해결합니다. 즉, 사이트 수는 많지만 각 사이트의 대역폭 요구는 낮은 경우, 사이트별로 전용 VPN 연결을 프로비저닝하면 Transit Gateway 어태치먼트가 과도하게 늘어나고 워크로드에 맞지 않는 연결당 비용이 발생합니다. VPN Concentrator 어태치먼트는 최대 100개 사이트(각 100 Mbps 미만)를 단일 Transit Gateway 어태치먼트로 집계하며, Concentrator당 5 Gbps 집계 대역폭과 Transit Gateway당 최대 5개의 Concentrator를 지원합니다.
+표준 Site-to-Site VPN 연결은 대부분의 사이트에 적합합니다. 다음 두 가지 프로필은 다른 옵션이 필요합니다.
 
-저대역폭 프로파일에 해당하는 원격 사이트가 약 25개 이상인 경우(소매 체인, 호텔, 의료 지사, 분산형 현장 사무소) VPN Concentrator를 활용하십시오. Concentrator는 BGP 전용 라우팅을 실행하고 AZ 이중화 엔드포인트를 제공하므로, 운영 측면에서는 사이트별 연결을 개별 관리하는 대신 일관된 라우팅 정책과 보안 규칙이 모든 연결 사이트에 적용되는 하나의 어태치먼트처럼 보입니다. 사이트 수가 적거나 100 Mbps 이상이 필요한 사이트에는 표준 Site-to-Site VPN 연결을 사용하십시오.
-
-#### 원거리 사이트에는 Accelerated VPN 활용 {#use-accelerated-vpn-for-distant-sites}
-
-AWS 리전에서 멀리 떨어진 지사나 데이터 센터의 경우, Accelerated VPN은 공용 인터넷 대신 AWS Global Accelerator 엣지 네트워크를 통해 트래픽을 라우팅합니다. 지터 및 처리량 개선 효과는 지연 시간에 민감하거나 대역폭에 민감한 하이브리드 워크로드에서 의미 있으며, 연결별 토글로 활성화할 수 있습니다.
-
-Accelerated VPN은 AWS 리전이 사이트와 같은 대륙에 없거나 사이트와 리전 간의 인터넷 라우팅이 역사적으로 불안정한 경우에 가장 유용합니다.
+* **저대역폭 사이트가 많은 경우**: [VPN Concentrator](https://docs.aws.amazon.com/vpc/latest/tgw/tgw-vpn-concentrator-attachments.html)는 여러 사이트를 하나의 Transit Gateway 어태치먼트로 집계합니다. 이를 사용하지 않으면 각 사이트에 자체 연결과 어태치먼트가 필요하며, 둘 다 [시간당 요금이 부과](https://aws.amazon.com/vpn/pricing/)됩니다. BGP 전용 라우팅을 AZ 이중화 엔드포인트에서 실행하므로 라우팅 정책과 보안 규칙이 모든 사이트에 일관되게 적용됩니다. Concentrator당 사이트 수와 사이트당 대역폭을 기준으로 크기를 조정하세요([현재 값](https://docs.aws.amazon.com/vpc/latest/tgw/tgw-vpn-concentrator-attachments.html)). 사이트당 대역폭을 초과하는 사이트는 표준 연결을 사용해야 하며, 하나의 Concentrator 용량을 초과하는 규모는 여러 Concentrator가 필요합니다. 소매 체인, 호텔, 헬스케어 지사, 현장 사무소와 같이 이 프로필에 해당하는 약 25개 이상의 사이트부터 고려하세요. 소수의 사이트에는 표준 연결을 사용하세요.
+* **원거리 사이트**: [가속 VPN](https://docs.aws.amazon.com/vpn/latest/s2svpn/accelerated-vpn.html)은 공용 인터넷 대신 AWS Global Accelerator 엣지 네트워크를 통해 트래픽을 라우팅하여 지터를 줄이고 처리량을 향상시킵니다. 사이트가 리전과 다른 대륙에 있거나 인터넷 라우팅이 불안정한 경우에 가장 효과적입니다. 가속은 Transit Gateway에 연결된 연결에서만 사용할 수 있으며, 생성 후에는 활성화하거나 비활성화할 수 없으므로 연결을 생성할 때 결정해야 합니다. Direct Connect 퍼블릭 가상 인터페이스와 함께 사용할 수 없으며, 인증서 기반 인증을 사용하는 경우 고객 게이트웨이가 IKE 단편화를 지원해야 합니다.
 
 #### 처음부터 IPv6 계획 수립 {#plan-ipv6-from-the-start}
 
-VPN 터널은 IPv4 또는 IPv6 내부 주소를 지원하지만, 단일 터널은 하나의 프로토콜만 전달합니다. 두 프로토콜이 모두 필요한 경우, 동일한 연결 구성 내에서 IPv4용 터널 하나와 IPv6용 터널 하나를 생성하여 듀얼 스택을 프로비저닝하고, 대역폭 및 터널 수 계획에 이를 반영하십시오.
+Site-to-Site VPN 연결은 터널 내부에서 IPv4 또는 IPv6 트래픽 중 하나만 전달하므로, 듀얼 스택을 사용하려면 각 프로토콜에 대해 별도의 연결이 필요합니다. 연결 및 어태치먼트 계획 시 이를 고려하세요. 기존 연결에서는 IPv6를 활성화할 수 없고 교체만 가능하며, 가상 프라이빗 게이트웨이는 IPv6 트래픽을 전달하지 않으므로 연결을 생성하기 전에 결정하세요.
+
+#### IKEv2 터널에 포스트 양자 키 교환 추가 {#add-a-post-quantum-key-exchange-to-ikev2-tunnels}
+
+오늘 기록된 트래픽은 양자 컴퓨터가 터널 키를 도출하는 Diffie-Hellman 교환을 해독할 경우 나중에 복호화될 수 있습니다. 데이터를 수년간 기밀로 유지해야 하거나 정책상 포스트 양자 암호화가 필요한 경우, ML-KEM 방법만 허용하는 [추가 키 교환 라운드](https://docs.aws.amazon.com/vpn/latest/s2svpn/tunnel-configure.html)(RFC 9370)를 1단계와 2단계 모두에 추가하세요. 허용 방법은 35(ML-KEM-512), 36(ML-KEM-768), 37(ML-KEM-1024)입니다. 터널 키는 두 교환 모두에서 도출되므로 기존 Diffie-Hellman 교환은 그대로 유지됩니다. 기존 그룹도 허용하는 라운드는 그 중 하나를 협상할 수 있어 포스트 양자 보호가 추가되지 않습니다. 추가 비용이 없으며 IKEv2가 필요하므로, 고객 게이트웨이가 이를 지원하는 새 연결의 기본값으로 설정하세요. 라운드는 연결별로 구성되므로 듀얼 스택에서는 IPv6 연결에도 추가하세요. Direct Connect를 통한 VPN에서는 이 방법으로 IPsec 오버레이가 포스트 양자 암호화 기준을 충족할 수 있습니다.
+
+새 라운드는 기본적으로 `required`로 설정되며, 고객 게이트웨이가 협상할 수 없는 경우 터널 연결이 중단됩니다. ML-KEM을 지원하는 고객 게이트웨이를 사용하는 새 연결에서는 `required`로 유지하세요. 기존 터널에 라운드를 추가하려면 먼저 `optional`로 설정하세요. 이 경우 ML-KEM을 협상할 수 없는 디바이스도 오류 없이 Diffie-Hellman만으로 터널을 연결합니다. `GetActiveVpnTunnelStatus`로 두 터널 모두 라운드를 협상했는지 확인한 후 `required`로 전환하세요. 각 변경 시 터널이 최대 수 분간 중단되므로, 다른 터널로 트래픽이 흐르는 동안 한 번에 하나의 터널만 수정하세요.
 
 #### 터널 상태, BGP 세션 모니터링 및 Site-to-Site VPN 로그 활성화 {#monitor-tunnel-state-bgp-sessions-and-enable-site-to-site-vpn-logs}
 
-CloudWatch는 터널별로 `TunnelState`, `TunnelIpAddress`, BGP 세션 상태 지표를 게시합니다. 터널 상태 전환 및 BGP 세션 플랩 횟수에 대한 알람을 설정하십시오. 단일 터널 중단은 주기적으로 발생할 수 있습니다(AWS는 터널 엔드포인트에 대한 계획된 유지 관리를 수행합니다). 동일한 연결의 두 터널이 모두 몇 분 이상 중단되면 장애 상황입니다.
+CloudWatch는 터널별로 `TunnelState`, `TunnelIpAddress`, BGP 세션 상태 지표를 게시합니다. 터널 상태 전환 및 BGP 세션 플랩 횟수에 대한 알람을 설정하세요. 단일 터널 중단은 주기적으로 발생할 수 있습니다(AWS는 터널 엔드포인트에 대한 계획된 유지 관리를 수행합니다). 동일한 연결에서 두 터널이 모두 몇 분 이상 중단되면 장애 상황입니다.
 
-모든 연결에서 [Site-to-Site VPN 로그](https://docs.aws.amazon.com/vpn/latest/s2svpn/monitoring-logs.html)를 활성화하십시오. 이 로그는 IKE 협상, IPsec 터널 설정, 데드 피어 감지, BGP 라우팅 활동을 캡처하며, 협상 실패나 세션 플랩 문제를 해결하는 데 필요한 정보를 제공합니다. 로그 없이는 터널 설정 실패를 진단할 때 일반적으로 온프레미스 디바이스의 로그만 확인해야 하지만, 로그를 활성화하면 대화의 양쪽 내용을 한 곳에서 확인할 수 있습니다.
+모든 연결에서 [Site-to-Site VPN 로그](https://docs.aws.amazon.com/vpn/latest/s2svpn/monitoring-logs.html)를 활성화하세요. 이 로그는 IKE 협상, IPsec 터널 연결, 데드 피어 감지, BGP 라우팅 활동을 캡처하며, 실패한 협상이나 불안정한 세션을 문제 해결하는 데 필요한 정보를 제공합니다. 로그 없이는 연결되지 않는 터널을 진단하려면 일반적으로 온프레미스 디바이스의 로그만 확인해야 하지만, 로그를 활성화하면 대화의 양쪽이 한 곳에서 모두 보입니다.
 
 ### AWS Site-to-Site VPN 사용 시기 {#when-to-use-aws-site-to-site-vpn}
 
 Site-to-Site VPN은 다음 중 하나에 해당하는 경우에 적합합니다.
 
-* 지금 당장 하이브리드 연결이 필요하고 Direct Connect 프로비저닝에 시간이 더 걸리는 경우.
-* 사이트가 소규모이거나 원격지에 있어 Direct Connect 회선의 비용과 물리적 프로비저닝이 정당화되지 않는 경우.
-* MACsec을 사용할 수 없거나(10 Gbps 미만의 호스팅 연결) 컴플라이언스상 레이어 3 암호화가 필요하여 Direct Connect 위에 암호화된 오버레이가 필요한 경우.
-* 인터넷 기반 암호화 처리량으로 충분한 일회성 데이터 마이그레이션과 같이 연결이 단기간인 경우.
-* 개별적으로는 실용적인 수준 이상의 Direct Connect 회선이 필요한 다수의 소규모 지사를 연결하는 경우(대규모에서는 일반적으로 VPN Concentrator가 적합한 도구입니다).
+* 오늘 당장 하이브리드 연결이 필요하고 Direct Connect 프로비저닝에 더 많은 시간이 걸리는 경우
+* 사이트가 소규모이거나 원격지에 있어 Direct Connect 회선의 비용과 물리적 프로비저닝이 정당화되지 않는 경우
+* MACsec을 사용할 수 없거나(10Gbps 미만의 호스팅 연결) 컴플라이언스상 레이어 3 암호화가 필요하여 Direct Connect 위에 암호화된 오버레이가 필요한 경우
+* 인터넷 기반 암호화 처리량으로 충분한 일회성 데이터 마이그레이션과 같이 연결이 단기간인 경우
+* 실질적으로 더 많은 Direct Connect 회선이 필요한 다수의 소규모 지사를 연결하는 경우(대규모에서는 VPN Concentrator가 일반적으로 적합한 도구입니다)
 
-Site-to-Site VPN은 공용 인터넷이 보장할 수 없는 수준의 예측 가능한 지연 시간이 필요한 경우, 인터넷 이그레스 비용이 과도해질 정도의 대용량 데이터를 전송하는 경우, 또는 컴플라이언스상 암호화된 오버레이가 아닌 물리적 전용 회선이 명시적으로 요구되는 경우에는 **적합하지 않습니다**.
+Site-to-Site VPN은 공용 인터넷이 보장할 수 없는 예측 가능한 지연 시간이 필요한 경우, 인터넷 이그레스 비용이 과도해질 정도의 대용량 데이터를 전송하는 경우, 또는 컴플라이언스상 암호화된 오버레이가 아닌 프라이빗 물리적 회선이 명시적으로 요구되는 경우에는 **적합하지 않습니다**.
 
-### AWS Site-to-Site VPN과 다른 하이브리드 네트워킹 서비스의 조합 {#combining-aws-site-to-site-vpn-with-other-hybrid-networking-services}
+### AWS Site-to-Site VPN과 다른 하이브리드 네트워킹 서비스 결합 {#combining-aws-site-to-site-vpn-with-other-hybrid-networking-services}
 
 | 조합 | Site-to-Site VPN 역할 | 다른 서비스 역할 |
 | --- | --- | --- |
-| **VPN + AWS Direct Connect** | MACsec을 사용할 수 없거나 레이어 3 암호화가 필요할 때 Direct Connect 위에 IPsec 오버레이 제공 | AWS로의 프라이빗 경로 제공 |
-| **VPN + Route 53 프라이빗 엔드포인트 상태 확인** | 상태 확인 소스 VPC에서 온프레미스 대상까지의 암호화된 경로 제공 | AWS와 온프레미스 엔드포인트 간 프라이빗 호스팅 영역 레코드에 대한 상태 감지 및 DNS 장애 조치. 확인은 VPN을 통해 실행되므로 VPN 경로가 끊기면 대상이 실제로 정상이더라도 비정상으로 표시됩니다. 단일 터널 장애로 확인이 실패하지 않도록 동적 라우팅으로 두 터널을 모두 실행하십시오. 액세스 규칙은 [DNS 아키텍처](../foundation/dns.md#treat-the-network-path-from-the-source-as-part-of-the-check)를 참조하십시오. |
+| **VPN + AWS Direct Connect** | MACsec을 사용할 수 없거나 레이어 3 암호화가 필요할 때 Direct Connect 위의 IPsec 오버레이(포스트 양자 키 교환 포함, [IKEv2 터널에 포스트 양자 키 교환 추가](#add-a-post-quantum-key-exchange-to-ikev2-tunnels) 참조) | AWS로의 프라이빗 경로 |
+| **VPN + Route 53 프라이빗 엔드포인트 상태 확인** | 상태 확인 소스 VPC에서 온프레미스 대상까지의 암호화된 경로 | AWS와 온프레미스 엔드포인트 간 프라이빗 호스팅 영역 레코드에 대한 상태 감지 및 DNS 장애 조치. 확인은 VPN을 통해 실행되므로 VPN 경로가 끊기면 대상이 정상 상태여도 비정상으로 표시됩니다. 단일 터널 장애로 확인이 실패하지 않도록 동적 라우팅으로 두 터널을 모두 실행하세요. 액세스 규칙은 [DNS 아키텍처](../foundation/dns.md#treat-the-network-path-from-the-source-as-part-of-the-check)를 참조하세요. |
 
 ### 문서 {#documentation}
 
@@ -345,15 +346,15 @@ Site-to-Site VPN은 공용 인터넷이 보장할 수 없는 수준의 예측 �
 
     ---
 
-    터널 구성, BGP, Transit Gateway 및 AWS Cloud WAN 어태치먼트, Large 터널, Accelerated VPN을 다루는 전체 서비스 문서입니다.
+    터널 구성, BGP, Transit Gateway 및 AWS Cloud WAN 어태치먼트, 대용량 터널, 가속 VPN을 다루는 전체 서비스 문서입니다.
 
     [:octicons-arrow-right-24: 문서](https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html)
 
-*   :material-file-document-outline: **Accelerated VPN**
+*   :material-file-document-outline: **가속 VPN**
 
     ---
 
-    Accelerated VPN을 활성화하는 방법과 원거리 사이트의 처리량을 향상시키는 경우에 대한 설명입니다.
+    가속 VPN을 활성화하는 방법과 원거리 사이트의 처리량을 향상시키는 경우에 대한 설명입니다.
 
     [:octicons-arrow-right-24: 문서](https://docs.aws.amazon.com/vpn/latest/s2svpn/accelerated-vpn.html)
 
@@ -369,7 +370,7 @@ Site-to-Site VPN은 공용 인터넷이 보장할 수 없는 수준의 예측 �
 
     ---
 
-    AWS 네트워킹 및 콘텐츠 전송 블로그의 아키텍처 패턴, 기능 발표 및 구현 가이드입니다.
+    AWS 네트워킹 및 콘텐츠 전송 블로그의 아키텍처 패턴, 기능 발표, 구현 가이드입니다.
 
     [:octicons-arrow-right-24: 블로그 게시물](https://aws.amazon.com/blogs/networking-and-content-delivery/category/networking-content-delivery/aws-vpn/aws-site-to-site-vpn/)
 
@@ -377,7 +378,7 @@ Site-to-Site VPN은 공용 인터넷이 보장할 수 없는 수준의 예측 �
 
     ---
 
-    연결 시간당 요금과 데이터 전송 비용으로 구성되며, Standard 및 Large 터널과 Accelerated VPN에 대한 별도 요금이 적용됩니다.
+    연결 시간당 요금과 데이터 전송 요금으로 구성되며, 표준 터널과 대용량 터널, 가속 VPN에 대한 별도 요금이 있습니다.
 
     [:octicons-arrow-right-24: 요금](https://aws.amazon.com/vpn/pricing/)
 
@@ -387,7 +388,7 @@ Site-to-Site VPN은 공용 인터넷이 보장할 수 없는 수준의 예측 �
 
 이 섹션은 지사 및 데이터 센터 전반에 걸쳐 이미 SD-WAN을 운영 중인 조직을 위한 내용으로, AWS를 해당 오버레이의 정식 사이트로 참여시키고자 하는 경우를 다룹니다. SD-WAN 벤더는 오버레이 자체(경로 선택, WAN 최적화, 사이트 간 암호화, 오케스트레이션)를 담당하고, AWS는 오버레이를 AWS 네트워크 플레인으로 연결하는 접속 지점을 제공합니다.
 
-통합 메커니즘은 [AWS Transit Gateway](https://docs.aws.amazon.com/vpc/latest/tgw/tgw-connect.html) 또는 [AWS Cloud WAN](https://docs.aws.amazon.com/network-manager/latest/cloudwan/cloudwan-connect-attachment.html)의 **Connect 어태치먼트**입니다. Connect 어태치먼트는 여러 Connect 피어를 지원하며, 각 피어는 SD-WAN 어플라이언스와 AWS 간의 동적 라우팅을 위해 BGP를 사용합니다. BGP는 모든 SD-WAN 벤더가 지원하는 표준 컨트롤 플레인입니다. 터널 프로토콜, 언더레이, 지원되는 랜딩 서비스는 Transit Gateway와 AWS Cloud WAN 간에 차이가 있으며, 이러한 차이가 통합 설계 방향을 결정합니다. 이어지는 섹션에서 각각을 다룹니다.
+통합 메커니즘은 [AWS Transit Gateway](https://docs.aws.amazon.com/vpc/latest/tgw/tgw-connect.html) 또는 [AWS Cloud WAN](https://docs.aws.amazon.com/network-manager/latest/cloudwan/cloudwan-connect-attachment.html)의 **Connect 어태치먼트**입니다. Connect 어태치먼트는 여러 Connect 피어를 포함하며, 각 피어는 SD-WAN 어플라이언스와 AWS 간의 동적 라우팅을 위해 BGP를 사용합니다. BGP는 모든 SD-WAN 벤더가 지원하는 표준 컨트롤 플레인입니다. 터널 프로토콜, 언더레이, 지원되는 랜딩 서비스는 Transit Gateway와 AWS Cloud WAN 간에 차이가 있으며, 이러한 차이가 통합 설계 방향을 결정합니다. 이어지는 섹션에서 각각을 다룹니다.
 
 ![온프레미스 디바이스가 Transit VPC의 가상 SD-WAN 어플라이언스를 통해 Transit Gateway 또는 Cloud WAN에 연결되고, 이를 통해 워크로드 VPC로 라우팅되는 SD-WAN 통합 구성도](../assets/connectivity/sdwan-integration.png)
 /// caption
@@ -402,7 +403,7 @@ SD-WAN 통합 — [Drawio 소스](../assets/connectivity/sdwan-integration.drawi
 
     ---
 
-    두 서비스 모두 BGP를 사용하는 Connect 어태치먼트를 지원하지만, 지원하는 **터널 프로토콜**과 **언더레이**가 다릅니다. Transit Gateway Connect는 GRE만 지원하며 VPC 및 Direct Connect 언더레이를 모두 지원합니다. AWS Cloud WAN Connect는 GRE와 **터널리스 Connect**(캡슐화 오버헤드를 제거하는 고성능 옵션)를 지원하며, 언더레이는 반드시 VPC 어태치먼트여야 합니다. Direct Connect 게이트웨이는 지원되지 않습니다. 기존 AWS 네트워크 백본에 맞는 랜딩 서비스를 선택하세요.
+    두 서비스 모두 BGP를 사용하는 Connect 어태치먼트를 지원하지만, 지원하는 **터널 프로토콜**과 **언더레이**가 다릅니다. Transit Gateway Connect는 GRE만 지원하며 VPC 및 Direct Connect 언더레이를 모두 지원합니다. AWS Cloud WAN Connect는 GRE와 **터널리스 Connect**(캡슐화 오버헤드를 제거하는 고성능 옵션)를 지원하며, 언더레이는 VPC 어태치먼트여야 합니다. Direct Connect 게이트웨이는 지원되지 않습니다. 기존 AWS 네트워크 백본에 맞는 랜딩 서비스를 선택하세요.
 
 *   :material-tunnel: **GRE 및 터널리스 Connect**
 
@@ -414,7 +415,7 @@ SD-WAN 통합 — [Drawio 소스](../assets/connectivity/sdwan-integration.drawi
 
     ---
 
-    Transit Gateway Connect의 경우, 언더레이는 VPC(SD-WAN 가상 어플라이언스가 EC2 인스턴스로 실행되는 환경) 또는 Direct Connect 어태치먼트(SD-WAN 어플라이언스가 온프레미스에 있으며 Direct Connect 게이트웨이를 통해 Direct Connect로 AWS와 피어링하는 환경)가 될 수 있습니다. 적합한 선택은 SD-WAN 어플라이언스를 어디에 배치할지에 따라 달라집니다. AWS Cloud WAN Connect는 현재 VPC 언더레이만 지원합니다.
+    Transit Gateway Connect의 경우, 언더레이는 VPC(SD-WAN 가상 어플라이언스가 EC2 인스턴스로 실행되는 환경) 또는 Direct Connect 어태치먼트(SD-WAN 어플라이언스가 온프레미스에 있고 Direct Connect 게이트웨이를 통해 Direct Connect로 AWS와 피어링하는 환경)가 될 수 있습니다. 적합한 선택은 SD-WAN 어플라이언스를 어디에 배치할지에 따라 달라집니다. AWS Cloud WAN Connect는 현재 VPC 언더레이만 지원합니다.
 
 *   :material-chart-pie: **SD-WAN 트래픽을 AWS 환경별로 세분화**
 
@@ -440,7 +441,7 @@ SD-WAN 어플라이언스가 온프레미스에 유지되면서 AWS와 직접 �
 
 #### 세그먼트별 Connect 피어 이중화 설계 {#design-for-connect-peer-redundancy-per-segment}
 
-Connect 어태치먼트는 최대 4개의 Connect 피어를 지원하며, 각 피어는 2개의 BGP 세션을 가집니다. 이중화를 위해 어태치먼트당 최소 2개의 Connect 피어를 프로비저닝하고, 서로 다른 SD-WAN 어플라이언스 또는 서로 다른 온프레미스 디바이스에 종료되도록 구성하세요. AWS는 모든 Connect 피어에서 두 BGP 세션을 모두 구성할 것을 강력히 권장합니다. 단일 세션만 운영하면 AWS 유지 관리 이벤트 중 BGP 컨트롤 플레인 장애에 대한 보호가 제거됩니다.
+Connect 어태치먼트는 최대 4개의 Connect 피어를 지원하며, 각 피어는 2개의 BGP 세션을 가집니다. 이중화를 위해 어태치먼트당 최소 2개의 Connect 피어를 프로비저닝하고, 서로 다른 SD-WAN 어플라이언스 또는 서로 다른 온프레미스 디바이스에 종료되도록 구성하세요. AWS는 모든 Connect 피어에서 두 BGP 세션을 모두 구성할 것을 강력히 권장합니다. 단일 세션만 실행하면 AWS 유지 관리 이벤트 중 BGP 컨트롤 플레인 장애에 대한 보호가 제거됩니다.
 
 SD-WAN 트래픽을 여러 AWS 환경(예: 동일한 Connect 어태치먼트를 통한 프로덕션 및 비프로덕션)으로 세분화하는 경우, 각 세그먼트는 일반적으로 경로가 적절히 필터링된 자체 Connect 피어가 필요합니다.
 
@@ -454,7 +455,7 @@ SD-WAN 트래픽을 여러 AWS 환경(예: 동일한 Connect 어태치먼트를 
 
 Connect 피어는 IPsec VPN보다 더 많은 프리픽스 수를 지원하며(수천 개의 프리픽스를 사용하는 멀티프로토콜 BGP도 가능), SD-WAN 오버레이는 종종 모든 지사 서브넷을 별도의 프리픽스로 광고하여 수가 빠르게 증가합니다. 가능한 경우 SD-WAN 측에서 경로를 요약하고, CloudWatch를 통해 AWS 측의 수신 경로 수를 모니터링하세요. 피어당 한도에 근접하는 상황은 광고 폭풍이 발생하기 전까지 놓치기 쉽습니다.
 
-AWS Cloud WAN에 SD-WAN을 랜딩하는 경우, AWS 측에서도 [라우팅 정책](https://docs.aws.amazon.com/network-manager/latest/cloudwan/cloudwan-routing-policies.html)을 통해 경로를 요약할 수 있습니다. Connect 어태치먼트에 광고되는 프리픽스를 집계하거나, AWS Cloud WAN 네트워크에 도착하거나 떠나는 경로를 필터링할 수 있습니다. 이는 SD-WAN 오케스트레이터가 소스에서 경로를 깔끔하게 요약할 수 없거나, 서로 다른 세그먼트에 지사 프리픽스 공간의 다른 뷰가 필요한 경우에 유용합니다.
+AWS Cloud WAN에 SD-WAN을 랜딩하는 경우, [라우팅 정책](https://docs.aws.amazon.com/network-manager/latest/cloudwan/cloudwan-routing-policies.html)을 통해 AWS 측에서도 경로를 요약할 수 있습니다. Connect 어태치먼트에 광고되는 프리픽스를 집계하거나, AWS Cloud WAN 네트워크에 도착하거나 떠나는 경로를 필터링할 수 있습니다. 이는 SD-WAN 오케스트레이터가 소스에서 경로를 깔끔하게 요약할 수 없거나, 세그먼트마다 지사 프리픽스 공간에 대한 다른 뷰가 필요한 경우에 유용합니다.
 
 #### 처음부터 IPv6 계획 수립 {#plan-ipv6-from-the-start}
 
@@ -484,16 +485,16 @@ AWS Cloud WAN에 SD-WAN을 랜딩하는 경우, AWS 측에서도 [라우팅 정�
 
 ## 멀티 클라우드 연결 {#multi-cloud-connectivity}
 
-클라우드 간 데이터 이동은 연결 방식을 선택하거나 규모를 결정하기 전에 최소화해야 할 설계 비용입니다. 어떤 링크도 모든 상호작용이 클라우드 경계를 넘어야 하는 위치에 배치된 애플리케이션 계층이나 데이터셋을 개선할 수 없습니다. 멀티 클라우드 워크로드 — 한 클라우드의 데이터베이스, 다른 클라우드의 분석 플랫폼, 그리고 두 가지를 모두 사용하는 AWS의 애플리케이션 — 에서는 배치 위치가 네트워크가 전달해야 하는 트래픽 양과 워크로드가 지연 시간, 복원력, 비용 요건을 충족할 수 있는지를 결정합니다.
+클라우드 간 데이터 이동은 연결 방식을 선택하거나 규모를 결정하기 전에 최소화해야 할 설계 비용입니다. 어떤 링크도 모든 상호작용이 클라우드 경계를 넘어야 하는 위치에 배치된 애플리케이션 계층이나 데이터셋의 문제를 해결할 수 없습니다. 멀티 클라우드 워크로드 — 한 클라우드의 데이터베이스, 다른 클라우드의 분석 플랫폼, 그리고 두 가지를 모두 사용하는 AWS의 애플리케이션 — 에서는 배치 위치가 네트워크가 얼마나 많은 트래픽을 전달해야 하는지, 그리고 워크로드가 지연 시간, 복원력, 비용 요건을 충족할 수 있는지를 결정합니다.
 
-연결 방식을 선택하기 전에, 배치 변경으로 제거할 수 있는 트래픽을 먼저 파악하세요.
+연결 방식을 선택하기 전에 배치 조정으로 제거할 수 있는 트래픽을 먼저 파악하세요.
 
 | 워크로드 신호 | 설계 대응 | 이유 |
 | --- | --- | --- |
 | **애플리케이션과 데이터베이스 계층 간 빈번한 통신** | 동일한 클라우드, 가능하면 동일한 리전에 함께 배치 | 더 높은 용량의 링크로도 반복적인 왕복 지연 시간을 제거할 수 없음 |
 | **컴퓨팅이 동일한 원격 데이터를 반복적으로 읽음** | 컴퓨팅을 데이터 위치로 이동하거나, 컴퓨팅 근처에 데이터를 스테이징 및 캐싱 | 데이터셋을 반복 읽기하면 대역폭이 낭비되고 컴퓨팅이 대기 상태에 놓임 |
 | **데이터셋의 일부만 사용됨** | 전송 서비스에서 인벤토리 기반 선택 목록을 구성하고 필요한 객체나 파티션만 복사. 워크로드에 완전하고 최신의 복사본이 필요한 경우에만 전체 복제 | 사용되지 않는 데이터도 전송 및 스토리지를 소비함 |
-| **일회성 대량 이동이 용량을 결정** | 임시 AWS Interconnect 용량 또는 자체 완료 목표가 있는 기간 한정 대량 전송 서비스 사용 | Interconnect는 다시 축소할 수 있지만, 크기 조정이 느린 파트너 크로스 커넥트는 임시 피크에 맞게 크기가 유지되어서는 안 됨 |
+| **일회성 대량 이동이 용량을 결정** | 임시 AWS Interconnect 용량 또는 자체 완료 목표가 있는 기간 한정 대량 전송 서비스 사용 | Interconnect는 규모를 축소할 수 있지만, 크기 조정이 느린 파트너 크로스 커넥트는 임시 피크에 맞게 크기가 유지되어서는 안 됨 |
 
 관리, 마이그레이션, 복구 오케스트레이션은 클라우드 간 데이터 경로와 독립적으로 접근 가능하게 유지하세요. 링크가 실패하고 툴링이 해당 링크에 의존한다면, 장애를 진단하거나 전송을 재시작하는 데 필요한 툴링도 함께 실패합니다. 불필요한 이동을 줄인 후에는 남은 정상 상태 트래픽을 측정하고, 처리량, 지연 시간, 완료 시간 요건을 기반으로 연결 규모를 결정하세요. Transit Gateway 또는 Cloud WAN 데이터 처리, 피어 클라우드 전송 요금, 각 클라우드의 리전 간 구간, 복제된 스토리지, 유휴 컴퓨팅, 시간당 링크 용량을 비교하세요. AWS Interconnect는 자체적인 GB당 데이터 전송 요금이 없지만, AWS 허브 처리, 피어 클라우드, 리전 간 요금은 여전히 발생합니다. 동일한 배치 결정이 IPv4와 IPv6 모두에 적용됩니다.
 
@@ -501,9 +502,9 @@ AWS Cloud WAN에 SD-WAN을 랜딩하는 경우, AWS 측에서도 [라우팅 정�
 
 AWS VPC를 다른 클라우드 네트워크에 연결하려면 기존에는 경로를 직접 구축해야 했습니다. 코로케이션 시설에 Direct Connect를 프로비저닝하고, 다른 클라우드의 동등한 서비스에 크로스 커넥트하고, 양쪽에서 물리적 구성과 BGP 구성을 유지 관리해야 했습니다. [AWS Interconnect](https://docs.aws.amazon.com/interconnect/latest/userguide/what-is-interconnect.html)는 AWS와 피어 클라우드가 엔드 투 엔드로 프로비저닝하고 유지 관리하는 관리형 직접 클라우드 간 연결을 제공함으로써 이를 변화시킵니다.
 
-AWS Interconnect는 지원되는 리전 쌍이 존재하는 경우 기본 선택입니다. 지원되지 않는 경우, 파트너 기반 크로스 커넥트나 인터넷 VPN을 선택하기 전에 각 클라우드 내부에서 지원되는 쌍을 통해 연장하세요. 커버리지 공백은 대개 라우팅 문제이지, 경로를 직접 구축해야 하는 이유가 아닙니다.
+AWS Interconnect는 지원되는 리전 쌍이 존재하는 모든 곳에서 기본 선택입니다. 지원되는 리전 쌍이 없는 경우, 파트너 기반 크로스 커넥트나 인터넷 VPN을 선택하기 전에 각 클라우드 내부에서 지원되는 쌍을 통해 연장하세요. 커버리지 공백은 대개 라우팅 문제이지, 경로를 직접 구축해야 하는 이유가 아닙니다.
 
-AWS Interconnect는 AWS VPC와 다른 클라우드 공급자 네트워크 간에 프라이빗 고속 연결을 생성하는 완전 관리형 서비스입니다. AWS Interconnect - 멀티클라우드는 리전 쌍 기반입니다. 각 Interconnect는 하나의 AWS 리전을 피어 클라우드의 하나의 리전에 연결하며, 연결이 필요한 쌍마다 Interconnect를 프로비저닝합니다. 지원되는 클라우드 공급자와 리전 쌍은 계속 확장되고 있으므로, 특정 쌍을 기반으로 설계하기 전에 [리전 가용성](https://docs.aws.amazon.com/interconnect/latest/userguide/region-availability.html)에서 현재 목록을 확인하세요. AWS 측에서 Interconnect는 Direct Connect 게이트웨이에 연결되며, 이는 다시 Transit Gateway, AWS Cloud WAN 코어 네트워크, 또는 가상 프라이빗 게이트웨이와 연결됩니다.
+AWS Interconnect는 AWS VPC와 다른 클라우드 공급자 네트워크 간에 프라이빗 고속 연결을 생성하는 완전 관리형 서비스입니다. AWS Interconnect - 멀티클라우드는 리전 쌍 기반입니다. 각 Interconnect는 하나의 AWS 리전을 피어 클라우드의 하나의 리전에 연결하며, 연결이 필요한 쌍마다 Interconnect를 프로비저닝합니다. 지원되는 클라우드 공급자와 리전 쌍의 목록은 계속 확장되고 있으므로, 특정 쌍을 기반으로 설계하기 전에 [리전 가용성](https://docs.aws.amazon.com/interconnect/latest/userguide/region-availability.html)에서 현재 목록을 확인하세요. AWS 측에서 Interconnect는 Direct Connect 게이트웨이에 연결되며, 이는 다시 Transit Gateway, AWS Cloud WAN 코어 네트워크, 또는 가상 프라이빗 게이트웨이와 연결됩니다.
 
 코로케이션에서의 직접 구축 방식과 달리, AWS Interconnect는 물리적 크로스 커넥트, BGP 구성, VLAN 프로비저닝을 추상화합니다. AWS 리전, 피어 클라우드의 리전, 필요한 대역폭, 공급자를 선택하면 AWS와 공급자가 양쪽을 자동으로 프로비저닝합니다. 재프로비저닝 없이 용량을 늘리거나 줄일 수 있습니다.
 
@@ -515,13 +516,13 @@ AWS Interconnect는 AWS VPC와 다른 클라우드 공급자 네트워크 간에
 
     ---
 
-    단일 관리 객체(*interconnect*)가 Direct Connect 게이트웨이를 피어 클라우드의 연결 지점에 연결합니다. 트래픽은 AWS 글로벌 백본을 통해 공급자에게 전달되며, 중간 인터넷 홉 없이 직접 핸드오프됩니다.
+    단일 관리 객체(*interconnect*)가 Direct Connect 게이트웨이를 피어 클라우드의 연결 지점에 연결합니다. 트래픽은 AWS 글로벌 백본을 통해 공급자에게 전달되며 중간 인터넷 홉 없이 직접 핸드오프됩니다.
 
 *   :material-shield-lock-outline: **완전 관리형 MACsec 암호화**
 
     ---
 
-    모든 물리적 링크는 AWS 라우터와 공급자 라우터 사이에서 IEEE 802.1AE MACsec으로 암호화되며, AWS와 공급자가 키 수명 주기를 관리합니다. 생성, 교체, 연결해야 할 CKN/CAK 쌍이 없으며, 이 기능이 없는 대역폭 계층도 없습니다. 트래픽은 암호화 세션이 활성화된 경우에만 흐르므로 암호화되지 않은 경로가 존재하지 않습니다.
+    모든 물리적 링크는 AWS 라우터와 공급자 라우터 사이에서 IEEE 802.1AE MACsec으로 암호화되며, AWS와 공급자가 키 수명 주기를 관리합니다. 생성, 교체, 연결해야 할 CKN/CAK 쌍이 없으며, 이 기능이 없는 대역폭 계층도 없습니다. 암호화 세션이 활성화된 경우에만 트래픽이 흐르므로 암호화되지 않은 경로는 존재하지 않습니다.
 
 *   :material-check-all: **내장된 최대 복원력**
 
@@ -553,17 +554,17 @@ AWS Interconnect는 AWS VPC와 다른 클라우드 공급자 네트워크 간에
 
 #### 지원되는 리전 쌍과 공급자에는 AWS Interconnect를 기본으로 사용 {#use-aws-interconnect-as-the-default-for-supported-region-pairs-and-providers}
 
-AWS Interconnect가 필요한 AWS 리전과 피어 클라우드 리전을 지원하는 경우, 기본 선택이 되어야 합니다. 파트너 기반 Direct Connect 대안과의 운영 차이는 상당합니다. 크로스 커넥트 없음, 라우터에서의 BGP 없음, 용량 변경 시 공급자 조율 없음, 관리할 키 없이 모든 링크에 MACsec 적용.
+AWS Interconnect가 필요한 AWS 리전과 피어 클라우드 리전을 지원하는 경우, 이를 기본 선택으로 삼아야 합니다. 파트너 기반 Direct Connect 대안과의 운영상 차이는 상당합니다. 크로스 커넥트 없음, 라우터에서의 BGP 없음, 용량 변경 시 공급자 조율 없음, 관리할 키 없이 모든 링크에 MACsec 적용.
 
-다른 방법을 고려해야 하는 이유는 커버리지이므로, 특정 쌍이 목록에 있다고 가정하지 말고 [리전 가용성](https://docs.aws.amazon.com/interconnect/latest/userguide/region-availability.html)을 확인하세요. 목록에 없다면, AWS Interconnect를 포기하기 전에 지원되는 쌍이 각 클라우드 내부에서 해당 리전에 도달할 수 있는지 확인하세요([필요한 리전에 지원되는 쌍이 없는 경우](#no-supported-pair-for-the-regions-you-need) 참조). 파트너 기반 방식과 인터넷 기반 VPN은 전혀 지원되지 않는 클라우드, 또는 백본 경로는 기술적으로 가능하지만 기존 코로케이션이나 캐리어 풋프린트로 인해 리전 간 데이터 전송보다 크로스 커넥트 하나를 추가하는 것이 더 효율적인 경우에 사용합니다.
+다른 방법을 찾아야 하는 이유는 커버리지이므로, 특정 쌍이 목록에 있다고 가정하지 말고 [리전 가용성](https://docs.aws.amazon.com/interconnect/latest/userguide/region-availability.html)을 확인하세요. 목록에 없다면, AWS Interconnect를 포기하기 전에 지원되는 쌍이 각 클라우드 내부에서 해당 리전에 도달할 수 있는지 확인하세요([필요한 리전에 지원되는 쌍이 없는 경우](#no-supported-pair-for-the-regions-you-need) 참조). 파트너 기반 방식과 인터넷 기반 VPN은 전혀 지원되지 않는 클라우드, 또는 백본 경로는 기술적으로 가능하지만 기존 코로케이션이나 캐리어 풋프린트로 인해 리전 간 데이터 전송보다 크로스 커넥트 하나를 추가하는 것이 더 효율적인 경우에 사용합니다.
 
 #### 단일 Interconnect를 복원력 단위로 취급 {#treat-a-single-interconnect-as-the-resilient-unit}
 
-99.99% [SLA](https://aws.amazon.com/interconnect/sla/)는 하나의 Interconnect에 적용됩니다. 이중화가 객체 내부에 있기 때문입니다 — AWS와 공급자가 사전 프로비저닝한 최소 두 개의 시설에 걸친 4개 연결 ECMP 패브릭. Direct Connect는 직접 관리해야 하는 다중 사이트 이중화 배포를 통해서만 동일한 수준에 도달하며, 단일 Direct Connect 연결은 95% 계층에 해당합니다. 흔한 실수는 이 복원력 툴킷 습관을 그대로 가져와 이중화를 위해 동일한 리전 쌍에 두 번째 Interconnect를 프로비저닝하는 것입니다. 두 Interconnect 모두 동일한 패브릭을 사용하므로 비용만 두 배가 될 뿐 SLA 수준은 높아지지 않습니다. 다른 리전 쌍이 필요한 경우에만 Interconnect를 추가하세요.
+99.99% [SLA](https://aws.amazon.com/interconnect/sla/)는 하나의 Interconnect에 적용됩니다. 이는 이중화가 객체 내부에 있기 때문입니다 — AWS와 공급자가 사전 프로비저닝한 최소 두 개의 시설에 걸친 4개 연결 ECMP 패브릭. Direct Connect는 직접 관리해야 하는 다중 사이트 이중화 배포를 통해서만 동일한 수준에 도달하며, 단일 Direct Connect 연결은 95% 계층에 해당합니다. 실수는 그 복원력 툴킷 습관을 그대로 가져와 이중화를 위해 동일한 리전 쌍에 두 번째 Interconnect를 프로비저닝하는 것입니다. 두 Interconnect 모두 동일한 패브릭을 사용하므로 비용만 두 배가 될 뿐 SLA 수준은 높아지지 않습니다. 다른 리전 쌍이 필요한 경우에만 Interconnect를 추가하세요.
 
-경계 지점 이후의 모든 것은 여전히 사용자의 책임입니다. Direct Connect 게이트웨이 연결, Transit Gateway 또는 Core Network Edge, 그리고 워크로드가 이에 해당합니다. SLA 적용 자격을 얻으려면 엔드포인트가 두 개 이상의 가용 영역에 걸쳐 있어야 하므로, 단일 AZ 대상은 가용성 위험이자 SLA 범위 밖입니다.
+경계 지점 뒤의 모든 것은 여전히 여러분의 책임입니다. Direct Connect 게이트웨이 연결, Transit Gateway 또는 Core Network Edge, 그리고 워크로드가 이에 해당합니다. SLA 적용 자격을 얻으려면 엔드포인트가 두 개 이상의 가용 영역에 걸쳐 있어야 하므로, 단일 AZ 대상은 가용성 위험이자 SLA 범위 밖에 있습니다.
 
-***핵심 인사이트:*** *AWS Interconnect는 복원력을 직접 설계해야 하는 것에서 자동으로 상속받는 것으로 전환합니다. 설계 질문이 "몇 개의 회선과 위치가 필요한가"에서 "Direct Connect 게이트웨이 뒤의 모든 것이 앞의 Interconnect만큼 가용한가"로 바뀝니다.*
+***핵심 인사이트:*** *AWS Interconnect는 복원력을 직접 설계해야 하는 것에서 자동으로 상속받는 것으로 전환합니다. 설계 질문이 "몇 개의 회선과 위치가 필요한가"에서 "Direct Connect 게이트웨이 뒤의 모든 것이 앞에 있는 Interconnect만큼 가용한가"로 바뀝니다.*
 
 #### AWS Cloud WAN을 사용하여 AWS 리전과 Interconnect 리전을 분리 {#use-aws-cloud-wan-to-decouple-aws-region-from-interconnect-region}
 
@@ -571,13 +572,13 @@ AWS Interconnect가 필요한 AWS 리전과 피어 클라우드 리전을 지원
 
 리전 제약은 권고 사항이 아닌 강제 사항입니다. 원격 리전의 Transit Gateway에 이미 연결된 Direct Connect 게이트웨이에 Interconnect를 연결하려고 하면 완전히 실패합니다.
 
-피어 클라우드 측은 다른 이야기입니다. Interconnect가 쌍을 이루는 피어 클라우드 리전은 Interconnect 자체에 의해 고정되며, AWS Cloud WAN은 이를 변경하지 않습니다. 다른 피어 클라우드 리전에 트래픽을 전달하려면 해당 리전과 쌍을 이루는 Interconnect가 필요하거나, 해당 클라우드가 제공하는 리전 간 연결을 사용하여 쌍을 이루는 리전에서 홉을 추가해야 합니다. 이는 AWS Cloud WAN이 할 수 없는 일이며, 해당 클라우드 측에서 직접 확인해야 합니다. 이 홉이 적합한 답인 경우는 [필요한 리전에 지원되는 쌍이 없는 경우](#no-supported-pair-for-the-regions-you-need)를 참조하세요.
+피어 클라우드 측은 다른 이야기입니다. Interconnect가 쌍을 이루는 피어 클라우드 리전은 Interconnect 자체에 의해 고정되며, AWS Cloud WAN은 이를 변경하지 않습니다. 다른 피어 클라우드 리전에 트래픽을 전달하려면 해당 리전과 쌍을 이루는 Interconnect가 필요하거나, 해당 클라우드가 제공하는 리전 간 연결을 사용하여 쌍을 이루는 리전에서 홉을 추가해야 합니다. 이는 AWS Cloud WAN이 할 수 없는 일이며, 해당 클라우드 측에서 직접 확인해야 합니다. 해당 홉이 적절한 답인 경우는 [필요한 리전에 지원되는 쌍이 없는 경우](#no-supported-pair-for-the-regions-you-need)를 참조하세요.
 
-#### Interconnect의 도달 범위가 확장될수록 가격 계층에 주의 {#watch-the-pricing-tier-as-the-interconnects-reach-grows}
+#### Interconnect의 도달 범위가 확장될수록 요금 계층에 주의 {#watch-the-pricing-tier-as-the-interconnects-reach-grows}
 
-AWS Interconnect는 GB당 데이터 전송 요금이 없습니다. 두 가지 입력에 의해 결정되는 시간당 요금을 지불합니다. 프로비저닝한 대역폭과 Interconnect의 로컬 리전과 트래픽을 사용하는 리전 간의 지리적 거리를 반영하는 1(로컬)에서 5(최대 범위)까지의 [가격 계층](https://docs.aws.amazon.com/interconnect/latest/userguide/interconnect-pricing.html)입니다. Interconnect는 사용 중인 모든 경로를 포함하는 가장 낮은 계층을 구독하므로, 가장 먼 리전이 모든 경로의 가격을 결정합니다. 로컬로 연결된 Transit Gateway나 가상 프라이빗 게이트웨이는 항상 계층 1입니다. 연결은 Interconnect의 로컬 리전에만 있을 수 있기 때문입니다. AWS Cloud WAN의 경우, 라우팅 이점에는 비용 결과가 따릅니다. Core Network Edge를 추가하면 계층이 재평가되므로, 새 AWS 리전이 Interconnect를 여러 계층 위로 이동시킬 수 있습니다.
+AWS Interconnect는 GB당 데이터 전송 요금이 없습니다. 두 가지 입력에 의해 결정되는 시간당 요금을 지불합니다. 프로비저닝한 대역폭과 Interconnect의 로컬 리전과 해당 트래픽을 사용하는 리전 간의 지리적 거리를 반영하는 1(로컬)에서 5(최대 범위)까지의 [요금 계층](https://docs.aws.amazon.com/interconnect/latest/userguide/interconnect-pricing.html)입니다. Interconnect는 사용 중인 모든 경로를 포함하는 가장 낮은 계층을 구독하므로, 가장 먼 리전이 모든 경로의 가격을 결정합니다. 로컬로 연결된 Transit Gateway나 가상 프라이빗 게이트웨이는 항상 계층 1입니다. 연결은 Interconnect의 로컬 리전에만 있을 수 있기 때문입니다. AWS Cloud WAN의 경우, 라우팅 이점에는 비용 결과가 따릅니다. Core Network Edge를 추가하면 계층이 재평가되므로, 새 AWS 리전이 Interconnect를 여러 계층 위로 이동시킬 수 있습니다.
 
-개념 증명 작업을 위해 AWS Interconnect - 멀티클라우드는 일반 공급 클라우드 공급자당 AWS 리전당 하나의 무료 로컬(계층 1) 500 Mbps Interconnect를 포함합니다. 이 무료 계층은 AWS 측만 해당하며, 다른 공급자의 가격은 별도로 확인하세요.
+개념 증명 작업을 위해 AWS Interconnect - 멀티클라우드는 일반 공급 클라우드 공급자당 AWS 리전당 하나의 무료 로컬(계층 1) 500 Mbps Interconnect를 포함합니다. 이 무료 계층은 AWS 측만 포함하므로 다른 공급자의 요금을 별도로 확인하세요.
 
 #### 처음부터 IPv6 계획 {#plan-ipv6-from-the-start}
 
@@ -587,10 +588,10 @@ AWS Interconnect는 Direct Connect 게이트웨이에 대한 IPv4 및 IPv6 BGP �
 
 AWS Interconnect는 다음과 같은 경우에 적합합니다.
 
-* 필요한 AWS 및 피어 클라우드 리전이 지원되는 쌍이거나, 각 클라우드 내에서 지원되는 쌍으로부터 도달 가능한 경우.
+* 필요한 AWS 리전과 피어 클라우드 리전이 지원되는 쌍이거나, 각 클라우드 내에서 지원되는 쌍으로부터 도달 가능한 경우.
 * IPsec 터널을 직접 운영하고 유지 관리하지 않고 암호화된 클라우드 간 트래픽을 원하는 경우.
 * 코로케이션에서의 크로스 커넥트와 두 클라우드 및 시설에 걸친 BGP 및 VLAN 조율을 피하고 싶은 경우.
-* 정적 용량에 고정되지 않고 워크로드가 발전함에 따라 대역폭이 변경될 것으로 예상하는 경우.
+* 정적 용량에 고정하지 않고 워크로드가 발전함에 따라 대역폭이 변경될 것으로 예상하는 경우.
 
 AWS Interconnect가 **적합하지 않은** 경우:
 
@@ -602,7 +603,7 @@ AWS Interconnect가 **적합하지 않은** 경우:
 
 지원되지 않는 리전 쌍은 지원되지 않는 클라우드와 다릅니다. 지원되는 쌍에 Interconnect를 배치하고 각 클라우드 내부에서 나머지 구간을 처리하세요.
 
-AWS 측에서는 이미 해결책이 있습니다. AWS Cloud WAN 코어 네트워크에 연결된 Direct Connect 게이트웨이를 사용하면 모든 Core Network Edge가 해당 게이트웨이의 모든 Interconnect에 도달할 수 있으므로, Interconnect의 리전이 워크로드가 실행되는 리전일 필요가 없습니다. Transit Gateway를 사용하는 경우, 리전 간 Transit Gateway 피어링을 통해 워크로드 리전에서 Interconnect가 로컬인 리전으로 이동할 수 있습니다. 두 경로 모두 비용이 발생합니다. AWS Cloud WAN 경로는 Interconnect의 가격 계층을 높일 수 있고, Transit Gateway 피어링 경로는 리전 간 데이터 전송 요금이 추가됩니다.
+AWS 측에서는 이미 해결책이 있습니다. AWS Cloud WAN 코어 네트워크에 연결된 Direct Connect 게이트웨이를 사용하면 모든 Core Network Edge가 해당 게이트웨이의 모든 Interconnect에 도달할 수 있으므로, Interconnect의 리전이 워크로드가 실행되는 리전일 필요가 없습니다. Transit Gateway를 사용하는 경우, 리전 간 Transit Gateway 피어링을 통해 워크로드 리전에서 Interconnect가 로컬인 리전으로 이동할 수 있습니다. 두 경로 모두 비용이 발생합니다. AWS Cloud WAN 경로는 Interconnect의 요금 계층을 높일 수 있고, Transit Gateway 피어링 경로는 리전 간 데이터 전송 요금을 추가합니다.
 
 피어 클라우드 측에서는 해당 공급자의 문서에서 자체 리전 간 트래픽 전달 방법을 확인하세요. 메커니즘, 제약 사항, 요금은 클라우드마다 다르므로, 이 설계를 확정하기 전에 쌍을 이루는 리전에서 대상 리전에 도달 가능한지, 그리고 비용이 얼마인지 확인하세요.
 
@@ -611,14 +612,14 @@ AWS 측에서는 이미 해결책이 있습니다. AWS Cloud WAN 코어 네트�
 | 관리 당사자 | AWS와 피어 클라우드, 하나의 Interconnect 객체 | 사용자, 외부 연결 공급자, 두 클라우드 |
 | 비용 구조 | 가장 먼 리전이 결정하는 계층의 시간당 Interconnect 요금(Interconnect 자체에는 GB당 요금 없음), 선택적으로 각 클라우드의 리전 간 데이터 전송 요금 | 공급자 포트 및 패브릭 요금과 각 클라우드의 프라이빗 연결 요금 |
 | 지연 시간 | 예측 가능하지만 쌍을 이루는 리전을 통한 홉이 추가됨 | 연결 공급자가 두 대상 리전 근처에 존재하는 경우 더 짧을 수 있음 |
-| 암호화 | Interconnect 홉에서 MACsec; 각 리전 간 구간은 해당 클라우드 자체 네트워크에서 유지 | 직접 구축 필요, 모든 포트에서 MACsec 또는 IPsec 오버레이 |
+| 암호화 | Interconnect 홉에서 MACsec; 각 리전 간 구간은 해당 클라우드 자체 네트워크에 유지 | 직접 구축 필요, 모든 포트에서 MACsec 또는 IPsec 오버레이 |
 | 프로비저닝 | 클라우드 콘솔과 API를 통해 몇 분 내 | 크로스 커넥트와 BGP를 포함하여 며칠에서 몇 주 |
 
 ***핵심 인사이트:*** *누락된 리전 쌍은 조달 문제이기 전에 라우팅 문제입니다. 서드파티, 크로스 커넥트, 직접 BGP를 도입하기 전에 각 클라우드가 마지막 구간을 내부적으로 처리할 수 있는지 먼저 확인하세요.*
 
 ### 기타 멀티 클라우드 옵션 {#other-multi-cloud-options}
 
-이 패턴들은 AWS Interconnect가 도달하지 못하는 경우에 적용됩니다. 전혀 지원되지 않는 클라우드, 또는 백본 경로는 기술적으로 가능하지만 경제성이나 지연 시간 측면에서 직접 경로를 구축하는 것이 유리한 경우입니다.
+이러한 패턴은 AWS Interconnect가 도달하지 못하는 경우에 적용됩니다. 전혀 지원되지 않는 클라우드, 또는 백본 경로는 기술적으로 가능하지만 경제성이나 지연 시간 측면에서 직접 경로를 구축하는 것이 유리한 경우입니다.
 
 #### 파트너 기반 AWS Direct Connect를 통한 다른 클라우드 연결 {#partner-based-aws-direct-connect-to-another-cloud}
 
@@ -629,19 +630,19 @@ AWS 측에서는 이미 해결책이 있습니다. AWS Cloud WAN 코어 네트�
 AWS Interconnect와 비교한 트레이드오프:
 
 * **관리해야 할 물리적 및 논리적 크로스 커넥트**. 두 클라우드와 시설, 즉 세 당사자가 관여합니다.
-* **양쪽에서 BGP 구성 필요**. 경로가 엔드 투 엔드로 관리되지 않으므로, BGP를 직접 구성하고 세션을 유지하며 결합된 동작을 디버깅해야 합니다.
+* **양쪽에서의 BGP 구성**. 경로가 엔드 투 엔드로 관리되지 않으므로 BGP를 구성하고, 세션을 유지하고, 결합된 동작을 디버깅해야 합니다.
 * **암호화는 사용자 책임**. 코로케이션 시설의 크로스 커넥트는 기본적으로 MACsec으로 암호화되지 않습니다. 컴플라이언스상 암호화가 필요한 경우 크로스 커넥트 위에 IPsec을 실행해야 하며, 이는 AWS Interconnect가 피하는 터널 오버헤드를 다시 도입합니다.
-* **용량 변경에 더 많은 시간 소요**. 대역폭 확장은 일반적으로 콘솔에서 조정하는 것이 아니라 크로스 커넥트를 재프로비저닝해야 합니다.
+* **용량 변경에 더 많은 시간 소요**. 대역폭 확장은 일반적으로 콘솔을 통한 조정이 아닌 크로스 커넥트 재프로비저닝을 의미합니다.
 
-이 패턴은 AWS Interconnect가 해당 클라우드나 리전 쌍을 지원하지 않고, 트래픽 볼륨이나 지연 시간 요건이 인터넷 기반 대안을 허용하지 않는 경우에 적합합니다.
+이 패턴은 AWS Interconnect가 클라우드 또는 리전 쌍을 지원하지 않고, 트래픽 볼륨이나 지연 시간 요건이 인터넷 기반 대안을 허용하지 않는 경우에 적합합니다.
 
 #### 클라우드 간 AWS Site-to-Site VPN {#aws-site-to-site-vpn-between-clouds}
 
-가장 간단한 멀티 클라우드 옵션이며, 때로는 저용량 또는 단기 워크로드에 유일한 옵션입니다. AWS Transit Gateway 또는 AWS Cloud WAN 코어 네트워크에서 피어 클라우드의 VPN 게이트웨이로 Site-to-Site VPN을 구성합니다. BGP가 터널 위에서 실행되어 클라우드 간에 프리픽스를 전달합니다.
+가장 간단한 멀티 클라우드 옵션이며, 때로는 소량 또는 단기 워크로드에 유일한 옵션입니다. AWS Transit Gateway 또는 AWS Cloud WAN 코어 네트워크에서 피어 클라우드의 VPN 게이트웨이로 Site-to-Site VPN을 구성합니다. BGP가 터널 위에서 실행되어 클라우드 간에 프리픽스를 전달합니다.
 
-인터넷 기반 VPN은 설정이 빠르고(물리적 프로비저닝 불필요), 저용량 워크로드에 저렴하며, 광범위하게 지원됩니다. 그러나 인터넷 기반이므로 성능이 공용 인터넷 상태에 따라 달라지며, 양쪽에서 IPsec 처리량을 소비합니다.
+인터넷 기반 VPN은 설정이 빠르고(물리적 프로비저닝 불필요), 소량 워크로드에 저렴하며, 광범위하게 지원됩니다. 그러나 인터넷 기반이므로 성능이 공용 인터넷 상태에 따라 달라지며, 양쪽에서 IPsec 처리량을 소비합니다.
 
-AWS Interconnect를 사용할 수 없고 워크로드가 인터넷 기반 성능을 허용하는 경우, 또는 파트너 기반 Direct Connect 설정을 정당화하기 어려운 저용량 클라우드 간 트래픽에 사용하세요.
+AWS Interconnect를 사용할 수 없고 워크로드가 인터넷 기반 성능을 허용하는 경우, 또는 파트너 기반 Direct Connect 설정을 정당화하기 어려운 소량 클라우드 간 트래픽에 사용하세요.
 
 #### 멀티 클라우드 옵션 비교 {#comparing-the-multi-cloud-options}
 
@@ -655,7 +656,7 @@ AWS Interconnect를 사용할 수 없고 워크로드가 인터넷 기반 성능
 | 비용 구조 | 대역폭 및 거리 계층별 Interconnect당 시간당 요금, GB당 요금 없음 | 포트 시간, 크로스 커넥트 요금, 데이터 전송 아웃 | 연결당 시간당 요금과 데이터 전송 요금 |
 | SLA | Interconnect당 [99.99%](https://aws.amazon.com/interconnect/sla/) | 배포 모델에 따라 다름: 다중 사이트 이중화 99.99%, 다중 사이트 비이중화 99.9%, 단일 연결 95% | VPN 연결당 [99.95%](https://aws.amazon.com/vpn/site-to-site-vpn-sla/) |
 | 현재 커버리지 | 지원되는 클라우드와 선택된 AWS 리전 쌍, 확장 중 | 코로케이션 풋프린트에 따라 모든 주요 클라우드 | 모든 주요 클라우드 |
-| 최적 사용 사례 | 지원되는 클라우드 쌍과 리전, 프로덕션 멀티 클라우드 워크로드 | AWS Interconnect가 아직 지원하지 않는 클라우드 쌍과 리전, 기존 코로케이션 배포 | AWS Interconnect가 아직 지원하지 않는 클라우드 쌍이나 리전의 저용량 또는 단기 워크로드 |
+| 최적 사용 사례 | 지원되는 클라우드 쌍과 리전, 프로덕션 멀티 클라우드 워크로드 | AWS Interconnect가 아직 지원하지 않는 클라우드 쌍과 리전, 기존 코로케이션 배포 | AWS Interconnect가 아직 지원하지 않는 클라우드 쌍이나 리전의 소량 또는 단기 워크로드 |
 
 ### 문서 {#documentation}
 
@@ -665,17 +666,17 @@ AWS Interconnect를 사용할 수 없고 워크로드가 인터넷 기반 성능
 
     ---
 
-    멀티클라우드 및 라스트 마일 서비스, 개념, 연결 지점, 지원되는 리전 쌍을 포함한 전체 서비스 문서입니다.
+    멀티클라우드 및 라스트 마일 오퍼링, 개념, 연결 지점, 지원되는 리전 쌍을 포함한 전체 서비스 문서입니다.
 
     [:octicons-arrow-right-24: 문서](https://docs.aws.amazon.com/interconnect/latest/userguide/what-is-interconnect.html)
 
-*   :material-currency-usd: **AWS Interconnect 가격**
+*   :material-currency-usd: **AWS Interconnect 요금**
 
     ---
 
-    프로비저닝된 대역폭과 거리 기반 가격 계층에 따라 결정되는 시간당 요금이며, GB당 데이터 전송 요금은 없습니다. 크로스 커넥트 요금은 파트너 기반 대안과 달리 관리형 서비스에 포함됩니다.
+    프로비저닝된 대역폭과 거리 기반 요금 계층에 따라 결정되는 시간당 요금이며, GB당 데이터 전송 요금은 없습니다. 크로스 커넥트 요금은 파트너 기반 대안과 달리 관리형 서비스에 포함됩니다.
 
-    [:octicons-arrow-right-24: 가격](https://aws.amazon.com/interconnect/multicloud/pricing/)
+    [:octicons-arrow-right-24: 요금](https://aws.amazon.com/interconnect/multicloud/pricing/)
 
 </div>
 
@@ -692,22 +693,22 @@ AWS Interconnect를 사용할 수 없고 워크로드가 인터넷 기반 성능
 
 ### 신규 환경 {#new-environments}
 
-처음부터 하이브리드 및 멀티 클라우드 연결을 구축하는 조직은 첫날부터 가장 잘 확장되는 패턴을 도입할 수 있습니다.
+하이브리드 및 멀티 클라우드 연결을 처음부터 구축하는 조직은 첫날부터 가장 잘 확장되는 패턴을 도입할 수 있습니다.
 
-1. **온프레미스 경로 및 복원력**: Direct Connect gateway를 통해 Transit Gateway 또는 AWS Cloud WAN 코어 네트워크에 연결되는 AWS Direct Connect를 Resiliency Toolkit의 최대 복원력 모델(여러 위치와 공급자에 걸친 다중 연결)로 설계합니다. 복원력은 다중 Direct Connect 연결에서 확보하며, 단일 Direct Connect와 VPN 폴백을 조합하는 방식으로는 확보하지 않습니다.
-2. **가용한 경우 관리형 온프레미스 경로 활용**: 지원되는 네트워크 공급자와 연결된 메트로 지역 내 사이트에는 AWS Interconnect - last mile을 사용하며, 이는 Direct Connect 연결과 동일한 Direct Connect gateway에 연결할 수 있습니다.
+1. **온프레미스 경로 및 복원력**: Direct Connect 게이트웨이를 통해 Transit Gateway 또는 AWS Cloud WAN 코어 네트워크에 연결되는 AWS Direct Connect를 구성하되, Resiliency Toolkit의 최대 복원력 모델(여러 위치와 공급자에 걸친 다중 연결)에 맞게 설계합니다. 복원력은 다중 Direct Connect 연결에서 확보하며, 단일 Direct Connect와 VPN 폴백을 조합하는 방식으로는 확보하지 않습니다.
+2. **가능한 경우 관리형 온프레미스 경로 활용**: 지원되는 네트워크 공급자와 연결된 메트로 지역 내 사이트에는 AWS Interconnect - last mile을 사용하며, 이는 Direct Connect 연결과 동일한 Direct Connect 게이트웨이에 연결할 수 있습니다.
 3. **가치가 있는 곳에 VPN 활용**: Direct Connect가 아직 없는 빠른 시작 사이트, 단기 연결, 또는 MACsec을 사용할 수 없을 때 Direct Connect 위에 IPsec 오버레이로 활용하기 위해 동일한 Transit Gateway 또는 AWS Cloud WAN에 AWS Site-to-Site VPN을 구성합니다.
 4. **멀티 클라우드**: 링크 용량을 산정하기 전에 불필요한 클라우드 간 데이터 이동을 최소화한 후, 지원되는 경우 AWS Interconnect - multicloud를 사용합니다. AWS Interconnect 커버리지가 아직 없는 경우에만 파트너 기반 Direct Connect 또는 클라우드 간 Site-to-Site VPN을 사용합니다.
-5. **SD-WAN 통합**: 조직이 이미 지사 전반에 SD-WAN을 운영하고 있으며 해당 오버레이를 AWS까지 확장하려는 경우, Transit Gateway Connect 또는 Cloud WAN Connect 어태치먼트를 사용합니다.
+5. **SD-WAN 통합**: 조직이 이미 지사 전반에 SD-WAN을 운영하고 있으며 해당 오버레이를 AWS로 확장하려는 경우, Transit Gateway Connect 또는 Cloud WAN Connect 어태치먼트를 사용합니다.
 6. **애플리케이션 액세스**: AWS Verified Access 및 AWS Client VPN 가이드는 [원격 액세스](remote-access.md)를 참조하세요.
 
 ### 기존 환경 {#existing-environments}
 
 확립된 하이브리드 패턴을 운영 중인 조직은 교체할 필요 없이 활용 가능한 기반을 이미 갖추고 있습니다.
 
-1. **AWS Direct Connect**는 계속해서 기반으로 유지됩니다. 회선이 Transit Gateway 또는 AWS Cloud WAN이 아닌 가상 프라이빗 게이트웨이에 연결되어 있다면, 환경이 성장함에 따라 Direct Connect gateway를 통해 허브로 통합하는 것을 검토하세요.
-2. **AWS Interconnect - last mile**은 연결된 모든 가상 프라이빗 게이트웨이 또는 Transit Gateway가 Interconnect의 로컬 리전에 있는 경우 기존 Direct Connect gateway에 연결할 수 있습니다. Cloud WAN 연결에는 이러한 제한이 없습니다.
-3. **AWS Site-to-Site VPN**은 완전히 지원됩니다. 높은 처리량이 필요한 사이트에는 대용량 터널을, 리전에서 멀리 떨어진 사이트에는 Accelerated VPN을 고려하세요.
-4. **다른 클라우드로의 파트너 기반 Direct Connect**는 계속 작동하며, 단순히 교체를 위해 제거할 필요는 없습니다. 크로스 커넥트를 갱신하거나 용량을 늘리기 전에 현재 클라우드 간 트래픽 흐름을 검토하고 반복되거나 사용되지 않는 전송을 제거하세요. 새로운 멀티 클라우드 쌍이나 기존 크로스 커넥트 갱신 시점에는 AWS Interconnect - multicloud를 검토하세요.
+1. **AWS Direct Connect**는 계속해서 기반으로 유지됩니다. 회선이 Transit Gateway 또는 AWS Cloud WAN이 아닌 가상 프라이빗 게이트웨이에 연결되어 있다면, 환경이 성장함에 따라 Direct Connect 게이트웨이를 통해 허브로 통합하는 것을 검토하세요.
+2. **AWS Interconnect - last mile**은 연결된 모든 가상 프라이빗 게이트웨이 또는 Transit Gateway가 Interconnect의 로컬 리전에 있는 경우 기존 Direct Connect 게이트웨이에 연결할 수 있습니다. Cloud WAN 연결에는 이러한 제한이 없습니다.
+3. **AWS Site-to-Site VPN**은 계속 완전히 지원됩니다. 처리량이 높은 사이트에는 대용량 터널을 고려하세요. 원거리 사이트에 Accelerated VPN을 적용하려면 Transit Gateway에 새 연결을 생성하고 고객 게이트웨이를 이전해야 합니다. 기존 연결에는 가속을 활성화할 수 없기 때문입니다.
+4. **다른 클라우드로의 파트너 기반 Direct Connect**는 계속 작동하며 그 자체를 위해 제거할 필요는 없습니다. 크로스 커넥트를 갱신하거나 용량을 늘리기 전에 현재 클라우드 간 트래픽 흐름을 검토하고 반복되거나 사용되지 않는 전송을 제거하세요. 새로운 멀티 클라우드 쌍이나 기존 크로스 커넥트 갱신 시점에는 AWS Interconnect - multicloud를 검토하세요.
 5. **Transit Gateway Connect의 SD-WAN 통합**은 멀티 리전 관리 복잡성이 증가할 때 Cloud WAN으로 점진적으로 마이그레이션할 수 있습니다. Cloud WAN은 기존 Transit Gateway와 피어링되므로 SD-WAN 트래픽을 한 번에 모두 이전할 필요가 없습니다.
 6. **AWS Client VPN**은 마이그레이션 중에 AWS Verified Access와 공존할 수 있습니다. 권장 마이그레이션 경로는 [원격 액세스](remote-access.md)를 참조하세요.
