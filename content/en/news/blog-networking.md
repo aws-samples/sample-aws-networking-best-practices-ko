@@ -8,6 +8,12 @@ Posts from the [AWS Networking & Content Delivery Blog](https://aws.amazon.com/b
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-08 · Weekly summary
+
+- **[Simplifying network operations with AWS Ops Agent for Networking](https://aws.amazon.com/blogs/networking-and-content-delivery/simplifying-network-operations-with-aws-ops-agent-for-networking/)** — AWS Ops Agent for Networking is now in preview, enabling network connectivity understanding, security, resiliency, and root-cause analysis across multiple accounts and Regions from a single agent. This post explains how the networking specialist works and how to get started.
+- **[Introducing public DNS fallback for Amazon Route 53 private hosted zones](https://aws.amazon.com/blogs/networking-and-content-delivery/introducing-public-dns-fallback-for-amazon-route-53-private-hosted-zones/)** — Amazon Route 53 private hosted zones now support public DNS fallback, allowing names not found in the private zone to resolve via public DNS instead of returning NXDOMAIN. This post covers how the feature integrates with VPC Resolver and Resolver DNS Firewall, and walks through a split-horizon DNS test scenario.
+- **[Introducing Amazon EC2 at the Edge: High-performance networking for packet-intensive workloads (Gated Preview)](https://aws.amazon.com/blogs/networking-and-content-delivery/introducing-amazon-ec2-at-the-edge-high-performance-networking-for-packet-intensive-workloads-gated-preview/)** — Amazon EC2 at the Edge is now in gated preview, allowing EC2 instances to run in AWS edge locations just one hop from internet transit providers for packet-intensive workloads. Purpose-built M8iden-edge instances deliver up to 100 million packets per second and 100 Gbps of throughput per instance.
+
 ## 2026-11-24 · Weekly summary
 
 - **[How Amazon CloudFront Helped Deliver Grand Theft Auto VI to Players](https://aws.amazon.com/blogs/networking-and-content-delivery/how-amazon-cloudfront-helped-deliver-grand-theft-auto-vi-to-players/)** — Amazon CloudFront powered the global launch of Grand Theft Auto VI on November 19, 2026, handling massive traffic spikes over 18 hours as players worldwide downloaded the game after a 13-year wait. This case highlights CloudFront's ability to reliably deliver large-scale game content at launch.

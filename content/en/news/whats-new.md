@@ -8,6 +8,10 @@ Networking-related items from [AWS What's New](https://aws.amazon.com/new/), aut
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-08 · Daily update
+
+- **[AWS Direct Connect Announces New Location Near Columbus, Ohio](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-direct-connect-edged-columbus/)** — AWS has opened a second AWS Direct Connect location in Ohio at the Edged data center near Columbus, offering dedicated 10 Gbps and 100 Gbps connections with MACsec encryption support. This location provides private network access to all public AWS Regions (except China) and AWS GovCloud (US) Regions.
+
 ## 2026-12-05 · Daily update
 
 - **[AWS Interconnect - Last Mile is Now Generally Available with Megaport](https://aws.amazon.com/about-aws/whats-new/2026/12/interconnect-last-mile-ga-megaport/)** — AWS Interconnect - last mile is now generally available with Megaport, enabling connections from data centers, branch offices, or colocation facilities to AWS across Megaport's network of 1,200+ enabled data centers in 31 countries. Each connection is provisioned by default across two physically diverse locations with four redundant links, backed by a 99.99% availability SLA up to the Direct Connect port.

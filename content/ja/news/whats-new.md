@@ -8,6 +8,10 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-08 · 前日のアップデート
+
+- **[AWS Direct Connect、オハイオ州コロンバス近郊に新ロケーションを発表](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-direct-connect-edged-columbus/)** — AWS は、オハイオ州コロンバス近郊の Edged データセンターに 2 拠点目となる AWS Direct Connect ロケーションを開設しました。10 Gbps および 100 Gbps の専用接続と MACsec 暗号化をサポートし、中国を除くすべてのパブリック AWS リージョンおよび AWS GovCloud (US) リージョンへのプライベートネットワークアクセスが可能です。
+
 ## 2026-12-05 · 前日のアップデート
 
 - **[AWS Interconnect - last mile が Megaport との組み合わせで一般提供開始](https://aws.amazon.com/about-aws/whats-new/2026/12/interconnect-last-mile-ga-megaport/)** — AWS Interconnect - last mile が Megaport との組み合わせで一般提供開始となり、31 か国 1,200 か所以上のデータセンターからデータセンター・支社・コロケーション施設を AWS に接続できるようになりました。クロスコネクトの注文やルーター設定が不要で、物理的に分離された 2 拠点・4 つの冗長リンクでデフォルトプロビジョニングされ、Direct Connect ポートまで 99.99% の可用性 SLA が提供されます。

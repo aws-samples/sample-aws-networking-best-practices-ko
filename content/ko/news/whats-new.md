@@ -8,6 +8,10 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-08 · 전일 업데이트
+
+- **[AWS Direct Connect, 오하이오주 콜럼버스 인근 신규 위치 발표](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-direct-connect-edged-columbus/)** — AWS가 오하이오주 콜럼버스 인근 Edged 데이터 센터에 두 번째 AWS Direct Connect 위치를 개설했습니다. 해당 위치에서는 10Gbps 및 100Gbps 전용 연결과 MACsec 암호화를 지원하며, 중국을 제외한 모든 퍼블릭 AWS 리전 및 AWS GovCloud(US) 리전에 프라이빗 네트워크 액세스가 가능합니다.
+
 ## 2026-12-05 · 전일 업데이트
 
 - **[AWS Interconnect - last mile, Megaport와 함께 정식 출시](https://aws.amazon.com/about-aws/whats-new/2026/12/interconnect-last-mile-ga-megaport/)** — AWS Interconnect - last mile이 Megaport와 함께 정식 출시되어, 31개국 1,200개 이상의 데이터센터에서 데이터센터·지사·코로케이션 시설을 AWS에 연결할 수 있습니다. 크로스 커넥트 주문이나 라우터 설정 없이 물리적으로 이중화된 두 위치와 4개의 중복 링크로 기본 프로비저닝되며, Direct Connect 포트까지 99.99% 가용성 SLA를 제공합니다.

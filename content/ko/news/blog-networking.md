@@ -8,6 +8,12 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-08 · 주간 요약
+
+- **[AWS Ops Agent for Networking으로 네트워크 운영 간소화](https://aws.amazon.com/blogs/networking-and-content-delivery/simplifying-network-operations-with-aws-ops-agent-for-networking/)** — AWS Ops Agent for Networking이 프리뷰로 출시되어, 여러 계정과 리전에 걸친 네트워크 연결 상태 파악, 보안 유지, 장애 원인 분석을 하나의 에이전트에서 수행할 수 있습니다. 네트워킹 전문가 역할을 AWS Ops Agent에 추가하는 방식으로 동작하며, 이 게시물은 작동 원리와 시작 방법을 설명합니다.
+- **[Amazon Route 53 프라이빗 호스팅 영역의 퍼블릭 DNS 폴백 기능 소개](https://aws.amazon.com/blogs/networking-and-content-delivery/introducing-public-dns-fallback-for-amazon-route-53-private-hosted-zones/)** — Amazon Route 53 프라이빗 호스팅 영역에 퍼블릭 DNS 폴백 기능이 추가되어, 영역에 없는 도메인 이름을 NXDOMAIN 대신 퍼블릭 DNS에서 조회할 수 있게 되었습니다. 이 게시물은 VPC Resolver 및 Resolver DNS Firewall과의 연동 방식을 설명하고 스플릿-호라이즌 DNS 테스트 시나리오를 안내합니다.
+- **[Amazon EC2 at the Edge 소개: 패킷 집약적 워크로드를 위한 고성능 네트워킹 (Gated Preview)](https://aws.amazon.com/blogs/networking-and-content-delivery/introducing-amazon-ec2-at-the-edge-high-performance-networking-for-packet-intensive-workloads-gated-preview/)** — Amazon EC2 at the Edge가 Gated Preview로 공개되어, AWS 엣지 로케이션에서 EC2 인스턴스를 실행하고 인터넷 트랜짓 공급자와 단 한 홉 거리에서 패킷 집약적 워크로드를 처리할 수 있습니다. 전용 M8iden-edge 인스턴스는 인스턴스당 최대 1억 패킷/초, 100 Gbps 처리량을 제공합니다.
+
 ## 2026-11-24 · 주간 요약
 
 - **[Amazon CloudFront가 Grand Theft Auto VI 출시를 지원한 방법](https://aws.amazon.com/blogs/networking-and-content-delivery/how-amazon-cloudfront-helped-deliver-grand-theft-auto-vi-to-players/)** — 2026년 11월 19일 자정, 13년 만에 출시된 Grand Theft Auto VI의 글로벌 배포를 Amazon CloudFront가 지원했습니다. 출시 후 18시간에 걸친 대규모 트래픽을 안정적으로 처리하며 전 세계 플레이어에게 게임을 전달한 사례를 소개합니다.
