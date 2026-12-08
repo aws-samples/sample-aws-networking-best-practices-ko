@@ -36,19 +36,13 @@ Each layer adds a distinct capability: security groups enforce port and protocol
 
     ---
 
-    Stateful deep packet inspection for outbound traffic. Domain filtering via SNI/Host header or, with resolved IP validation, for non-TLS protocols, Suricata-compatible IPS signatures, and protocol-aware rule groups. The heavyweight option for environments that need full traffic inspection.
+    Stateful deep packet inspection for outbound traffic: domain filtering, Suricata-compatible IPS signatures, and protocol-aware rules. For explicit proxy and NAT, create it as a NAT/Proxy firewall; you can't convert an existing firewall, and [other settings](https://docs.aws.amazon.com/network-firewall/latest/developerguide/nfw-proxy-considerations.html) are also fixed at creation. The heavyweight option for full traffic inspection.
 
 *   :material-lan-connect: **VPC Endpoints (AWS PrivateLink)**
 
     ---
 
     Eliminate egress entirely for AWS service traffic. Gateway endpoints for S3 and DynamoDB are free; interface endpoints keep API calls off the NAT path and inside the AWS network. Not a filter — a path removal.
-
-*   :material-server-network: **AWS Network Firewall Proxy (preview)**
-
-    ---
-
-    Managed explicit forward proxy for outbound web traffic. Evaluates rules at PreDNS, PreRequest, and PostResponse phases. Replaces self-hosted Squid or proxy fleets for organizations that need application-aware egress control.
 
 *   :material-shield-account: **AWS Firewall Manager**
 
@@ -104,18 +98,17 @@ VPC endpoints don't filter traffic — they remove it from the egress path entir
 
 #### Prefer domain-based filtering over IP-based filtering for outbound controls
 
-IP addresses are unstable identifiers for internet destinations. CDNs rotate IPs, SaaS providers share IPs across tenants, and cloud services use dynamic IP pools. An allow list of IPs requires constant maintenance and breaks silently when a provider changes their infrastructure. Domain names are the stable identifier that humans and applications actually use.
+IP addresses are unstable identifiers for internet destinations: CDNs rotate them, SaaS providers share them across tenants, and cloud services draw them from dynamic pools. An IP allow list needs constant maintenance and breaks silently when a provider changes its infrastructure. **Domain names are the stable identifier**.
 
-DNS Firewall and Network Firewall both support domain-based filtering. DNS Firewall blocks at resolution time (cheapest, fastest). Network Firewall matches on the SNI field in TLS or the Host header in HTTP (catches hardcoded-IP bypass attempts). Use both: DNS Firewall as the primary domain filter, Network Firewall as the enforcement backstop.
+Filter domains at two layers. DNS Firewall is the primary filter: it blocks at resolution time, the cheapest and earliest point. Network Firewall is the backstop in the data path: it matches the SNI in TLS or the Host header in HTTP, so it catches clients that skip DNS and connect to a hardcoded IP. [Resolved IP validation](https://docs.aws.amazon.com/network-firewall/latest/developerguide/route53-resolved-ip-validation.html) closes the remaining gap in that backstop. Network Firewall checks that each connection's destination IP was returned by Route 53 Resolver in your VPCs, so a client can't send an allowed SNI or Host header to a different IP. Pair it with resolved-domain rules to filter domains over non-TLS protocols such as SFTP and SSH, and [roll it out in alert mode](#roll-out-resolved-ip-validation-in-alert-mode) before you enforce it.
 
-[Resolved IP validation](https://docs.aws.amazon.com/network-firewall/latest/developerguide/route53-resolved-ip-validation.html) strengthens that backstop. Network Firewall checks that each connection's destination IP was returned by Route 53 Resolver in your VPCs, which hardens domain rules against SNI/Host spoofing. To filter specific domains over non-TLS protocols such as SFTP and SSH, pair it with resolved-domain rules. See [Roll out resolved IP validation in alert mode](#roll-out-resolved-ip-validation-in-alert-mode) before you enforce it.
+On a NAT/Proxy firewall, the proxy resolves each destination instead of the client, and that query passes through the firewall too. Under a default-drop policy, allow each domain with two accept rules: a DNS rule, so the proxy can resolve the domain and open the `CONNECT` tunnel, and a TLS SNI rule, so a client can't open a tunnel to an allowed domain and then switch to a different SNI inside it. Expect a lag when you block a domain: the proxy caches DNS answers, so a new drop rule applies only once the cached entry expires.
 
 | Filtering approach | Strengths | Weaknesses |
 | --- | --- | --- |
 | **IP-based (security groups, NACLs)** | Zero cost, always available, no additional service needed | IPs change, CDNs share IPs, impossible to maintain for SaaS destinations |
 | **Domain-based at DNS (DNS Firewall)** | Low cost, prevents connection before it starts, covers all protocols | Bypassed by hardcoded IPs, DNS-over-HTTPS, or IP-literal URLs |
-| **Domain-based in the data path (Network Firewall)** | Catches connections regardless of how the IP was resolved; with resolved IP validation and resolved-domain rules, covers non-TLS protocols and hardens rules against SNI spoofing | Adds inspection cost, encrypted payload not visible; resolved IP validation needs a dedicated DNS Firewall rule group and zone-aligned routing (see [Roll out resolved IP validation in alert mode](#roll-out-resolved-ip-validation-in-alert-mode)) |
-| **Explicit proxy (Network Firewall Proxy)** | Full request-level visibility, URL path filtering, response inspection | Requires application configuration, preview service, higher operational complexity |
+| **Domain-based in the data path (Network Firewall, routed or NAT/Proxy)** | Catches connections regardless of how the IP was resolved; with resolved IP validation, covers non-TLS protocols and resists SNI spoofing | Adds inspection cost; URL paths need TLS inspection; NAT/Proxy needs client proxy settings; resolved IP validation needs a dedicated DNS Firewall rule group and zone-aligned routing (see [Roll out resolved IP validation in alert mode](#roll-out-resolved-ip-validation-in-alert-mode)) |
 
 #### Roll out resolved IP validation in alert mode
 
@@ -163,20 +156,26 @@ AWS provides [managed domain lists](https://docs.aws.amazon.com/Route53/latest/D
 
 ### Workload-aware egress
 
+A CIDR says where traffic came from, not which workload sent it. A rule that allows `api.payments.example.com` for a VPC CIDR allows it for every workload in that VPC. Network Firewall can match on the sending workload instead; which source to use depends on what separates the workload from its neighbors and how egress reaches the firewall.
+
+#### Match egress on resource context behind a transit gateway
+
+When the workload has its own VPC, subnet, or security group and a transit gateway-attached firewall inspects egress, match on resource context. A [context-aware rule](https://docs.aws.amazon.com/network-firewall/latest/developerguide/context-aware-rules.html) names the sending VPC, subnet, security group, or transit gateway attachment, so the allow list follows the workload instead of its CIDR. Match on source context only. The firewall learns destination context from the return packet, and on egress that packet comes back through the NAT gateway, so the destination context is the egress VPC, not the internet host ([Network Firewall context-aware rules blog post](https://aws.amazon.com/blogs/security/introducing-context-aware-rules-for-aws-network-firewall/)).
+
+Pair the source context with [domain-based rules](#prefer-domain-based-filtering-over-ip-based-filtering-for-outbound-controls) for the destination. Per-VPC firewalls and Cloud WAN service insertion don't receive resource context. For the failure modes, see [Write firewall rules against resource context on Transit Gateway network function attachments](perimeter-inbound.md#write-firewall-rules-against-resource-context-on-transit-gateway-network-function-attachments).
+
 #### Scope egress rules to container workloads
 
-In a VPC that runs Amazon ECS tasks or Amazon EKS pods, a CIDR tells you where workloads run but not which one is sending — so a rule allowing `api.payments.example.com` for that CIDR allows it for every workload there, and the task and pod IPs change too fast to pin down with a static IP set. A container association closes that gap: it tracks the running tasks and pods as a dynamic source IP set that a stateful rule can match on, so a rule can name a specific workload as well as a destination — only the payments workloads may reach the payment provider's domain, even though they share the VPC and egress path with everything else.
+When workloads share a VPC, subnet, and security group, as Amazon ECS tasks and Amazon EKS pods usually do, use a container association. Task and pod IP addresses change too fast for a static IP set. A container association tracks the running tasks and pods as a dynamic source IP set that a stateful rule matches on, so only the payments workloads reach the payment provider's domain, even though they share the VPC and egress path with everything else. Choose the workloads with attribute filters: Kubernetes namespaces and labels for Amazon EKS, container-instance attributes for Amazon ECS. A wildcard groups related variants (`app=payments-*` covers `payments-api` and `payments-worker`); keep patterns narrow, because a broad wildcard also picks up future workloads whose names match. When one of these constraints isn't met, the rule never matches and nothing reports an error:
 
-You choose which workloads an association tracks with attribute filters — Kubernetes namespaces and labels for Amazon EKS, container-instance attributes for Amazon ECS — and a wildcard groups related variants under one filter (`app=payments-*` covers `payments-api` and `payments-worker`). Keep patterns narrow, since a broad wildcard also picks up future workloads whose names happen to match.
+* **Amazon EKS:** disable source NAT on the VPC CNI, or the firewall sees the node IP instead of the pod IP. To confirm it's off in an IPv4 cluster, read the egress records on the node's network interface in a flow log with [Amazon EKS fields](../observability/internal-traffic.md#add-amazon-ecs-and-amazon-eks-fields-in-vpcs-that-run-containers): traffic leaving the VPC should name the pod, not show the node address and `-`. NAT gateway records read `-` either way. In IPv6 clusters, pod traffic to IPv6 destinations keeps the pod's IPv6 address, but pod traffic to IPv4 destinations always leaves through the node's IPv4 address and reads `-` in the flow log, so scope that traffic at the node or subnet level.
+* **Amazon ECS:** tasks must use `awsvpc` network mode. Attribute filters work only on Amazon EC2 container instances; Fargate tasks have no attributes, so track them with an unfiltered association.
+* **Rule groups:** a rule group references either container associations or regular IP sets and prefix lists, never both.
+* **Multi-account and multi-Region:** an association tracks clusters only in its own account and Region. For centralized egress, create one in each workload account and Region and share it to the networking account through AWS RAM.
 
-#### Validate container-association constraints
+#### Combine resource context and container associations on a shared firewall
 
-A container association fails open in subtle ways: when a constraint below isn't met the rule simply never matches, with no error. Check these before relying on the pattern:
-
-* **Amazon EKS** — disable source NAT on the VPC CNI, or the firewall sees the node IP instead of the pod IP and the rule never matches. To confirm it's off in an IPv4 cluster, read the egress records on the node's network interface in a flow log with [Amazon EKS fields](../observability/internal-traffic.md#add-amazon-ecs-and-amazon-eks-fields-in-vpcs-that-run-containers): traffic leaving the VPC should name the pod, not show the node address and `-`. NAT gateway records read `-` either way. In IPv6 clusters, pod traffic to IPv6 destinations keeps the pod's IPv6 address, so the pod stays named. Pod traffic to IPv4 destinations always leaves through the node's IPv4 address and reads `-` in the flow log, so scope that traffic at the node or subnet level.
-* **Amazon ECS** — tasks must use `awsvpc` network mode. Attribute filters work only on Amazon EC2 container instances; Fargate tasks have no attributes, so track them with an unfiltered association.
-* **Rule groups** — a rule group references either container associations or regular IP sets/prefix lists, never both. Keep them separate.
-* **Multi-account and multi-Region** — an association tracks clusters only in its own account and Region. For centralized egress, create one in each workload account and Region and share it to the networking account through AWS RAM.
+On a transit gateway-attached firewall that inspects egress for both clusters and other workloads, scope instances and whole VPCs with resource context, and pods and tasks inside shared cluster VPCs with container associations, each in its own rule group in the same policy. Resource context also covers the traffic a container association can't see: pod traffic that leaves through the node's address, such as IPv6 pods reaching IPv4 destinations, can still be scoped by the node's subnet or security group.
 
 ### Data exfiltration prevention
 
@@ -310,7 +309,7 @@ DNS Firewall is **not sufficient alone** when:
 
 * Workloads connect to hardcoded IPs (use Network Firewall)
 * You need payload inspection or IPS signatures (use Network Firewall)
-* You need to filter by URL path, not just domain (use Network Firewall Proxy)
+* You need to filter by URL path, not just domain (use Network Firewall with TLS inspection; a NAT/Proxy firewall can scope decryption to the domains that need it, but TLS inspection doesn't work through VPC endpoint associations in other accounts)
 
 **AWS Network Firewall** is the right choice when:
 
@@ -319,12 +318,15 @@ DNS Firewall is **not sufficient alone** when:
 * You must catch connections to hardcoded IPs that bypass DNS
 * Domain filtering via SNI, or via resolved IP validation for non-TLS protocols, is needed as a backstop to DNS Firewall
 * Egress policy must differ between Amazon ECS or Amazon EKS workloads that share a VPC or subnet (use container associations)
+* You're replacing a self-hosted Squid or other forward-proxy fleet (use a NAT/Proxy firewall). The proxy hostname resolves only to the firewall endpoint in the client's own Availability Zone, with no failover, so run the firewall in every Availability Zone that has clients
+* Centralized IPv4 egress must serve VPCs with overlapping CIDRs through one set of egress IP addresses (use a NAT/Proxy firewall). Its NAT gateways use IPv4 addresses, so IPv6 still exits each VPC through its egress-only internet gateway (see [Understand that there is no managed NAT66](#understand-that-there-is-no-managed-nat66))
 
 Network Firewall is **not the right choice** when:
 
 * DNS Firewall alone covers your domain-filtering needs (avoid the cost)
 * The workload has no internet egress (no traffic to inspect)
 * Budget constraints make per-endpoint-hour charges prohibitive (use DNS Firewall as primary)
+* As a NAT/Proxy firewall, when the destination must see the client source IP or the firewall must attach to a transit gateway or AWS Cloud WAN (use a routed firewall)
 
 **VPC Endpoints** are the right choice when:
 
@@ -332,19 +334,13 @@ Network Firewall is **not the right choice** when:
 * You want to reduce NAT gateway processing costs
 * Security policy requires AWS API traffic to stay off the internet path
 
-**AWS Network Firewall Proxy (preview)** is the right choice when:
-
-* You need explicit forward-proxy semantics (URL-level filtering, request/response inspection)
-* You're currently running self-hosted Squid or proxy fleets
-* Application-aware egress control is required (not just domain-level)
-
 ## Combining outbound controls with other services
 
 | Combination | Outbound control provides | Other service provides |
 | --- | --- | --- |
 | **DNS Firewall + VPC Endpoints** | Domain-based blocking for internet-bound traffic | Path elimination for AWS service traffic (never hits DNS Firewall for endpoint-resolved names) |
 | **DNS Firewall + Network Firewall** | First-pass domain filtering at DNS resolution (cheap, fast) | Second-pass inspection of actual traffic (catches hardcoded IPs, IPS signatures, protocol violations) |
-| **Network Firewall + NAT gateway** | Stateful inspection before traffic exits | Address translation and egress path for IPv4 |
+| **Network Firewall + NAT gateway** | Stateful inspection before traffic exits | Address translation and egress path for IPv4: with a routed firewall, your own NAT gateway after the firewall endpoint, which preserves the client source IP through inspection; with a NAT/Proxy firewall, NAT gateways that the firewall creates, which replace the client source IP |
 | **Security Groups + DNS Firewall** | Port/protocol restriction at the ENI | Domain-based restriction at DNS resolution |
 | **Firewall Manager + DNS Firewall** | Centralized policy definition and automatic deployment | Per-VPC DNS query filtering |
 | **Firewall Manager + Network Firewall** | Centralized rule group management across accounts | Per-VPC or centralized-VPC traffic inspection |
@@ -420,13 +416,13 @@ The [Internet Connectivity](../connectivity/internet.md) page covers the archite
 
     [:octicons-arrow-right-24: NAT gateway pricing](https://aws.amazon.com/vpc/pricing/)
 
-*   :material-post: **AWS Network Firewall Proxy (preview)**
+*   :material-file-document: **Network Firewall NAT/Proxy firewall**
 
     ---
 
-    Managed explicit forward proxy for outbound web traffic with request-level rule evaluation.
+    Explicit forward proxy and NAT gateways that the firewall creates, requirements, settings fixed at creation, and differences from a routed firewall.
 
-    [:octicons-arrow-right-24: Announcement](https://aws.amazon.com/about-aws/whats-new/2025/11/aws-network-firewall-proxy-preview/)
+    [:octicons-arrow-right-24: NAT/Proxy firewall documentation](https://docs.aws.amazon.com/network-firewall/latest/developerguide/nfw-proxy.html)
 
 </div>
 

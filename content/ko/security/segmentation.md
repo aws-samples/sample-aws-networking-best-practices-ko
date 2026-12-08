@@ -5,11 +5,11 @@
 
 네트워크 세분화는 선택 사항이 아닙니다. 침해 사고가 발생했을 때(발생 여부가 아니라 시기의 문제입니다) 장애 반경을 제한하는 핵심 보안 제어입니다. 모든 AWS 네트워크는 계정 수준 격리부터 리소스별 보안 그룹에 이르기까지 여러 계층에서 세분화되어야 합니다. "세분화가 필요한가?"가 아니라 "몇 개의 세분화 계층이 필요하며, 각 계층을 어떤 메커니즘으로 적용할 것인가?"가 핵심 질문입니다.
 
-AWS는 다섯 가지 계층에서 세분화를 제공하며, 각 계층은 서로 다른 적용 특성, 운영 오버헤드, 비용 구조를 가집니다. 가장 강력한 경계는 상위(계정)에 있고, 가장 세밀한 제어는 하위(애플리케이션 계층 인증)에 있습니다. 잘 설계된 네트워크는 여러 계층을 동시에 활용합니다. 이는 네트워크 아키텍처에 심층 방어(defense in depth)를 적용하는 것입니다.
+AWS는 다섯 가지 계층에서 세분화를 제공하며, 각 계층은 서로 다른 적용 특성, 운영 오버헤드, 비용 영향을 가집니다. 가장 강력한 경계는 상위(계정)에 있고, 가장 세밀한 제어는 하위(애플리케이션 계층 인증)에 있습니다. 잘 설계된 네트워크는 여러 계층을 동시에 활용합니다. 이는 네트워크 아키텍처에 적용된 심층 방어(defense in depth)입니다.
 
 이 페이지는 세분화 계층 구조를 기준으로 구성되어 있습니다. 가장 강력한 격리 경계(계정)부터 가장 세밀한 제어(ID 기반 애플리케이션 인증)까지 순서대로 다룹니다. 각 계층은 심층 방어를 강화하며, 어느 단일 계층만으로는 충분하지 않습니다.
 
-![가장 강력한 경계(AWS 계정)부터 가장 세밀한 제어(VPC Lattice를 통한 애플리케이션 인증)까지 다섯 계층을 보여주는 세분화 계층 구조](../assets/security/segmentation-hierarchy.png)
+![가장 강력한 계층(AWS 계정)부터 가장 세밀한 계층(VPC Lattice를 통한 애플리케이션 인증)까지 다섯 계층을 보여주는 세분화 계층 구조](../assets/security/segmentation-hierarchy.png)
 /// caption
 세분화 계층 구조 — [Drawio 소스](../assets/security/segmentation-hierarchy.drawio)
 ///
@@ -44,21 +44,21 @@ AWS는 다섯 가지 계층에서 세분화를 제공하며, 각 계층은 서�
 
     ---
 
-    VPC Lattice 인증 정책은 네트워크 위치가 아닌 호출자 ID(IAM 주체)를 기반으로 액세스를 적용합니다. 워크로드의 권한은 어떤 VPC나 서브넷에서 실행되든 관계없이 동일하게 적용됩니다.
+    VPC Lattice 인증 정책은 네트워크 위치가 아닌 호출자 ID(IAM 주체)를 기반으로 액세스를 적용합니다. 워크로드의 권한은 어떤 VPC나 서브넷에서 실행되든 관계없이 워크로드를 따라갑니다.
 
 *   :material-eye: **세그먼트 간 검사**
 
     ---
 
-    Cloud WAN 서비스 삽입 또는 Transit Gateway 라우팅을 통해 세그먼트 사이에 삽입된 AWS Network Firewall 또는 서드파티 어플라이언스로, 신뢰 경계에서 심층 패킷 검사를 제공합니다.
+    Cloud WAN 서비스 삽입 또는 Transit Gateway 라우팅을 통해 세그먼트 사이에 삽입된 AWS Network Firewall 또는 서드파티 어플라이언스가 신뢰 경계에서 심층 패킷 검사를 제공합니다.
 
 </div>
 
 ## 계정 수준 격리 — 가장 강력한 경계 {#account-level-isolation-the-strongest-boundary}
 
-AWS 계정은 사용 가능한 가장 강력한 세분화 메커니즘입니다. 각 계정은 완전히 분리된 IAM 네임스페이스, 네트워크 네임스페이스, 그리고 독립적인 청구 단위입니다. 계정 간에는 암묵적인 연결, 공유 IAM 주체, 공유 리소스 할당량이 존재하지 않습니다.
+AWS 계정은 사용 가능한 가장 강력한 세분화 메커니즘입니다. 각 계정은 완전히 분리된 IAM 네임스페이스, 네트워크 네임스페이스, 그리고 독립적인 빌링 엔터티입니다. 계정 간에는 암묵적인 연결, 공유 IAM 주체, 공유 리소스 할당량이 존재하지 않습니다.
 
-이것이 바로 멀티 계정 아키텍처가 프로덕션 AWS 환경의 기본 권장 사항인 이유입니다. 신뢰 수준이 다른 워크로드를 별도의 계정에 배치하면, 한 계정의 IAM 주체가 완전히 침해되더라도 다른 계정의 리소스에 직접 액세스할 수 없습니다.
+이것이 바로 멀티 계정 아키텍처가 프로덕션 AWS 환경의 기본 권장 사항인 이유입니다. 서로 다른 신뢰 수준을 가진 워크로드를 별도의 계정에 배치하면, 한 계정의 IAM 주체가 완전히 침해되더라도 다른 계정의 리소스에 직접 액세스할 수 없습니다.
 
 ***핵심 인사이트:*** *계정 수준 격리는 무료이며, 네트워킹 구성이 필요 없고, 가장 강력한 장애 반경 억제를 제공합니다. 첫 번째 세분화 결정으로 활용하세요.*
 
@@ -111,9 +111,9 @@ VPC 내에서 서브넷과 라우팅 테이블을 결합하면 라우팅 기반 
 | **퍼블릭** | 인터넷 게이트웨이로 라우팅 | 로드 밸런서, 배스천 호스트, NAT 게이트웨이 |
 | **프라이빗** | NAT 게이트웨이로 라우팅(또는 인터넷 경로 없음) | 애플리케이션 워크로드, 데이터베이스 |
 | **격리** | VPC 외부로의 경로 없음 | 민감한 데이터 저장소, 컴플라이언스 범위 리소스 |
-| **방화벽** | Network Firewall 엔드포인트를 통해 라우팅 | VPC로 유입·유출되는 트래픽의 검사 계층 |
+| **방화벽** | Network Firewall 엔드포인트를 통해 라우팅 | VPC 진입/이탈 트래픽 검사 계층 |
 
-라우팅 테이블은 IP 라우팅 계층에서 세분화를 적용합니다. 격리된 서브넷의 리소스는 경로 자체가 존재하지 않기 때문에 물리적으로 인터넷에 도달할 수 없습니다. 이는 필터링 계층이 아닌 라우팅 계층에서 동작하므로, 보안 그룹의 거부 규칙보다 더 강력한 제어 방식입니다.
+라우팅 테이블은 IP 라우팅 계층에서 세분화를 적용합니다. 격리된 서브넷에 있는 리소스는 경로 자체가 존재하지 않기 때문에 물리적으로 인터넷에 도달할 수 없습니다. 이는 보안 그룹의 거부 규칙보다 강력한 방식으로, 필터링 계층이 아닌 라우팅 계층에서 동작하기 때문입니다.
 
 ## 보안 그룹 — 마이크로 세분화 {#security-groups-micro-segmentation}
 
@@ -157,7 +157,7 @@ SecurityGroupIngress:
 
 ## Cloud WAN 세그먼트 — 정책 기반 네트워크 세분화 {#cloud-wan-segments-policy-driven-network-segmentation}
 
-AWS Cloud WAN 세그먼트는 멀티 리전 전체 네트워크에 걸쳐 라우팅 계층에서 네트워크 세분화를 제공합니다. 각 세그먼트는 격리된 라우팅 도메인으로, 서로 다른 세그먼트에 연결된 VPC는 네트워크 정책의 세그먼트 공유 또는 서비스 삽입 규칙을 통해 명시적으로 허용하지 않는 한 통신할 수 없습니다.
+AWS Cloud WAN 세그먼트는 멀티 리전 전체 네트워크에서 라우팅 계층의 네트워크 세분화를 제공합니다. 각 세그먼트는 격리된 라우팅 도메인으로, 서로 다른 세그먼트에 연결된 VPC는 네트워크 정책의 세그먼트 공유 또는 서비스 삽입 규칙을 통해 명시적으로 허용하지 않는 한 통신할 수 없습니다.
 
 다음과 같은 요구 사항이 있을 때 세그먼트가 적합한 도구입니다.
 
@@ -175,12 +175,13 @@ AWS Cloud WAN 세그먼트는 멀티 리전 전체 네트워크에 걸쳐 라우
 | **범위** | 글로벌(멀티 리전, 단일 정책) | 리전(TGW별) |
 | **관리** | 선언적 네트워크 정책 | TGW별 수동 라우팅 테이블 구성 |
 | **자동화** | 태그 기반 어태치먼트 수락 | 수동 또는 커스텀 자동화 |
-| **서비스 삽입** | 내장 정책 구성 요소 | 검사 VPC를 통한 수동 라우팅 |
+| **서비스 삽입** | 기본 제공 정책 구성(네트워크 함수 그룹 내 검사 VPC) | 네트워크 함수 어태치먼트(Network Firewall 또는 GWLB) 또는 검사 VPC로의 정적 경로 |
 | **트래픽 분류** | 세그먼트 내 목적지 기반 | 목적지 기반, 선택적 5-튜플 정책 기반 라우팅(소스 및 목적지 CIDR, 포트, 프로토콜) |
 | **비용** | 코어 네트워크 엣지 + 어태치먼트 + 데이터 처리 | TGW 어태치먼트 + 데이터 처리 |
-| **적합한 환경** | 계정 10개 이상, 멀티 리전, 또는 중앙 집중식 거버넌스가 필요한 조직 | 단일 리전 환경, Cloud WAN으로 마이그레이션 중, 또는 소스·포트·프로토콜 기반 세분화가 필요한 경우 |
+| **방화벽 규칙의 리소스 컨텍스트** | 사용 불가 | 네트워크 함수 어태치먼트 및 [컨텍스트 스토어](https://docs.aws.amazon.com/network-manager/latest/tgwnm/context-stores.html) |
+| **적합한 환경** | 계정 10개 이상, 멀티 리전, 또는 중앙 집중식 거버넌스가 필요한 조직 | 단일 리전 환경, Cloud WAN으로 마이그레이션 중, 또는 소스·포트·프로토콜·리소스 ID 기반 세분화가 필요한 경우 |
 
-신규 멀티 계정 배포에는 Cloud WAN 세그먼트가 권장 방식입니다. 기존 Transit Gateway 환경의 경우 TGW와 Cloud WAN을 피어링하여 점진적으로 마이그레이션할 수 있습니다(마이그레이션 가이드는 [AWS 내부 연결](../connectivity/within-aws.md)을 참조하세요).
+신규 멀티 계정 배포에는 Cloud WAN 세그먼트가 권장 방식입니다. 단, CIDR 대신 VPC, 서브넷, 보안 그룹을 기준으로 방화벽 규칙을 매칭해야 하는 경우에는 Transit Gateway가 필요합니다. 기존 Transit Gateway 환경에서는 TGW와 Cloud WAN을 피어링하여 점진적으로 마이그레이션할 수 있습니다(마이그레이션 가이드는 [AWS 내 연결](../connectivity/within-aws.md)을 참조하세요).
 
 ### 네트워크 세분화 적용의 비용 영향 {#cost-implications-of-network-segmentation-enforcement}
 
@@ -237,16 +238,16 @@ VPC Lattice 인증 정책은 네트워크 위치가 아닌 검증된 ID를 기�
 }
 ```
 
-이 정책은 다음을 의미합니다: "계정 111122223333의 OrderService 역할만 결제 서비스에 POST 요청을 보낼 수 있다" — OrderService가 어떤 VPC, 서브넷, 또는 IP 주소에서 실행되든 관계없이 적용됩니다. 이는 네트워크 잘못된 구성으로도 우회할 수 없는 세분화입니다.
+이 정책의 의미는 다음과 같습니다: "계정 111122223333의 OrderService 역할만 결제 서비스에 POST 요청을 보낼 수 있다" — OrderService가 어떤 VPC, 서브넷, 또는 IP 주소에서 실행되든 관계없이 적용됩니다. 이는 네트워크 잘못된 구성으로도 우회할 수 없는 세분화입니다.
 
 ***핵심 인사이트:*** *네트워크 세분화와 ID 기반 세분화는 경쟁 관계가 아니라 상호 보완적입니다. 인프라 계층에서 장애 반경을 제한하기 위해 네트워크 세분화를 활용하고, 애플리케이션 계층에서 최소 권한을 적용하기 위해 ID 기반 세분화를 활용하세요.*
 
 ## 세그먼트 간 검사를 위한 서비스 삽입 {#service-insertion-for-inter-segment-inspection}
 
-세그먼트 간 통신이 필요한 경우, 위협 탐지, 컴플라이언스, 또는 정책 적용을 위해 해당 트래픽을 검사해야 할 수 있습니다. AWS Cloud WAN 서비스 삽입과 Transit Gateway 라우팅은 모두 AWS Network Firewall 또는 서드파티 어플라이언스를 실행하는 검사 VPC를 통해 세그먼트 간 트래픽을 전달하는 방식을 지원합니다. `send-via`를 사용하는 서비스 삽입은 검사 VPC만 지원하며, [Amazon VPC SSE 연결](https://docs.aws.amazon.com/network-manager/latest/cloudwan/cloudwan-sse-attachment.html#cloudwan-sse-attachment-limits) 어태치먼트는 세그먼트 간 검사 홉으로 동작할 수 없습니다.
+세그먼트 간 통신이 필요한 경우, 위협 탐지, 컴플라이언스, 또는 정책 적용을 위해 해당 트래픽을 검사해야 할 수 있습니다. AWS Cloud WAN 서비스 삽입은 세그먼트 간 트래픽을 AWS Network Firewall 또는 서드파티 어플라이언스가 실행되는 검사 VPC를 통해 전달합니다. Transit Gateway는 [네트워크 함수 어태치먼트](../connectivity/within-aws.md#attach-inspection-using-a-network-function-attachment)(Network Firewall 또는 GWLB) 또는 검사 VPC로의 정적 경로를 사용합니다. `send-via`를 사용하는 서비스 삽입은 검사 VPC만 지원하며, [Amazon VPC SSE 연결](https://docs.aws.amazon.com/network-manager/latest/cloudwan/cloudwan-sse-attachment.html#cloudwan-sse-attachment-limits) 어태치먼트는 세그먼트 간 검사 홉으로 동작할 수 없습니다.
 
 !!! tip "검사 규칙의 컨테이너 워크로드"
-    AWS Network Firewall 컨테이너 연결은 Amazon ECS 태스크 및 Amazon EKS 파드 라이프사이클 이벤트로부터 동적 IP 세트를 유지하므로, 세그먼트 간 검사 규칙이 전체 세그먼트 CIDR 대신 특정 워크로드를 대상으로 지정할 수 있습니다. 연결은 규칙이 일치하는 대상만 변경하며, 라우팅(Cloud WAN 서비스 삽입 또는 Transit Gateway)은 여전히 방화벽에 도달하는 트래픽을 결정합니다. 계정별/리전별 공유 및 자동으로 매칭을 차단하는 제약 사항에 대해서는 [컨테이너 워크로드로 이그레스 규칙 범위 지정](outbound.md#scope-egress-rules-to-container-workloads)을 참조하세요.
+    AWS Network Firewall 컨테이너 연결은 Amazon ECS 태스크 및 Amazon EKS 파드 라이프사이클 이벤트로부터 동적 IP 세트를 유지하므로, 세그먼트 간 검사 규칙이 전체 세그먼트 CIDR 대신 특정 워크로드를 대상으로 지정할 수 있습니다. 연결은 규칙이 일치하는 대상만 변경하며, 라우팅(Cloud WAN 서비스 삽입 또는 Transit Gateway)은 여전히 방화벽에 도달하는 트래픽을 결정합니다. 계정/리전별 공유 및 일치를 자동으로 차단하는 제약 사항은 [컨테이너 워크로드로 이그레스 규칙 범위 지정](outbound.md#scope-egress-rules-to-container-workloads)을 참조하세요. Transit Gateway에서는 [리소스 컨텍스트](#transit-gateway-resource-context-pattern)를 통해 해당 공유 없이 VPC, 서브넷, 보안 그룹을 대상으로 지정할 수 있습니다.
 
 ### Cloud WAN 서비스 삽입 패턴 {#cloud-wan-service-insertion-pattern}
 
@@ -271,11 +272,15 @@ Cloud WAN 네트워크 정책에서 검사 규칙을 정의하여 특정 세그�
 
 이 설정은 `production` 세그먼트에서 `hybrid` 또는 `shared-services`로 향하는 모든 트래픽을 검사 방화벽을 통해 강제 전달합니다. 이는 수동 라우팅 테이블 조작이 아닌 네트워크 정책 수준에서 적용됩니다.
 
+### Transit Gateway 리소스 컨텍스트 패턴 {#transit-gateway-resource-context-pattern}
+
+Transit Gateway에서는 [컨텍스트 스토어](https://docs.aws.amazon.com/network-manager/latest/tgwnm/context-stores.html)를 통해 세그먼트 간 규칙에서 세그먼트 CIDR 대신 VPC, 서브넷, 보안 그룹, 어태치먼트를 지정할 수 있습니다. 이 기능은 Transit Gateway가 [네트워크 함수 어태치먼트](../connectivity/within-aws.md#attach-inspection-using-a-network-function-attachment)로 라우팅하는 트래픽에만 적용되며, VPC 내부 트래픽은 방화벽에 도달하지 않으므로 규칙이 필요한 계층은 별도의 VPC에 배치해야 합니다. 컨텍스트는 Transit Gateway 뒤의 모든 리소스를 포함하며, 컨테이너 연결은 Amazon ECS 태스크 및 Amazon EKS 파드만 포함하지만 Cloud WAN을 포함한 모든 방화벽 경로에서 동작합니다. 장애 모드에 대한 자세한 내용은 [Transit Gateway 네트워크 함수 어태치먼트의 리소스 컨텍스트에 대한 방화벽 규칙 작성](perimeter-inbound.md#write-firewall-rules-against-resource-context-on-transit-gateway-network-function-attachments)을 참조하세요.
+
 ### AWS PrivateLink — 선택적 노출을 통한 세분화 {#aws-privatelink-segmentation-through-selective-exposure}
 
-AWS PrivateLink는 다른 세분화 모델을 제공합니다. 네트워크를 연결한 후 트래픽을 필터링하는 방식 대신, 네트워크 수준의 연결 없이 경계를 넘어 특정 서비스만 노출합니다. 소비자 VPC는 공급자의 서비스에 도달하는 ENI를 얻게 되며, 공급자 네트워크의 다른 리소스에는 접근할 수 없습니다.
+AWS PrivateLink는 다른 세분화 모델을 제공합니다. 네트워크를 연결한 후 트래픽을 필터링하는 방식 대신, 네트워크 수준의 연결 없이 경계를 넘어 특정 서비스만 노출합니다. 소비자 VPC는 공급자의 서비스에 접근하는 ENI를 얻으며, 공급자 네트워크의 다른 리소스에는 접근할 수 없습니다.
 
-이는 필터링에 의한 세분화가 아닌 설계에 의한 세분화입니다. 다음과 같은 경우에 PrivateLink를 사용하세요.
+이는 필터링에 의한 세분화가 아닌 설계에 의한 세분화입니다. 다음과 같은 경우 PrivateLink를 사용하세요.
 
 * 네트워크 수준의 액세스를 부여하지 않고 다른 계정에 단일 서비스를 노출하려는 경우
 * 공급자와 소비자 간에 특정 서비스 이외의 IP 수준 연결이 없어야 하는 경우
@@ -294,11 +299,11 @@ AWS PrivateLink는 다른 세분화 모델을 제공합니다. 네트워크를 �
 1. **계정** — 신뢰 수준, 컴플라이언스 범위, 팀 소유권에 따라 워크로드를 분리
 2. **VPC** — 계정 내에서 연결 요구사항과 수명 주기에 따라 분리
 3. **Cloud WAN 세그먼트 / TGW 라우팅 테이블** — 라우팅 계층에서 VPC 간 통신 제어
-4. **서브넷 및 라우팅 테이블** — VPC 내에서 라우팅 요구사항(퍼블릭/프라이빗/격리)에 따라 분리
+4. **서브넷 및 라우팅 테이블** — VPC 내에서 라우팅 요구사항에 따라 분리(퍼블릭/프라이빗/격리)
 5. **보안 그룹** — 참조 기반 규칙을 활용한 리소스별 마이크로 세분화
 6. **VPC Lattice 인증 정책** — 서비스별 ID 기반 액세스 제어
 
-각 계층은 심층 방어를 강화합니다. 한 계층에서 장애가 발생하더라도(예: 잘못 구성된 보안 그룹), 상위 계층(워크로드가 별도 계정의 격리된 VPC에 위치)이 이를 차단합니다.
+각 계층은 심층 방어를 강화합니다. 한 계층에서 장애가 발생하더라도(예: 잘못 구성된 보안 그룹), 상위 계층(워크로드가 별도 계정의 격리된 VPC에 위치)에 의해 영향이 차단됩니다.
 
 #### 세분화를 컴플라이언스 요구사항에 맞추기 {#align-segmentation-with-compliance-requirements}
 
@@ -311,7 +316,7 @@ AWS PrivateLink는 다른 세분화 모델을 제공합니다. 네트워크를 �
 | **SOC 2 환경 분리** | 프로덕션과 비프로덕션을 위한 별도 OU + 검사 없이는 OU 간 연결 불가 |
 | **데이터 레지던시** | 리전 간 데이터 흐름을 차단하는 리전별 Cloud WAN 세그먼트 |
 
-***핵심 인사이트:*** *컴플라이언스 기반 세분화는 계정 및 OU 경계에 매핑될 때 감사가 더 용이합니다. 감사자는 "모든 PCI 워크로드에 올바른 보안 그룹 규칙이 적용되어 있는가"보다 "모든 PCI 워크로드가 PCI OU에 있는가"를 훨씬 쉽게 검증할 수 있습니다.*
+***핵심 인사이트:*** *컴플라이언스 기반 세분화는 계정 및 OU 경계에 매핑될 때 감사가 더 용이합니다. 감사자 입장에서 "모든 PCI 워크로드에 올바른 보안 그룹 규칙이 적용되어 있는지"보다 "모든 PCI 워크로드가 PCI OU에 있는지"를 확인하는 것이 훨씬 간단합니다.*
 
 ### 마이크로 세분화를 효과적으로 구현하기 {#implement-micro-segmentation-effectively}
 
@@ -354,7 +359,7 @@ AWS PrivateLink는 다른 세분화 모델을 제공합니다. 네트워크를 �
 
 #### 전용 계정에서 네트워크 연결을 중앙 집중식으로 관리하기 {#centralize-network-connectivity-in-a-dedicated-account}
 
-Transit Gateway, Cloud WAN 코어 네트워크, 공유 검사 VPC를 Infrastructure OU 내의 전용 네트워킹 계정에 배치하세요. AWS RAM을 통해 워크로드 계정에 연결을 공유하세요. 이를 통해 네트워킹 팀이 세분화 적용에 대한 제어권을 유지할 수 있습니다.
+Transit Gateway, Cloud WAN 코어 네트워크, 공유 검사 VPC는 Infrastructure OU 내의 전용 네트워킹 계정에 배치하세요. AWS RAM을 통해 워크로드 계정에 연결을 공유하세요. 이를 통해 네트워킹 팀이 세분화 적용에 대한 제어권을 유지할 수 있습니다.
 
 ### IPv6 세분화 계획하기 {#plan-for-ipv6-segmentation}
 
@@ -392,7 +397,7 @@ IPv4에 적용되는 모든 세분화 제어는 IPv6에도 동일하게 적용�
 
     ---
 
-    보안 그룹, NACL 및 VPC 수준 보안 제어를 다루는 AWS 문서입니다.
+    보안 그룹, NACL 및 VPC 수준 보안 제어를 다루는 AWS 공식 문서입니다.
 
     [:octicons-arrow-right-24: VPC 보안](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-best-practices.html)
 
@@ -404,7 +409,7 @@ IPv4에 적용되는 모든 세분화 제어는 IPv6에도 동일하게 적용�
 
     [:octicons-arrow-right-24: Cloud WAN 세그먼트](https://docs.aws.amazon.com/vpc/latest/cloudwan/cloudwan-policy-segments.html)
 
-*   :material-file-document: **VPC용 보안 그룹**
+*   :material-file-document: **VPC 보안 그룹**
 
     ---
 
@@ -420,13 +425,13 @@ IPv4에 적용되는 모든 세분화 제어는 IPv6에도 동일하게 적용�
 
     [:octicons-arrow-right-24: 인증 정책](https://docs.aws.amazon.com/vpc-lattice/latest/ug/auth-policies.html)
 
-*   :material-post: **Cloud WAN으로 멀티 계정 네트워크 구축**
+*   :material-post: **Cloud WAN으로 멀티 계정 네트워크 구축하기**
 
     ---
 
-    멀티 계정 환경에서 Cloud WAN을 활용한 세분화 패턴을 보여주는 아키텍처 안내입니다.
+    멀티 계정 환경에서 Cloud WAN을 활용한 세분화 패턴을 보여주는 아키텍처 안내 문서입니다.
 
-    [:octicons-arrow-right-24: 블로그 게시물](https://aws.amazon.com/blogs/networking-and-content-delivery/category/networking-content-delivery/aws-cloud-wan/)
+    [:octicons-arrow-right-24: 블로그 포스트](https://aws.amazon.com/blogs/networking-and-content-delivery/category/networking-content-delivery/aws-cloud-wan/)
 
 *   :material-file-document: **AWS Network Firewall 배포 모델**
 
@@ -435,6 +440,14 @@ IPv4에 적용되는 모든 세분화 제어는 IPv6에도 동일하게 적용�
     세그먼트 간 검사를 위한 Network Firewall 배포 참조 아키텍처입니다.
 
     [:octicons-arrow-right-24: 배포 모델](https://docs.aws.amazon.com/network-firewall/latest/developerguide/architectures.html)
+
+*   :material-file-document: **Transit Gateway 컨텍스트 스토어**
+
+    ---
+
+    컨텍스트 스토어가 VPC, 서브넷, 보안 그룹 및 어태치먼트 컨텍스트를 방화벽과 공유하는 방법과 그 제한 사항을 설명합니다.
+
+    [:octicons-arrow-right-24: 컨텍스트 스토어](https://docs.aws.amazon.com/network-manager/latest/tgwnm/context-stores.html)
 
 </div>
 

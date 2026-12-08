@@ -160,20 +160,28 @@ The typical deployment for inbound inspection places firewall endpoints between 
 
 Two deployment models exist, and the right choice depends on your traffic patterns and operational model:
 
-| Factor | Centralized inspection (shared VPC) | Per-VPC inspection |
+| Factor | Centralized inspection | Per-VPC inspection |
 | --- | --- | --- |
-| **Traffic path** | All traffic routes through a central inspection VPC | Each VPC has its own firewall endpoints |
-| **Mechanism** | Transit Gateway routing or Cloud WAN [service insertion](segmentation.md#service-insertion-for-inter-segment-inspection) directs traffic to the inspection VPC | VPC ingress routing directs traffic to firewall endpoints in each VPC |
+| **Traffic path** | All traffic routes through one central firewall, using Transit Gateway or Cloud WAN | Each VPC has its own firewall endpoints |
+| **Mechanism** | Transit Gateway static routes to a network function attachment (Network Firewall or GWLB), or Cloud WAN [service insertion](segmentation.md#service-insertion-for-inter-segment-inspection) to an inspection VPC | VPC ingress routing directs traffic to firewall endpoints in each VPC |
 | **Cost model** | One set of firewall endpoints + data processing on every flow (Transit Gateway or Cloud WAN both charge per GB) | Firewall endpoint hours per VPC (no transit/core-network data processing) |
-| **Policy management** | Firewall policy managed in the shared inspection VPC; Firewall Manager optional | Same firewall policy deployed across in-scope VPCs through Firewall Manager |
+| **Policy management** | One firewall policy managed in the central networking or security account; Firewall Manager optional | Same firewall policy deployed across in-scope VPCs through Firewall Manager |
 | **Blast radius** | Central firewall misconfiguration affects all VPCs | Per-VPC misconfiguration affects only that workload |
 | **Best for** | Few VPCs with high cross-VPC traffic, or when Transit Gateway or Cloud WAN is already in the path | Many VPCs with independent traffic patterns, or when minimizing data processing cost |
 
-For decentralized per-VPC inspection, use [AWS Firewall Manager](https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html) to define and apply Network Firewall policies centrally across workload VPCs and accounts. This keeps enforcement distributed while preventing policy drift and automatically extends the organization's inspection baseline to new VPCs that come into policy scope.
-
-For centralized inspection, traffic converges on firewall endpoints in a shared inspection VPC through Transit Gateway routing or Cloud WAN service insertion. Because the firewall endpoints are concentrated in one VPC, Firewall Manager is optional: the networking or security team can manage the Network Firewall resources and policy directly, or use Firewall Manager for centralized governance and lifecycle management. Firewall Manager supports both distributed and centralized Network Firewall deployment models; it centralizes management but does not determine where inspection occurs.
+For decentralized per-VPC inspection, use [AWS Firewall Manager](https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html) to define and apply Network Firewall policies centrally across workload VPCs and accounts. This keeps enforcement distributed while preventing policy drift and automatically extends the organization's inspection baseline to new VPCs that come into policy scope. For centralized inspection, Firewall Manager is optional: the networking or security team can manage the firewall and its policy directly, or use Firewall Manager for governance and lifecycle management. Firewall Manager centralizes management in both models; it doesn't determine where inspection occurs.
 
 For most multi-account environments with many workload VPCs, per-VPC inspection managed through Firewall Manager remains the default: it avoids data processing charges on every flow and keeps the blast radius per-workload. Choose centralized inspection when few VPCs carry high cross-VPC traffic, or when Transit Gateway or Cloud WAN is already in the path.
+
+#### Write firewall rules against resource context on Transit Gateway network function attachments
+
+Resource context reaches only firewalls on a Transit Gateway [network function attachment](../connectivity/within-aws.md#attach-inspection-using-a-network-function-attachment); inspection VPC attachments, per-VPC firewalls, and Cloud WAN service insertion keep IP-based rules. A [context store](https://docs.aws.amazon.com/network-manager/latest/tgwnm/context-stores.html) tracks the VPCs, subnets, security groups, and attachments behind each associated transit gateway, and Transit Gateway adds the sender's context to every packet it sends to a network function attachment. AWS Network Firewall [context-aware rules](https://docs.aws.amazon.com/network-firewall/latest/developerguide/context-aware-rules.html) match on those IDs, so rules follow workloads across accounts and IP changes instead of being rewritten when workloads move. A Gateway Load Balancer network function attachment delivers the same context IDs to third-party firewalls, but the appliance must [resolve them through the Network Manager API](https://docs.aws.amazon.com/network-manager/latest/tgwnm/consume-context-store.html), so rules match only if the vendor's integration does it.
+
+* **Use context in allow rules under a default drop.** An unresolved context ID matches nothing, so an allow rule fails closed and a drop rule fails open. Monitor the firewall's [context store sync state](https://docs.aws.amazon.com/network-firewall/latest/developerguide/troubleshooting-context-aware-rules.html#troubleshoot-context-sync-state): with `SYNC_FAILED` or `UNRESOLVED`, no context rule matches; with `PARTIALLY_RESOLVED`, the rules naming the unresolved resources don't.
+* **Prefer source context, and allow the handshake separately for destination context.** [Destination context](https://docs.aws.amazon.com/network-firewall/latest/developerguide/context-aware-rules-destination.html) comes from the return traffic, so it works only for TCP and never matches the handshake. Under a default drop, an allow rule that names a destination context needs another rule that allows the handshake, or the connection never completes; a drop rule that names one acts only from the first packet after the handshake.
+* **Keep IP-based rules for traffic without context.** Inter-Region peering carries none, and VPN and Direct Connect attachments carry only attachment context. An interface with more security groups than [context can carry](https://docs.aws.amazon.com/network-firewall/latest/developerguide/troubleshooting-context-aware-rules.html#troubleshoot-context-security-groups), possible only after a quota increase, carries none of them; match its traffic on VPC, subnet, or attachment.
+* **Seed rules from flow logs.** They record source and destination context on every flow, matched or not.
+* **Keep the context store and its read role in the networking account, and restrict who changes them.** Network Firewall reads the store through a role named `NetworkFirewallContextStoreReadOnly` that must exist in the store owner's account ([setup](https://docs.aws.amazon.com/network-firewall/latest/developerguide/context-aware-rules-setup.html)); without it, the sync state is `SYNC_FAILED` and no context rule matches. Disassociating a transit gateway stops matching for the resources behind it. Let only the networking account's deployment role change the store, its associations, and the role, as with [other segmentation controls](segmentation.md#use-scps-to-prevent-segmentation-bypass).
 
 #### Use stateless rules for high-volume, simple filtering and stateful rules for protocol-aware inspection
 
@@ -290,7 +298,7 @@ Shield Advanced is **not needed** for workloads where Shield Standard's automati
 | **Security Groups + VPC Lattice** | Per-ENI access control on the target | Service-level authentication and authorization via IAM auth policies | Always — security groups remain active even when Lattice handles service-to-service auth |
 | **AWS WAF + CloudFront** | L7 request inspection, rate limiting, geo-blocking | Global edge distribution, TLS termination, caching, origin isolation via VPC Origins | Every internet-facing L7 workload — AWS WAF at CloudFront inspects before traffic reaches your Region |
 | **AWS WAF + API Gateway** | Request filtering, IP blocking, rate limiting | API management, throttling, request validation, authorization | API-first workloads where API Gateway is the entry point rather than CloudFront |
-| **Network Firewall + Transit Gateway** | Stateful/stateless VPC traffic inspection | Cross-VPC and hybrid routing | Centralized inspection model where all traffic routes through an inspection VPC |
+| **Network Firewall + Transit Gateway** | Stateful/stateless VPC traffic inspection | Cross-VPC and hybrid routing | Centralized inspection with the firewall attached directly to the transit gateway as a network function attachment, with static routes sending traffic to it |
 | **Network Firewall + Cloud WAN** | Stateful/stateless VPC traffic inspection | Cross-segment and inter-Region routing with service insertion defined in the network policy | Centralized inspection on a Cloud WAN core network — route inter-segment traffic through the inspection VPC as a policy change rather than manual route tables |
 | **Network Firewall + VPC ingress routing** | Inbound traffic inspection before it reaches workload subnets | IGW edge route table directs traffic to firewall endpoints | Per-VPC inspection of internet-bound inbound traffic |
 | **Shield Advanced + AWS WAF** | DDoS protection, DRT access, cost protection | Application-layer attack mitigation, automatic rate limiting | Shield Advanced can instruct AWS WAF to deploy emergency rules during an attack via DRT |
@@ -343,6 +351,14 @@ Perimeter controls vary significantly in cost, and understanding the cost model 
     Architecture, deployment patterns, rule group configuration, and VPC routing integration for managed firewall inspection.
 
     [:octicons-arrow-right-24: Network Firewall](https://docs.aws.amazon.com/network-firewall/latest/developerguide/what-is-aws-network-firewall.html)
+
+*   :material-file-document: **Network Firewall context-aware rules**
+
+    ---
+
+    Context store setup, writing rules against VPC, subnet, security group, and attachment IDs, destination matching, logging, and sync troubleshooting.
+
+    [:octicons-arrow-right-24: Context-aware rules](https://docs.aws.amazon.com/network-firewall/latest/developerguide/context-aware-rules.html)
 
 *   :material-shield-check: **AWS Shield documentation**
 

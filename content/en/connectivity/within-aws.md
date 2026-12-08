@@ -134,6 +134,17 @@ AWS Cloud WAN supports dual-stack routing. Configure IPv6 alongside IPv4 in your
 
 The AWS Cloud WAN console provides policy versioning and change sets, which is a good starting point. For production networks, go further: store the network policy document in a Git repository, use pull requests for proposed changes, and run validation before applying. AWS Cloud WAN will build the global network once changes are approved and applied, so the review process is your control gate.
 
+Deploy the policy with infrastructure as code (IaC). However, the core network resource in any IaC framework creates and executes a policy version in one step, so it doesn't show the change set or a [Policy Dry Run](https://docs.aws.amazon.com/network-manager/latest/cloudwan/cloudwan-policy-dry-run.html) before the change goes live. Add both reviews to a pipeline:
+
+1. Create a policy version from the proposed document through the [Network Manager API](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_PutCoreNetworkPolicy.html), without executing it; the live network doesn't change. Run this from the core network owner's account, because accounts that share the core network through AWS RAM can't run Dry Run.
+2. Read the version's change set (the Regions, segments, and attachment associations it changes), then run Dry Run to see which routes are added, removed, or updated in each segment and edge location.
+3. Attach the change set and Dry Run results to the pull request. Stop for review on removed routes, blackhole routes, overlapping routes, and routes whose outcome Dry Run can't predict.
+4. After approval, confirm the results aren't stale, apply the same document with your IaC tool, and compare the routes before and after with the [GetNetworkRoutes](https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_GetNetworkRoutes.html) API.
+
+Dry Run is advisory: it predicts routes, not whether security groups, network ACLs, or firewalls permit the traffic. Keep one policy change in flight, because a version going live makes the others out of date. Results also go [stale](https://docs.aws.amazon.com/network-manager/latest/cloudwan/cloudwan-policy-dry-run.html#cloudwan-policy-dry-run-states) when attachments are created or deleted or change the routes they advertise. Those changes, and routing-policy label changes on attachments, don't go through a policy version, so no change set or Dry Run shows them: control them through attachment acceptance and IAM, and check their effect with the GetNetworkRoutes API.
+
+Dry Run can't run on core networks with [unsupported configurations](https://docs.aws.amazon.com/network-manager/latest/cloudwan/cloudwan-policy-dry-run.html#cloudwan-policy-dry-run-unsupported): 1:1 NAT, routing policies on edge location pairs, an associated Route 53 Global Resolver, or some attachment types. Test those changes on a non-production core network and roll them out in stages.
+
 This approach gives you audit trails, peer review, rollback capability through version control, and the ability to test policy changes in a non-production network before applying to production. It also means your network topology is documented by definition, since the policy *is* the documentation.
 
 #### Enable Cloud WAN Flow Logs from day one
@@ -165,7 +176,7 @@ AWS Cloud WAN integrates directly with existing Transit Gateway deployments thro
 
 1. Create your AWS Cloud WAN core network alongside existing Transit Gateways.
 2. Peer Transit Gateways to AWS Cloud WAN as core network attachments. Over the peering attachment, you can create segmentation by extending Transit Gateway route tables to segments using TGW route table attachments.
-3. If your network requires inspection, we recommend the duplication of your Inspection VPCs: current one connected to the Transit Gateway, and a new one connected to AWS Cloud WAN (pointing to the same firewall solution). Once the Service Insertion rules are applied, *local Transit Gateway traffic* will stay in the Inspection VPC connected to the Transit Gateway, while other traffic will go through the new inspection VPC.
+3. If your network requires inspection, connect an inspection VPC to AWS Cloud WAN, pointing to the same firewall solution. Once the Service Insertion rules are applied, *local Transit Gateway traffic* stays in the existing inspection VPC or [network function attachment](#attach-inspection-using-a-network-function-attachment), while other traffic goes through the new inspection VPC. If the Transit Gateway uses a Network Firewall network function attachment, this requires a new firewall with the same configuration.
 4. Gradually move VPC attachments from Transit Gateway to AWS Cloud WAN. You can create the core network attachment, shift traffic to the new core network attachment, and remove the Transit Gateway attachment when you validate the traffic. If an attachment uses [Transit Gateway 1:1 NAT](https://docs.aws.amazon.com/vpc/latest/tgw/tgw-nat.html), recreate its rules as [Cloud WAN 1:1 NAT](https://docs.aws.amazon.com/network-manager/latest/cloudwan/cloudwan-nat.html) rules before shifting traffic. Cloud WAN does not support NAT on transit gateway route table attachments.
 5. Decommission Transit Gateways as they become empty.
 
@@ -186,7 +197,9 @@ This approach avoids a disruptive one-step migration and lets you validate the n
 | **AWS Cloud WAN + VPC Peering** | Primary network backbone | Direct low-latency, high-throughput connectivity for specific VPC pairs (for example, database replication) |
 | **AWS Cloud WAN + Route 53 Global Resolver** | Private path and segments that act as DNS access sources | DNS resolution for hybrid and branch clients; see [DNS Architecture](../foundation/dns.md#global-resolver-for-clients-outside-vpcs) |
 
-Global Resolver over Cloud WAN needs core network policy version 2026.10 or later for closest-Region routing. With that version, Cloud WAN breaks ties between equivalent cross-Region routes with a default MED, so if you have not set a routing preference, traffic to a destination with multiple equivalent routes can shift to a different Region once, when the update takes effect. Set the preference with an edge location routing policy before you update. See [policy versions](https://docs.aws.amazon.com/network-manager/latest/cloudwan/cloudwan-policies-json.html#cloudwan-version-json).
+!!! note "Global Resolver needs policy version 2026.10"
+
+    Closest-Region routing for Global Resolver needs core network [policy version](https://docs.aws.amazon.com/network-manager/latest/cloudwan/cloudwan-policies-json.html#cloudwan-version-json) 2026.10 or later. That version breaks ties between equivalent cross-Region routes with a default MED, so without a routing preference, traffic to those destinations can shift Region once when the update takes effect. Set the preference with an edge location routing policy before you update. Dry Run supports neither that routing policy nor an associated Global Resolver, so test the update on a non-production core network first.
 
 ### Documentation
 
@@ -737,6 +750,21 @@ Apply the controls together:
 | **Policy-Based Routing** | Route tables segment traffic by the attachment it arrives from. When routing must instead differ by source, destination, port, or protocol, use [Policy-Based Routing](https://docs.aws.amazon.com/vpc/latest/tgw/tgw-policy-tables.html) to classify flows onto the same purpose-specific route tables |
 
 Participant accounts can request and delete their VPC attachments, but the Transit Gateway owner controls route-table associations. Use [Organizations SCP guardrails](../security/segmentation.md#use-scps-to-prevent-segmentation-bypass) to keep workload attachment changes inside the approved workflow, and restrict route-table and peering changes in the networking account to its deployment role.
+
+#### Attach inspection using a network function attachment
+
+Make a [network function attachment](https://docs.aws.amazon.com/vpc/latest/tgw/tgw-nf-fw.html) the default for centralized inspection on Transit Gateway. It connects the transit gateway directly to an AWS Network Firewall firewall or to a Gateway Load Balancer endpoint service, and creates the endpoints, with appliance mode on, in the Availability Zones you select. Select every Availability Zone where the transit gateway has attachments to avoid cross-AZ inspection. Without an inspection VPC, there are no endpoint route tables where a missing route can send traffic around the firewall or break the return path. Both types of network function attachment, Network Firewall and Gateway Load Balancer, also carry resource context, so firewall rules can [match on VPCs, subnets, and security groups](../security/perimeter-inbound.md#write-firewall-rules-against-resource-context-on-transit-gateway-network-function-attachments) instead of IP addresses. A VPC attachment to an inspection VPC carries none. The hourly charge lands on a different account by type: the Network Firewall owner pays for a firewall attachment, and the attachment owner pays for a Gateway Load Balancer attachment and the endpoints it creates ([pricing](https://aws.amazon.com/transit-gateway/pricing/)).
+
+The attachment [accepts only static routes](https://docs.aws.amazon.com/vpc/latest/tgw/route-traffic-nf-attachment.html), so plan two route-table roles: spoke route tables with static default routes to the attachment, and the route table associated with the attachment, with routes back to every workload VPC. In dual-stack networks, add `::/0` next to `0.0.0.0/0`; without it, IPv6 traffic has no path or goes around the firewall.
+
+Keep the inspection VPC when:
+
+* **The Region doesn't support the attachment** ([availability](https://aws.amazon.com/about-aws/whats-new/2026/11/transit-gateway-gwlb-integration/)).
+* **The transit gateway has Encryption Support enabled**, which rejects a Gateway Load Balancer attachment.
+
+Check the [Network Firewall considerations](https://docs.aws.amazon.com/network-firewall/latest/developerguide/tgw-firewall-considerations.html) and the [Gateway Load Balancer prerequisites](https://docs.aws.amazon.com/vpc/latest/tgw/manage-nf-attachment-gwlb.html#prereq-nf-attachment-gwlb) for the rest.
+
+To migrate, create the attachment and move the routes in a maintenance window, because moving traffic to a different firewall path can interrupt in-flight connections. Delete the inspection VPC attachment last: routes still pointing at it go to the `blackhole` state and drop traffic.
 
 #### Deploy in a dedicated networking account and share via AWS RAM
 
