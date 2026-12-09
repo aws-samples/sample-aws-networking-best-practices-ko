@@ -8,6 +8,10 @@ Networking-related posts from the [AWS Japan Tech Blog](https://aws.amazon.com/j
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-09 · Weekly summary
+
+- **[Introducing 1:1 NAT for AWS Transit Gateway and AWS Cloud WAN](https://aws.amazon.com/jp/blogs/news/introducing-11-nat-on-aws-transit-gateway-and-aws-cloud-wan/)** — AWS Transit Gateway and AWS Cloud WAN now integrate with Regional Private NAT Gateway to deliver managed 1:1 NAT. This enables static, stateless address translation for scenarios such as overlapping VPC CIDRs, multi-cloud connectivity conflicts, and duplicate CIDR advertisements from multiple partner VPNs—without requiring network renumbering or custom NAT solutions.
+
 ## 2026-11-28 · Weekly summary
 
 - **[Introducing AWS Network Firewall Automated Internet Firewall Mode (Preview)](https://aws.amazon.com/jp/blogs/news/aws-network-firewall-introduces-automated-internet-firewall-mode-preview/)** — AWS Network Firewall's new automated internet firewall mode (preview) applies centrally defined rules at each VPC's internet gateway, with built-in NAT for outbound-only IPv4 connectivity. This eliminates the need to deploy per-VPC firewall endpoints or NAT gateways, simplifying network architecture.

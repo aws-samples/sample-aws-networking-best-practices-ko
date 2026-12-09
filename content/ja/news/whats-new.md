@@ -8,6 +8,10 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-09 · 前日のアップデート
+
+- **[AWS Direct Connect、フランス・パリ近郊で 100G 拡張を発表](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-direct-connect-digitalrealty-paris)** — AWS は、フランス・パリ近郊の Digital Realty PAR7 データセンターにある AWS Direct Connect ロケーションで、MACsec 暗号化に対応した 10 Gbps および 100 Gbps 専用接続の拡張を発表しました。このロケーションから、中国リージョンを除くすべてのパブリック AWS リージョン、AWS GovCloud リージョン、および AWS Local Zones へのプライベートな直接ネットワークアクセスが可能になりました。
+
 ## 2026-12-08 · 前日のアップデート
 
 - **[AWS Direct Connect、オハイオ州コロンバス近郊に新ロケーションを発表](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-direct-connect-edged-columbus/)** — AWS は、オハイオ州コロンバス近郊の Edged データセンターに 2 拠点目となる AWS Direct Connect ロケーションを開設しました。10 Gbps および 100 Gbps の専用接続と MACsec 暗号化をサポートし、中国を除くすべてのパブリック AWS リージョンおよび AWS GovCloud (US) リージョンへのプライベートネットワークアクセスが可能です。

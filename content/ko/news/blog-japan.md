@@ -8,6 +8,10 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-09 · 주간 요약
+
+- **[AWS Transit Gateway 및 AWS Cloud WAN의 1:1 NAT 소개](https://aws.amazon.com/jp/blogs/news/introducing-11-nat-on-aws-transit-gateway-and-aws-cloud-wan/)** — AWS Transit Gateway와 AWS Cloud WAN이 Regional Private NAT Gateway와 통합되어 관리형 1:1 NAT를 제공합니다. 중복 VPC CIDR, 멀티클라우드 연결, 복수 파트너 VPN의 중복 CIDR 광고 등의 시나리오에서 네트워크 재번호 부여나 자체 NAT 솔루션 구축 없이 정적·스테이트리스 주소 변환을 실현할 수 있습니다.
+
 ## 2026-11-28 · 주간 요약
 
 - **[AWS Network Firewall 자동 인터넷 방화벽 모드(프리뷰) 출시](https://aws.amazon.com/jp/blogs/news/aws-network-firewall-introduces-automated-internet-firewall-mode-preview/)** — AWS Network Firewall의 자동 인터넷 방화벽 모드(프리뷰)는 중앙에서 정의한 규칙을 각 VPC의 인터넷 게이트웨이에 직접 적용하며, 내장 NAT를 통해 아웃바운드 전용 IPv4 연결을 지원합니다. VPC별로 방화벽 엔드포인트나 NAT 게이트웨이를 별도 배포할 필요가 없어 네트워크 아키텍처가 단순해집니다.

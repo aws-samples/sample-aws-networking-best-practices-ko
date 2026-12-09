@@ -8,6 +8,10 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-09 · 전일 업데이트
+
+- **[AWS Direct Connect, 프랑스 파리 인근에서 100G 확장 발표](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-direct-connect-digitalrealty-paris)** — AWS가 프랑스 파리 인근 Digital Realty PAR7 데이터센터의 AWS Direct Connect 위치에서 MACsec 암호화를 지원하는 10Gbps 및 100Gbps 전용 연결을 확장했습니다. 이 위치에서 중국 리전을 제외한 모든 퍼블릭 AWS 리전, AWS GovCloud 리전, AWS 로컬 존에 대한 프라이빗 직접 네트워크 액세스가 가능해졌습니다.
+
 ## 2026-12-08 · 전일 업데이트
 
 - **[AWS Direct Connect, 오하이오주 콜럼버스 인근 신규 위치 발표](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-direct-connect-edged-columbus/)** — AWS가 오하이오주 콜럼버스 인근 Edged 데이터 센터에 두 번째 AWS Direct Connect 위치를 개설했습니다. 해당 위치에서는 10Gbps 및 100Gbps 전용 연결과 MACsec 암호화를 지원하며, 중국을 제외한 모든 퍼블릭 AWS 리전 및 AWS GovCloud(US) 리전에 프라이빗 네트워크 액세스가 가능합니다.

@@ -8,6 +8,10 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-09 · 週次まとめ
+
+- **[Showpad が Amazon VPC Lattice でマルチアカウントネットワーキングを簡素化した方法](https://aws.amazon.com/blogs/networking-and-content-delivery/how-showpad-simplified-multi-account-networking-with-amazon-vpc-lattice/)** — Showpad は、AWS Transit Gateway・Network Load Balancer・VPC エンドポイントで構成された複雑なマルチアカウントネットワーキング構成を Amazon VPC Lattice に置き換えました。AWS SigV4 によるサービス間認証を標準化してインフラコストを削減し、100 以上の AWS アカウントにまたがる隔離されたプレビュー環境を実現しています。
+
 ## 2026-12-08 · 週次まとめ
 
 - **[AWS Ops Agent for Networking によるネットワーク運用の簡素化](https://aws.amazon.com/blogs/networking-and-content-delivery/simplifying-network-operations-with-aws-ops-agent-for-networking/)** — AWS Ops Agent for Networking がプレビューとして公開され、複数のアカウントとリージョンにまたがるネットワークの接続状況把握、セキュリティ維持、障害原因の分析を 1 つのエージェントで実行できるようになりました。本記事では、ネットワーキング専門家機能の仕組みと開始方法を説明しています。

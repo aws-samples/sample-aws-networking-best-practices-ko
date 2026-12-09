@@ -8,6 +8,10 @@ Networking-related items from [AWS What's New](https://aws.amazon.com/new/), aut
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-09 · Daily update
+
+- **[AWS Direct Connect announces 100G expansion near Paris, France](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-direct-connect-digitalrealty-paris)** — AWS has expanded 10 Gbps and 100 Gbps dedicated connections with MACsec encryption at the existing AWS Direct Connect location in the Digital Realty PAR7 data center near Paris, France. From this location, customers can now establish private, direct network access to all public AWS Regions (except China), AWS GovCloud Regions, and AWS Local Zones.
+
 ## 2026-12-08 · Daily update
 
 - **[AWS Direct Connect Announces New Location Near Columbus, Ohio](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-direct-connect-edged-columbus/)** — AWS has opened a second AWS Direct Connect location in Ohio at the Edged data center near Columbus, offering dedicated 10 Gbps and 100 Gbps connections with MACsec encryption support. This location provides private network access to all public AWS Regions (except China) and AWS GovCloud (US) Regions.

@@ -8,6 +8,10 @@ Posts from the [AWS Networking & Content Delivery Blog](https://aws.amazon.com/b
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-09 · Weekly summary
+
+- **[How Showpad simplified multi-account networking with Amazon VPC Lattice](https://aws.amazon.com/blogs/networking-and-content-delivery/how-showpad-simplified-multi-account-networking-with-amazon-vpc-lattice/)** — Showpad replaced a complex multi-account networking architecture built on AWS Transit Gateway, Network Load Balancers, and VPC endpoints with Amazon VPC Lattice. The migration standardized service-to-service authentication using AWS SigV4, reduced infrastructure costs, and enabled isolated preview environments across more than 100 AWS accounts.
+
 ## 2026-12-08 · Weekly summary
 
 - **[Simplifying network operations with AWS Ops Agent for Networking](https://aws.amazon.com/blogs/networking-and-content-delivery/simplifying-network-operations-with-aws-ops-agent-for-networking/)** — AWS Ops Agent for Networking is now in preview, enabling network connectivity understanding, security, resiliency, and root-cause analysis across multiple accounts and Regions from a single agent. This post explains how the networking specialist works and how to get started.

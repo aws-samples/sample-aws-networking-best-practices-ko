@@ -8,6 +8,10 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-09 · 週次まとめ
+
+- **[AWS Transit Gateway と AWS Cloud WAN の 1:1 NAT のご紹介](https://aws.amazon.com/jp/blogs/news/introducing-11-nat-on-aws-transit-gateway-and-aws-cloud-wan/)** — AWS Transit Gateway と AWS Cloud WAN が Regional Private NAT Gateway と統合し、マネージドな 1:1 NAT を提供するようになりました。重複した VPC CIDR やマルチクラウド接続、複数パートナー VPN からの重複 CIDR 広告といったシナリオで、ネットワークの再番号付けや独自の NAT ソリューション構築なしに、静的かつスタートレスなアドレス変換を実現できます。
+
 ## 2026-11-28 · 週次まとめ
 
 - **[AWS Network Firewall の自動インターネットファイアウォールモード (プレビュー) の提供開始](https://aws.amazon.com/jp/blogs/news/aws-network-firewall-introduces-automated-internet-firewall-mode-preview/)** — AWS Network Firewall の自動インターネットファイアウォールモード (プレビュー) では、中央で定義したルールを各 VPC のインターネットゲートウェイに直接適用し、組み込みの NAT でアウトバウンド専用の IPv4 接続をサポートします。VPC ごとにファイアウォールエンドポイントや NAT ゲートウェイをデプロイする必要がなくなり、ネットワーク構成がシンプルになります。
