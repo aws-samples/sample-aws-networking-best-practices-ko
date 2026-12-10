@@ -8,6 +8,10 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-10 · 전일 업데이트
+
+- **[AWS Direct Connect, 유지보수 신호 BGP 커뮤니티 발표](https://aws.amazon.com/about-aws/whats-new/2026/12/direct-connect-maintenance-bgp/)** — AWS Direct Connect가 계획된 유지보수 이벤트 발생 시 BGP 커뮤니티(7224:2200 및 RFC 8326 GRACEFUL_SHUTDOWN 65535:0)를 경로에 첨부하여 고객이 경로 철회 전에 트래픽을 명시적으로 페일오버할 수 있도록 지원합니다. 기존 AS 경로 프리펜드 방식만으로는 트래픽 전환이 불충분한 경우가 있었으나, 이번 BGP 커뮤니티 신호 추가로 보다 안정적인 유지보수 전환이 가능해졌습니다.
+
 ## 2026-12-09 · 전일 업데이트
 
 - **[AWS Direct Connect, 프랑스 파리 인근에서 100G 확장 발표](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-direct-connect-digitalrealty-paris)** — AWS가 프랑스 파리 인근 Digital Realty PAR7 데이터센터의 AWS Direct Connect 위치에서 MACsec 암호화를 지원하는 10Gbps 및 100Gbps 전용 연결을 확장했습니다. 이 위치에서 중국 리전을 제외한 모든 퍼블릭 AWS 리전, AWS GovCloud 리전, AWS 로컬 존에 대한 프라이빗 직접 네트워크 액세스가 가능해졌습니다.

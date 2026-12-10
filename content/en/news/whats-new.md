@@ -8,6 +8,10 @@ Networking-related items from [AWS What's New](https://aws.amazon.com/new/), aut
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-10 · Daily update
+
+- **[AWS Direct Connect Announces Maintenance Signaling BGP Communities](https://aws.amazon.com/about-aws/whats-new/2026/12/direct-connect-maintenance-bgp/)** — AWS Direct Connect now attaches BGP communities (7224:2200 and the RFC 8326 GRACEFUL_SHUTDOWN community 65535:0) to routes from endpoints undergoing planned maintenance, giving customers an explicit signal to fail over traffic before routes are withdrawn. This complements the existing AS path prepending mechanism, addressing cases where prepending alone was insufficient to shift traffic.
+
 ## 2026-12-09 · Daily update
 
 - **[AWS Direct Connect announces 100G expansion near Paris, France](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-direct-connect-digitalrealty-paris)** — AWS has expanded 10 Gbps and 100 Gbps dedicated connections with MACsec encryption at the existing AWS Direct Connect location in the Digital Realty PAR7 data center near Paris, France. From this location, customers can now establish private, direct network access to all public AWS Regions (except China), AWS GovCloud Regions, and AWS Local Zones.

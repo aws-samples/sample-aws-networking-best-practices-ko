@@ -8,6 +8,10 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-10 · 前日のアップデート
+
+- **[AWS Direct Connect、メンテナンスシグナリング BGP コミュニティを発表](https://aws.amazon.com/about-aws/whats-new/2026/12/direct-connect-maintenance-bgp/)** — AWS Direct Connect は、計画メンテナンス時にメンテナンス対象エンドポイントの経路へ BGP コミュニティ (7224:2200 および RFC 8326 の GRACEFUL_SHUTDOWN 65535:0) を付与し、経路が削除される前にトラフィックをフェイルオーバーするための明示的なトリガーを提供します。既存の AS パスプリペンドに加えてこのシグナリングが追加されたことで、より確実なメンテナンス切り替えが可能になりました。
+
 ## 2026-12-09 · 前日のアップデート
 
 - **[AWS Direct Connect、フランス・パリ近郊で 100G 拡張を発表](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-direct-connect-digitalrealty-paris)** — AWS は、フランス・パリ近郊の Digital Realty PAR7 データセンターにある AWS Direct Connect ロケーションで、MACsec 暗号化に対応した 10 Gbps および 100 Gbps 専用接続の拡張を発表しました。このロケーションから、中国リージョンを除くすべてのパブリック AWS リージョン、AWS GovCloud リージョン、および AWS Local Zones へのプライベートな直接ネットワークアクセスが可能になりました。
