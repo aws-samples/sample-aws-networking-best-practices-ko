@@ -8,6 +8,11 @@ Networking-related items from [AWS What's New](https://aws.amazon.com/new/), aut
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-11 · Daily update
+
+- **[Route 53 Resolver Endpoints Now Available on Second-Generation Outposts](https://aws.amazon.com/about-aws/whats-new/2026/12/route-53-resolver-outpost-gen-2/)** — Amazon Route 53 Resolver endpoints are now supported on multi-rack second-generation AWS Outposts racks, enabling managed DNS resolution between the Outpost and on-premises networks. Both inbound and outbound IPv4 endpoints run locally on the rack, ensuring DNS continuity even during connectivity disruptions.
+- **[Amazon CloudFront VPC Origins Now Support NLBs with TLS Listeners](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-cloudfront-vpc-origins-nlb-tls/)** — Amazon CloudFront VPC origins now support Network Load Balancers with TLS listeners, allowing TLS-terminating NLBs to remain in private subnets without internet exposure. This removes the previous requirement to place TLS-terminating NLBs in public subnets, extending Layer 4 TLS termination support to VPC origins.
+
 ## 2026-12-10 · Daily update
 
 - **[AWS Direct Connect Announces Maintenance Signaling BGP Communities](https://aws.amazon.com/about-aws/whats-new/2026/12/direct-connect-maintenance-bgp/)** — AWS Direct Connect now attaches BGP communities (7224:2200 and the RFC 8326 GRACEFUL_SHUTDOWN community 65535:0) to routes from endpoints undergoing planned maintenance, giving customers an explicit signal to fail over traffic before routes are withdrawn. This complements the existing AS path prepending mechanism, addressing cases where prepending alone was insufficient to shift traffic.

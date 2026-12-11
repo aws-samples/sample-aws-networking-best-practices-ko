@@ -8,6 +8,11 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-11 · 전일 업데이트
+
+- **[Route 53 Resolver 엔드포인트, 2세대 Outpost에서 지원 시작](https://aws.amazon.com/about-aws/whats-new/2026/12/route-53-resolver-outpost-gen-2/)** — Amazon Route 53 Resolver 엔드포인트가 멀티 랙 2세대 AWS Outposts 랙에서 사용 가능해졌습니다. 인바운드·아웃바운드 IPv4 엔드포인트를 Outpost 로컬에서 실행하여 온프레미스 네트워크와의 DNS 이름 확인을 안정적으로 유지할 수 있습니다.
+- **[Amazon CloudFront VPC 오리진, TLS 리스너를 사용하는 NLB 지원 추가](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-cloudfront-vpc-origins-nlb-tls/)** — Amazon CloudFront의 VPC 오리진이 TLS 리스너를 사용하는 Network Load Balancer(NLB)를 지원하게 되어, NLB를 프라이빗 서브넷에 유지하면서 인터넷에 노출하지 않고 CloudFront와 연결할 수 있습니다. 기존에는 TCP 리스너를 사용하는 NLB만 지원되었으며, TLS 종료를 위해 NLB를 퍼블릭 서브넷에 배치해야 했던 제약이 해소되었습니다.
+
 ## 2026-12-10 · 전일 업데이트
 
 - **[AWS Direct Connect, 유지보수 신호 BGP 커뮤니티 발표](https://aws.amazon.com/about-aws/whats-new/2026/12/direct-connect-maintenance-bgp/)** — AWS Direct Connect가 계획된 유지보수 이벤트 발생 시 BGP 커뮤니티(7224:2200 및 RFC 8326 GRACEFUL_SHUTDOWN 65535:0)를 경로에 첨부하여 고객이 경로 철회 전에 트래픽을 명시적으로 페일오버할 수 있도록 지원합니다. 기존 AS 경로 프리펜드 방식만으로는 트래픽 전환이 불충분한 경우가 있었으나, 이번 BGP 커뮤니티 신호 추가로 보다 안정적인 유지보수 전환이 가능해졌습니다.

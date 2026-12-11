@@ -8,6 +8,11 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-11 · 前日のアップデート
+
+- **[Route 53 Resolver エンドポイントが第 2 世代 Outpost で利用可能に](https://aws.amazon.com/about-aws/whats-new/2026/12/route-53-resolver-outpost-gen-2/)** — Amazon Route 53 Resolver エンドポイントが、マルチラック第 2 世代 AWS Outposts ラックで利用できるようになりました。インバウンド・アウトバウンドの IPv4 エンドポイントを Outpost 上でローカル実行することで、オンプレミスネットワークとの DNS 名前解決を安定して維持できます。
+- **[Amazon CloudFront VPC オリジンが TLS リスナーを持つ NLB をサポート](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-cloudfront-vpc-origins-nlb-tls/)** — Amazon CloudFront の VPC オリジンが TLS リスナーを持つ Network Load Balancer (NLB) をサポートし、NLB をプライベートサブネットに配置したままインターネットに公開せず CloudFront と接続できるようになりました。これにより、TLS 終端のために NLB をパブリックサブネットに置く必要があった制約が解消されました。
+
 ## 2026-12-10 · 前日のアップデート
 
 - **[AWS Direct Connect、メンテナンスシグナリング BGP コミュニティを発表](https://aws.amazon.com/about-aws/whats-new/2026/12/direct-connect-maintenance-bgp/)** — AWS Direct Connect は、計画メンテナンス時にメンテナンス対象エンドポイントの経路へ BGP コミュニティ (7224:2200 および RFC 8326 の GRACEFUL_SHUTDOWN 65535:0) を付与し、経路が削除される前にトラフィックをフェイルオーバーするための明示的なトリガーを提供します。既存の AS パスプリペンドに加えてこのシグナリングが追加されたことで、より確実なメンテナンス切り替えが可能になりました。
