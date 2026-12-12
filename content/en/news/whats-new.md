@@ -8,6 +8,11 @@ Networking-related items from [AWS What's New](https://aws.amazon.com/new/), aut
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-12 · Daily update
+
+- **[AWS Network Load Balancer now supports QUIC Connection ID Encryption](https://aws.amazon.com/about-aws/whats-new/2026/12/nlb-supports-quic-cid-encryption/)** — AWS Network Load Balancer (NLB) now supports QUIC Connection ID (CID) Encryption, which encrypts routing information embedded in QUIC Connection IDs to prevent external observers from tracking sessions or mapping backend infrastructure. Encryption keys are stored in an ELB-managed secret in AWS Secrets Manager, and only NLB can decode the routing information per the IETF QUIC-LB specification.
+- **[AWS Sign-In now supports interface VPC endpoints in AWS GovCloud (US) Regions](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-sign-in-vpc-govcloud-us/)** — AWS Sign-In now supports interface VPC endpoints in the AWS GovCloud (US-East) and AWS GovCloud (US-West) Regions, allowing sign-in traffic to flow from Amazon VPC or connected on-premises networks without traversing the public internet. VPC endpoint policies can be used to enforce access control, helping meet network isolation and compliance requirements for sign-in and authorization workflows.
+
 ## 2026-12-11 · Daily update
 
 - **[Route 53 Resolver Endpoints Now Available on Second-Generation Outposts](https://aws.amazon.com/about-aws/whats-new/2026/12/route-53-resolver-outpost-gen-2/)** — Amazon Route 53 Resolver endpoints are now supported on multi-rack second-generation AWS Outposts racks, enabling managed DNS resolution between the Outpost and on-premises networks. Both inbound and outbound IPv4 endpoints run locally on the rack, ensuring DNS continuity even during connectivity disruptions.

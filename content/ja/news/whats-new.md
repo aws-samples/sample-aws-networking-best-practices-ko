@@ -8,6 +8,11 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-12 · 前日のアップデート
+
+- **[AWS Network Load Balancer が QUIC Connection ID 暗号化をサポート](https://aws.amazon.com/about-aws/whats-new/2026/12/nlb-supports-quic-cid-encryption/)** — AWS Network Load Balancer (NLB) が QUIC Connection ID (CID) 暗号化をサポートし、QUIC 接続 ID に含まれるルーティング情報を暗号化することで、外部からの接続追跡やバックエンドインフラの把握を防止します。暗号化キーは AWS Secrets Manager の ELB マネージドシークレットに保存され、IETF QUIC-LB 仕様に基づき NLB のみが復号できます。
+- **[AWS Sign-In が AWS GovCloud (US) リージョンでインターフェイス VPC エンドポイントをサポート](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-sign-in-vpc-govcloud-us/)** — AWS Sign-In が AWS GovCloud (US-East) および AWS GovCloud (US-West) リージョンでインターフェイス VPC エンドポイントをサポートし、サインイントラフィックをパブリックインターネットを経由せずに Amazon VPC やオンプレミスネットワークから送信できるようになりました。VPC エンドポイントポリシーによるアクセス制御も可能で、ネットワーク分離やコンプライアンス要件の充足に役立ちます。
+
 ## 2026-12-11 · 前日のアップデート
 
 - **[Route 53 Resolver エンドポイントが第 2 世代 Outpost で利用可能に](https://aws.amazon.com/about-aws/whats-new/2026/12/route-53-resolver-outpost-gen-2/)** — Amazon Route 53 Resolver エンドポイントが、マルチラック第 2 世代 AWS Outposts ラックで利用できるようになりました。インバウンド・アウトバウンドの IPv4 エンドポイントを Outpost 上でローカル実行することで、オンプレミスネットワークとの DNS 名前解決を安定して維持できます。
