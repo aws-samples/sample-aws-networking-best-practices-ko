@@ -8,6 +8,10 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-15 · 주간 요약
+
+- **[Amazon VPC SSE Connect for AWS Transit Gateway 및 AWS Cloud WAN 출시](https://aws.amazon.com/blogs/networking-and-content-delivery/introducing-amazon-vpc-sse-connect-for-aws-transit-gateway-and-aws-cloud-wan/)** — Amazon VPC SSE Connect는 선호하는 Security Service Edge(SSE) 공급자를 AWS Transit Gateway 또는 AWS Cloud WAN의 단일 어태치먼트로 통합합니다. 이를 통해 지사, 원격 액세스 사용자, VPC 워크로드 트래픽을 하나의 보안 정책으로 일관되게 제어할 수 있습니다.
+
 ## 2026-12-09 · 주간 요약
 
 - **[Showpad가 Amazon VPC Lattice로 멀티 계정 네트워킹을 단순화한 방법](https://aws.amazon.com/blogs/networking-and-content-delivery/how-showpad-simplified-multi-account-networking-with-amazon-vpc-lattice/)** — Showpad는 AWS Transit Gateway, Network Load Balancer, VPC 엔드포인트로 구성된 복잡한 멀티 계정 네트워킹 구조를 Amazon VPC Lattice로 대체했습니다. AWS SigV4 기반 서비스 간 인증을 표준화하고 인프라 비용을 절감하며, 100개 이상의 AWS 계정에 걸쳐 격리된 프리뷰 환경을 구축한 사례입니다.

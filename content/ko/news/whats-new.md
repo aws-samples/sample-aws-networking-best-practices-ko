@@ -8,6 +8,11 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-15 · 전일 업데이트
+
+- **[AWS Transit Gateway에서 정책 기반 라우팅(PBR) 정식 출시](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-transit-gateway-policy-based-routing/)** — AWS Transit Gateway가 정책 기반 라우팅(Policy-Based Routing)을 정식 지원하여, 목적지 IP 주소뿐 아니라 출발지/목적지 IP, 포트, 프로토콜 등 다양한 패킷 속성을 조합해 트래픽 전달 경로를 제어할 수 있게 되었습니다. 이를 통해 트래픽 스티어링이나 워크로드 격리를 위해 복잡한 멀티-VPC 아키텍처를 구성해야 했던 운영 부담이 크게 줄어듭니다.
+- **[AWS Network Firewall, 에이전틱 공격 프레임워크(AOF) 탐지 기능 추가](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-network-firewall-agentic-offensive-frameworks)** — AWS Network Firewall의 액티브 위협 방어 관리형 규칙 그룹에 ARTEX, PentAGI, Xalgorix 등 다수의 에이전틱 공격 프레임워크(AOF)에 대한 침해 지표(IoC)가 추가되었습니다. 별도의 규칙 업데이트 없이 자동으로 적용되어, AI 기반 공격 도구를 활용한 위협에 대한 방어력이 강화됩니다.
+
 ## 2026-12-12 · 전일 업데이트
 
 - **[AWS Network Load Balancer, QUIC Connection ID 암호화 지원](https://aws.amazon.com/about-aws/whats-new/2026/12/nlb-supports-quic-cid-encryption/)** — AWS Network Load Balancer(NLB)가 QUIC Connection ID(CID) 암호화를 지원하여, QUIC 연결 ID에 포함된 라우팅 정보를 암호화함으로써 외부 관찰자가 연결을 추적하거나 백엔드 인프라를 파악하는 것을 방지합니다. 암호화 키는 AWS Secrets Manager의 ELB 관리 시크릿에 저장되며, IETF QUIC-LB 사양에 따라 NLB만이 라우팅 정보를 복호화할 수 있습니다.

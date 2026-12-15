@@ -8,6 +8,11 @@ Networking-related items from [AWS What's New](https://aws.amazon.com/new/), aut
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-15 · Daily update
+
+- **[AWS announces general availability of Policy-Based Routing on AWS Transit Gateway](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-transit-gateway-policy-based-routing/)** — AWS Transit Gateway now supports Policy-Based Routing (PBR) in general availability, enabling traffic forwarding decisions based on a combination of packet attributes such as source/destination IP addresses, ports, and protocols—not just destination IP alone. This reduces the need for complex multi-VPC architectures previously required for traffic steering and workload isolation.
+- **[AWS Network Firewall now detects Agentic Offensive Frameworks](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-network-firewall-agentic-offensive-frameworks)** — AWS Network Firewall's active threat defense managed rule groups now include indicators of compromise (IoCs) for multiple Agentic Offensive Frameworks (AOFs) such as ARTEX, PentAGI, and Xalgorix, with updates applied automatically without any rule changes required. This enhancement strengthens defenses against threat actors leveraging AI-driven offensive tools.
+
 ## 2026-12-12 · Daily update
 
 - **[AWS Network Load Balancer now supports QUIC Connection ID Encryption](https://aws.amazon.com/about-aws/whats-new/2026/12/nlb-supports-quic-cid-encryption/)** — AWS Network Load Balancer (NLB) now supports QUIC Connection ID (CID) Encryption, which encrypts routing information embedded in QUIC Connection IDs to prevent external observers from tracking sessions or mapping backend infrastructure. Encryption keys are stored in an ELB-managed secret in AWS Secrets Manager, and only NLB can decode the routing information per the IETF QUIC-LB specification.

@@ -8,6 +8,11 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-15 · 前日のアップデート
+
+- **[AWS Transit Gateway でポリシーベースルーティング (PBR) が一般提供開始](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-transit-gateway-policy-based-routing/)** — AWS Transit Gateway がポリシーベースルーティング (PBR) を正式サポートし、宛先 IP アドレスだけでなく送信元/宛先 IP、ポート、プロトコルなどのパケット属性の組み合わせに基づいてトラフィックの転送経路を制御できるようになりました。これにより、トラフィックステアリングやワークロード分離のために複雑なマルチ VPC アーキテクチャを構築する必要がなくなり、運用負荷が大幅に軽減されます。
+- **[AWS Network Firewall がエージェンティック攻撃フレームワーク (AOF) の検出に対応](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-network-firewall-agentic-offensive-frameworks)** — AWS Network Firewall のアクティブ脅威防御マネージドルールグループに、ARTEX、PentAGI、Xalgorix など多数のエージェンティック攻撃フレームワーク (AOF) の侵害インジケーター (IoC) が追加されました。ルールの手動更新は不要で自動的に適用されるため、AI を活用した攻撃ツールによる脅威への防御力が強化されます。
+
 ## 2026-12-12 · 前日のアップデート
 
 - **[AWS Network Load Balancer が QUIC Connection ID 暗号化をサポート](https://aws.amazon.com/about-aws/whats-new/2026/12/nlb-supports-quic-cid-encryption/)** — AWS Network Load Balancer (NLB) が QUIC Connection ID (CID) 暗号化をサポートし、QUIC 接続 ID に含まれるルーティング情報を暗号化することで、外部からの接続追跡やバックエンドインフラの把握を防止します。暗号化キーは AWS Secrets Manager の ELB マネージドシークレットに保存され、IETF QUIC-LB 仕様に基づき NLB のみが復号できます。
