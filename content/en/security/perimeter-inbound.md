@@ -156,6 +156,8 @@ AWS Network Firewall provides managed stateful and stateless inspection between 
 
 The typical deployment for inbound inspection places firewall endpoints between the internet gateway and the public subnets hosting your load balancers. The IGW edge route table directs incoming traffic to the firewall endpoint in the same Availability Zone, and the firewall endpoint's subnet route table forwards inspected traffic to the workload subnets. For the full architectural context on where Network Firewall fits in your ingress and egress paths (centralized vs. per-VPC placement, cost trade-offs, and integration with Transit Gateway or AWS Cloud WAN), see [Internet Connectivity](../connectivity/internet.md).
 
+For egress, Network Firewall domain filtering becomes a default-deny control only with the right default action: the firewall engine's drop default in a Next Generation policy, or a strict-order policy with an established-only default drop action in a Classic policy. See [Make egress default-deny with a domain allow-list](outbound.md#make-egress-default-deny-with-a-domain-allow-list).
+
 #### Choose between centralized and per-VPC inspection deliberately
 
 Two deployment models exist, and the right choice depends on your traffic patterns and operational model:
@@ -188,6 +190,10 @@ Resource context reaches only firewalls on a Transit Gateway [network function a
 Network Firewall evaluates stateless rules first (fast, per-packet, no connection tracking) and then passes traffic to the stateful engine (connection-aware, protocol-aware, Suricata rules). Use stateless rules for broad deny patterns (block entire CIDR ranges, drop malformed packets, rate-limit by protocol) and stateful rules for protocol-aware inspection (HTTP host header matching, TLS SNI filtering, IPS signatures).
 
 This separation is about inspection behavior and rule design, not standard traffic-processing price. AWS Network Firewall charges for provisioned endpoint hours and gigabytes processed, regardless of whether stateless or stateful rules evaluate the traffic; additional charges may apply for features such as TLS inspection or active threat defense. See [AWS Network Firewall pricing](https://aws.amazon.com/network-firewall/pricing/).
+
+#### Roll out new stateful drop rules in the alert action first
+
+Deploy new stateful drop rules in the alert action first, and for an allow-list policy start the stateful default action in its alert form before you change it to drop. Enforce only after the alert and flow logs show that no legitimate traffic matches, because a drop that matches an undocumented dependency breaks it immediately. See [Roll out new blocking rules in a non-enforcing action first](outbound.md#roll-out-new-blocking-rules-in-a-non-enforcing-action-first) for the window, the logs, and the exceptions.
 
 ### Gateway Load Balancer and third-party firewalls
 
