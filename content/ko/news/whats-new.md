@@ -8,6 +8,14 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-16 · 전일 업데이트
+
+- **[AWS Direct Connect, 칠레 산티아고 인근 신규 로케이션 발표](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-direct-connect-santiago-scala/)** — AWS가 칠레 산티아고 인근 Scala Data Centers Huechuraba 캠퍼스에 두 번째 AWS Direct Connect 로케이션을 추가했습니다. 이 로케이션은 10 Gbps 및 100 Gbps 전용 연결과 MACsec 암호화를 지원하며, 중국을 제외한 모든 퍼블릭 AWS 리전 및 AWS GovCloud(US) 리전에 대한 프라이빗 네트워크 액세스를 제공합니다.
+- **[Amazon VPC Flow Logs, AWS Transit Gateway NAT·라우팅 정책·방화벽 컨텍스트 지원 추가](https://aws.amazon.com/about-aws/whats-new/2026/12/vpc-flow-logs-tgw-nat-routing-firewall/)** — Amazon VPC Flow Logs에 AWS Transit Gateway의 1:1 NAT, 정책 기반 라우팅, 방화벽 컨텍스트 공유를 위한 네 가지 새로운 필드가 추가되었습니다. 이를 통해 NAT 변환 주소, 정책 불일치로 인한 패킷 드롭 수, 방화벽으로 전송된 소스 컨텍스트를 Flow Logs에서 직접 확인할 수 있어 Transit Gateway 네트워크의 연결 문제 해결이 더욱 빨라집니다.
+- **[Amazon RDS, 이스탄불 및 하노이 AWS 로컬 존에서 제공 시작](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-local-zones-istanbul-hanoi/)** — Amazon RDS가 이스탄불과 하노이의 AWS 로컬 존에서 새롭게 제공됩니다. 이를 통해 엔드 유저와 가까운 위치에서 관리형 데이터베이스를 실행하고 데이터 레지던시 요구 사항을 충족할 수 있으며, 인스턴스·자동 백업·스냅샷이 모두 로컬 존 내에 유지됩니다.
+- **[AWS Network Firewall, 컨테이너 속성 필터에 논리 연산자 지원 추가](https://aws.amazon.com/about-aws/whats-new/2026/12/network-firewall-logical-operators/)** — AWS Network Firewall이 Amazon EKS 및 Amazon ECS의 컨테이너 속성 기반 검사 필터에서 OR 및 NOT 논리 연산자를 지원하게 되었습니다. 기존에는 모든 조건이 AND로만 처리되어 레이블 조합마다 별도의 컨테이너 연결이 필요했지만, 이제 하나의 컨테이너 연결에 여러 조건을 결합해 더 유연하고 간결한 방화벽 규칙을 작성할 수 있습니다.
+- **[AWS Resilience Hub, 세 가지 신규 기능 추가](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-resilience-hub-adds-three-new-capabilities/)** — AWS Resilience Hub에 사용자 정의 테스트 템플릿, 사용자 정의 복원력 점수, AWS Lambda 함수에 대한 의존성 디스커버리 기능이 새롭게 추가되었습니다. 이를 통해 플랫폼 엔지니어링 및 SRE 팀이 워크로드의 복원력을 더욱 세밀하게 평가하고 강화할 수 있습니다.
+
 ## 2026-12-15 · 전일 업데이트
 
 - **[AWS Transit Gateway에서 정책 기반 라우팅(PBR) 정식 출시](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-transit-gateway-policy-based-routing/)** — AWS Transit Gateway가 정책 기반 라우팅(Policy-Based Routing)을 정식 지원하여, 목적지 IP 주소뿐 아니라 출발지/목적지 IP, 포트, 프로토콜 등 다양한 패킷 속성을 조합해 트래픽 전달 경로를 제어할 수 있게 되었습니다. 이를 통해 트래픽 스티어링이나 워크로드 격리를 위해 복잡한 멀티-VPC 아키텍처를 구성해야 했던 운영 부담이 크게 줄어듭니다.

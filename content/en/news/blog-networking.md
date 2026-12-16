@@ -8,6 +8,10 @@ Posts from the [AWS Networking & Content Delivery Blog](https://aws.amazon.com/b
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-16 · Weekly summary
+
+- **[Introducing AWS Cloud WAN Dry Run](https://aws.amazon.com/blogs/networking-and-content-delivery/introducing-aws-cloud-wan-dry-run/)** — AWS Cloud WAN Dry Run lets you preview how a core network policy change affects routing before it goes live. The post walks through two practical scenarios: detecting route leaks when connecting an AWS Transit Gateway network, and controlling where service insertion inspects traffic across Regions.
+
 ## 2026-12-15 · Weekly summary
 
 - **[Introducing Amazon VPC SSE Connect for AWS Transit Gateway and AWS Cloud WAN](https://aws.amazon.com/blogs/networking-and-content-delivery/introducing-amazon-vpc-sse-connect-for-aws-transit-gateway-and-aws-cloud-wan/)** — Amazon VPC SSE Connect integrates your preferred Security Service Edge (SSE) provider into your AWS network via a single attachment on AWS Transit Gateway or AWS Cloud WAN. This allows branch offices, remote users, and VPC workloads to be governed under a unified security policy through the SSE provider.

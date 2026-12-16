@@ -8,6 +8,14 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-16 · 前日のアップデート
+
+- **[AWS Direct Connect、チリのサンティアゴ近郊に新ロケーションを発表](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-direct-connect-santiago-scala/)** — AWS は、チリのサンティアゴ近郊にある Scala Data Centers Huechuraba キャンパスに、チリで 2 か所目となる AWS Direct Connect ロケーションを追加しました。このロケーションでは 10 Gbps および 100 Gbps の専用接続と MACsec 暗号化がサポートされており、中国を除くすべてのパブリック AWS リージョンおよび AWS GovCloud (US) リージョンへのプライベートネットワークアクセスが可能です。
+- **[Amazon VPC Flow Logs が AWS Transit Gateway の NAT・ルーティングポリシー・ファイアウォールコンテキストをサポート](https://aws.amazon.com/about-aws/whats-new/2026/12/vpc-flow-logs-tgw-nat-routing-firewall/)** — Amazon VPC Flow Logs に、AWS Transit Gateway の 1:1 NAT、ポリシーベースルーティング、ファイアウォールコンテキスト共有に対応する 4 つの新しいフィールドが追加されました。NAT 変換後のアドレスやポリシー不一致によるパケットドロップ数などをフローログで直接確認できるようになり、Transit Gateway ネットワークの接続トラブルシューティングが大幅に効率化されます。
+- **[Amazon RDS がイスタンブールおよびハノイの AWS Local Zones で利用可能に](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-local-zones-istanbul-hanoi/)** — Amazon RDS が、イスタンブールとハノイの AWS Local Zones で新たに利用可能になりました。エンドユーザーの近くでマネージドデータベースを実行しデータレジデンシー要件を満たせるほか、インスタンス・自動バックアップ・スナップショットはすべて Local Zone 内に保持されます。
+- **[AWS Network Firewall がコンテナ属性フィルターに論理演算子のサポートを追加](https://aws.amazon.com/about-aws/whats-new/2026/12/network-firewall-logical-operators/)** — AWS Network Firewall が、Amazon EKS および Amazon ECS のコンテナ属性ベースの検査フィルターで OR および NOT 論理演算子をサポートするようになりました。これにより、複数の条件を 1 つのコンテナアソシエーションにまとめて記述できるようになり、より柔軟で簡潔なファイアウォールルールの作成が可能になります。
+- **[AWS Resilience Hub に 3 つの新機能が追加](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-resilience-hub-adds-three-new-capabilities/)** — AWS Resilience Hub に、カスタムテストテンプレート、カスタム復元力スコア、AWS Lambda 関数の依存関係ディスカバリーという 3 つの新機能が追加されました。これにより、プラットフォームエンジニアリングチームや SRE チームがワークロードの復元力をより細かく評価・強化できるようになります。
+
 ## 2026-12-15 · 前日のアップデート
 
 - **[AWS Transit Gateway でポリシーベースルーティング (PBR) が一般提供開始](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-transit-gateway-policy-based-routing/)** — AWS Transit Gateway がポリシーベースルーティング (PBR) を正式サポートし、宛先 IP アドレスだけでなく送信元/宛先 IP、ポート、プロトコルなどのパケット属性の組み合わせに基づいてトラフィックの転送経路を制御できるようになりました。これにより、トラフィックステアリングやワークロード分離のために複雑なマルチ VPC アーキテクチャを構築する必要がなくなり、運用負荷が大幅に軽減されます。

@@ -8,6 +8,10 @@ Networking-related posts from the [AWS Japan Tech Blog](https://aws.amazon.com/j
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-16 · Weekly summary
+
+- **[Mathematically Verify Network Configurations with Automated Reasoning](https://aws.amazon.com/jp/blogs/news/using-mathematics-to-validate-network-configurations/)** — This article introduces a method for statically verifying network segmentation in large-scale WANs built with AWS Cloud WAN, using AWS's automated reasoning tool Tiros. By converting configurations from route tables, attachments, and policy documents into logical propositions, it validates the absence of unintended paths between segments across all modeled routes—without relying on packet sampling.
+
 ## 2026-12-09 · Weekly summary
 
 - **[Introducing 1:1 NAT for AWS Transit Gateway and AWS Cloud WAN](https://aws.amazon.com/jp/blogs/news/introducing-11-nat-on-aws-transit-gateway-and-aws-cloud-wan/)** — AWS Transit Gateway and AWS Cloud WAN now integrate with Regional Private NAT Gateway to deliver managed 1:1 NAT. This enables static, stateless address translation for scenarios such as overlapping VPC CIDRs, multi-cloud connectivity conflicts, and duplicate CIDR advertisements from multiple partner VPNs—without requiring network renumbering or custom NAT solutions.

@@ -8,6 +8,10 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-16 · 週次まとめ
+
+- **[自動推論でネットワーク設定を数学的に検証](https://aws.amazon.com/jp/blogs/news/using-mathematics-to-validate-network-configurations/)** — AWS の自動推論ツール Tiros を使用して、AWS Cloud WAN で構築した大規模 WAN のネットワークセグメンテーションを静的に検証する手法を紹介します。ラウティングテーブル・アタッチメント・ポリシードキュメントの設定を論理命題に変換し、パケットサンプリングに頼らずすべてのパスを対象にセグメント間の意図しない経路がないことを数学的に確認できます。
+
 ## 2026-12-09 · 週次まとめ
 
 - **[AWS Transit Gateway と AWS Cloud WAN の 1:1 NAT のご紹介](https://aws.amazon.com/jp/blogs/news/introducing-11-nat-on-aws-transit-gateway-and-aws-cloud-wan/)** — AWS Transit Gateway と AWS Cloud WAN が Regional Private NAT Gateway と統合し、マネージドな 1:1 NAT を提供するようになりました。重複した VPC CIDR やマルチクラウド接続、複数パートナー VPN からの重複 CIDR 広告といったシナリオで、ネットワークの再番号付けや独自の NAT ソリューション構築なしに、静的かつスタートレスなアドレス変換を実現できます。

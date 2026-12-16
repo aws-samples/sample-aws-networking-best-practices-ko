@@ -8,6 +8,10 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-16 · 주간 요약
+
+- **[AWS Cloud WAN Dry Run 소개](https://aws.amazon.com/blogs/networking-and-content-delivery/introducing-aws-cloud-wan-dry-run/)** — AWS Cloud WAN Dry Run은 코어 네트워크 정책 변경 사항이 실제 적용되기 전에 라우팅에 미치는 영향을 미리 확인할 수 있는 기능입니다. AWS Transit Gateway 네트워크 연결 시 경로 누출 감지, 리전 간 트래픽 검사 위치 제어 등 두 가지 시나리오를 통해 활용 방법을 설명합니다.
+
 ## 2026-12-15 · 주간 요약
 
 - **[Amazon VPC SSE Connect for AWS Transit Gateway 및 AWS Cloud WAN 출시](https://aws.amazon.com/blogs/networking-and-content-delivery/introducing-amazon-vpc-sse-connect-for-aws-transit-gateway-and-aws-cloud-wan/)** — Amazon VPC SSE Connect는 선호하는 Security Service Edge(SSE) 공급자를 AWS Transit Gateway 또는 AWS Cloud WAN의 단일 어태치먼트로 통합합니다. 이를 통해 지사, 원격 액세스 사용자, VPC 워크로드 트래픽을 하나의 보안 정책으로 일관되게 제어할 수 있습니다.
