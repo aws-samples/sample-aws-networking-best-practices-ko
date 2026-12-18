@@ -8,6 +8,10 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-18 · 주간 요약
+
+- **[AWS 보안 인시던트 대응을 위한 로깅 전략](https://aws.amazon.com/jp/blogs/news/logging-strategies-for-security-incident-response/)** — AWS 환경에서 보안 인시던트에 효과적으로 대응하기 위해 계정, OS·애플리케이션, 데이터베이스, 네트워크, 액세스, 서버리스 등 각 계층별로 수집해야 할 로그와 AWS CloudTrail, AWS Config, VPC Flow Logs, Amazon CloudWatch Logs의 활성화 방법 및 저장 옵션을 소개합니다. 또한 Amazon Athena를 활용한 로그 분석 방법과 조사에 유용한 SQL 샘플 쿼리도 함께 제공합니다.
+
 ## 2026-12-16 · 주간 요약
 
 - **[자동 추론으로 네트워크 설정을 수학적으로 검증](https://aws.amazon.com/jp/blogs/news/using-mathematics-to-validate-network-configurations/)** — AWS의 자동 추론 도구 Tiros를 활용해 AWS Cloud WAN으로 구축한 대규모 WAN의 네트워크 세분화를 정적으로 검증하는 방법을 소개합니다. 라우팅 테이블, 어태치먼트, 정책 문서에서 수집한 설정을 논리 명제로 변환하여 패킷 샘플링 없이 모든 경로를 대상으로 세그먼트 간 의도치 않은 통신 경로가 없음을 수학적으로 확인할 수 있습니다.

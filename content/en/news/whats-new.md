@@ -8,6 +8,11 @@ Networking-related items from [AWS What's New](https://aws.amazon.com/new/), aut
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-18 · Daily update
+
+- **[Amazon CloudWatch now supports AWS Config configuration items](https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-aws-config-items/)** — Amazon CloudWatch now supports ingestion of AWS Config configuration items (CIs), enabling teams to analyze resource configuration change history alongside operational telemetry. Users can query changes via CloudWatch Omni or Logs Insights, and set up alarms on specific configuration changes such as opened security group rules.
+- **[AWS WAF now detects Agentic Offensive Framework infrastructure](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-waf-detects-agentic-frameworks/)** — AWS WAF has updated its IP reputation list managed rule group to detect IP addresses associated with Agentic Offensive Frameworks (AOFs) such as ARTEX, PentAGI, and nine others, powered by Amazon MadPot threat intelligence. This update helps protect web applications and APIs against AI-driven automated attacks including reconnaissance and vulnerability scanning.
+
 ## 2026-12-16 · Daily update
 
 - **[AWS Direct Connect announces new location near Santiago, Chile](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-direct-connect-santiago-scala/)** — AWS has added a second AWS Direct Connect location in Chile at the Scala Data Centers Huechuraba campus near Santiago. The site supports dedicated 10 Gbps and 100 Gbps connections with MACsec encryption, providing private network access to all public AWS Regions (except China) and AWS GovCloud (US) Regions.

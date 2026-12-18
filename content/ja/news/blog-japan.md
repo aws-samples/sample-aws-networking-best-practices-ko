@@ -8,6 +8,10 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-18 · 週次まとめ
+
+- **[AWS におけるセキュリティインシデント対応のためのログ記録戦略](https://aws.amazon.com/jp/blogs/news/logging-strategies-for-security-incident-response/)** — AWS 環境でセキュリティインシデントに効果的に対応するため、アカウント・OS・アプリケーション・データベース・ネットワーク・アクセス・サーバーレスの各レイヤーで収集すべきログと、AWS CloudTrail、AWS Config、VPC Flow Logs、Amazon CloudWatch Logs の有効化方法および保存オプションを解説しています。また、Amazon Athena を使ったログ分析の方法とサンプル SQL クエリも紹介しています。
+
 ## 2026-12-16 · 週次まとめ
 
 - **[自動推論でネットワーク設定を数学的に検証](https://aws.amazon.com/jp/blogs/news/using-mathematics-to-validate-network-configurations/)** — AWS の自動推論ツール Tiros を使用して、AWS Cloud WAN で構築した大規模 WAN のネットワークセグメンテーションを静的に検証する手法を紹介します。ラウティングテーブル・アタッチメント・ポリシードキュメントの設定を論理命題に変換し、パケットサンプリングに頼らずすべてのパスを対象にセグメント間の意図しない経路がないことを数学的に確認できます。

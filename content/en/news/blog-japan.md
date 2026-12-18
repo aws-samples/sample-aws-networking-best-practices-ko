@@ -8,6 +8,10 @@ Networking-related posts from the [AWS Japan Tech Blog](https://aws.amazon.com/j
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-18 · Weekly summary
+
+- **[Logging Strategies for Security Incident Response on AWS](https://aws.amazon.com/jp/blogs/news/logging-strategies-for-security-incident-response/)** — This post covers the logs to collect across each layer—account, OS and application, database, network, access, and serverless—for effective security incident response in AWS environments, along with guidance on enabling AWS CloudTrail, AWS Config, VPC Flow Logs, and Amazon CloudWatch Logs and their storage options. It also explains how to analyze logs using Amazon Athena and provides sample SQL queries useful for investigations.
+
 ## 2026-12-16 · Weekly summary
 
 - **[Mathematically Verify Network Configurations with Automated Reasoning](https://aws.amazon.com/jp/blogs/news/using-mathematics-to-validate-network-configurations/)** — This article introduces a method for statically verifying network segmentation in large-scale WANs built with AWS Cloud WAN, using AWS's automated reasoning tool Tiros. By converting configurations from route tables, attachments, and policy documents into logical propositions, it validates the absence of unintended paths between segments across all modeled routes—without relying on packet sampling.

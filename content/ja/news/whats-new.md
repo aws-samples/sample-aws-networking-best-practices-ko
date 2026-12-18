@@ -8,6 +8,11 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-18 · 前日のアップデート
+
+- **[Amazon CloudWatch が AWS Config 設定アイテムの取り込みをサポート](https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-aws-config-items/)** — Amazon CloudWatch が AWS Config の設定アイテム (CI) の取り込みをサポートし、リソース構成の変更履歴を CloudWatch の運用テレメトリと合わせて分析できるようになりました。CloudWatch Omni や Logs Insights で変更をクエリしたり、セキュリティグループルールの開放など特定の変更に対してアラームを設定したりすることが可能です。
+- **[AWS WAF が Agentic Offensive Framework インフラの検出に対応](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-waf-detects-agentic-frameworks/)** — AWS WAF の IP レピュテーションリスト マネージドルールグループが更新され、ARTEX や PentAGI など 11 種類の Agentic Offensive Framework (AOF) に関連する IP アドレスを検出できるようになりました。Amazon MadPot の脅威インテリジェンスを活用し、AI を利用した自動化攻撃から Web アプリケーションや API を保護します。
+
 ## 2026-12-16 · 前日のアップデート
 
 - **[AWS Direct Connect、チリのサンティアゴ近郊に新ロケーションを発表](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-direct-connect-santiago-scala/)** — AWS は、チリのサンティアゴ近郊にある Scala Data Centers Huechuraba キャンパスに、チリで 2 か所目となる AWS Direct Connect ロケーションを追加しました。このロケーションでは 10 Gbps および 100 Gbps の専用接続と MACsec 暗号化がサポートされており、中国を除くすべてのパブリック AWS リージョンおよび AWS GovCloud (US) リージョンへのプライベートネットワークアクセスが可能です。

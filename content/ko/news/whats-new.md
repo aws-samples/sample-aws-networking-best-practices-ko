@@ -8,6 +8,11 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-18 · 전일 업데이트
+
+- **[Amazon CloudWatch, AWS Config 구성 항목 수집 지원](https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-aws-config-items/)** — Amazon CloudWatch가 AWS Config 구성 항목(CI) 수집을 지원하여, 리소스 구성 변경 이력을 CloudWatch의 운영 텔레메트리와 함께 분석할 수 있게 되었습니다. CloudWatch Omni, Logs Insights를 통한 변경 쿼리 및 보안 그룹 규칙 개방 등 특정 변경에 대한 알람 설정이 가능합니다.
+- **[AWS WAF, Agentic Offensive Framework 인프라 탐지 기능 추가](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-waf-detects-agentic-frameworks/)** — AWS WAF의 IP 평판 목록 관리형 규칙 그룹이 업데이트되어 ARTEX, PentAGI 등 11종의 Agentic Offensive Framework(AOF)와 연관된 IP 주소를 탐지할 수 있게 되었습니다. Amazon MadPot 위협 인텔리전스를 기반으로 AI 기반 자동화 공격으로부터 웹 애플리케이션과 API를 보호합니다.
+
 ## 2026-12-16 · 전일 업데이트
 
 - **[AWS Direct Connect, 칠레 산티아고 인근 신규 로케이션 발표](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-direct-connect-santiago-scala/)** — AWS가 칠레 산티아고 인근 Scala Data Centers Huechuraba 캠퍼스에 두 번째 AWS Direct Connect 로케이션을 추가했습니다. 이 로케이션은 10 Gbps 및 100 Gbps 전용 연결과 MACsec 암호화를 지원하며, 중국을 제외한 모든 퍼블릭 AWS 리전 및 AWS GovCloud(US) 리전에 대한 프라이빗 네트워크 액세스를 제공합니다.
