@@ -8,6 +8,14 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-19 · 前日のアップデート
+
+- **[AWS Control Tower AFT 1.25.0、AWS European Sovereign Cloud およびセキュリティコントロールのサポートを追加](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-control-tower-aft/)** — AWS Control Tower Account Factory for Terraform (AFT) バージョン 1.25.0 が AWS European Sovereign Cloud で利用可能になり、新規アカウント作成時の VPC 自動構成と controls-only OU へのベンディング機能が追加されました。これにより、ネットワーキングが事前に設定された状態でアカウントをプロビジョニングできるようになります。
+- **[Amazon EC2 G7 インスタンス、AWS GovCloud (US-West) リージョンで提供開始](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-g7-govcloud-west/)** — NVIDIA RTX PRO 4500 Blackwell Server Edition GPU を搭載した Amazon EC2 G7 インスタンスが、AWS GovCloud (US-West) リージョンで利用可能になりました。G7 インスタンスは G6 インスタンスと比較して最大 4.6 倍の AI 推論性能と最大 2.1 倍のグラフィックス性能を提供します。
+- **[Amazon EC2 G7 インスタンス、追加リージョンで提供開始](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-g7-additional-regions/)** — Amazon EC2 G7 インスタンスが、イスラエル (テルアビブ)、アジアパシフィック (ソウル、東京)、カナダ (中部) の各リージョンで利用可能になりました。G6 インスタンスと比較して最大 4.6 倍の AI 推論性能を提供し、より多くのリージョンで GPU アクセラレーテッドワークロードを実行できます。
+- **[Amazon VPC IPAM ポリシー、Network Load Balancer のサポートを追加](https://aws.amazon.com/about-aws/whats-new/2026/12/vpc-ipam-policies-support-nlb/)** — Amazon VPC IP Address Manager (IPAM) ポリシーが、インターネット向け Network Load Balancer (NLB) で使用するパブリック IPv4 アドレスの制御をサポートするようになりました。これにより、ネットワーク管理者は複数の AWS アカウントおよびリージョンにわたって NLB の IP 割り当て戦略を中央集中式に定義・適用できます。
+- **[AWS Interconnect ラストマイル、パートナーディスカバリーサービスを開始](https://aws.amazon.com/about-aws/whats-new/2026/12/interconnect-last-mile-discovery/)** — AWS Interconnect のラストマイルにパートナーディスカバリーサービスが追加され、ユーザーは自分のロケーションから AWS までを接続できるラストマイルプロバイダーを一括検索し、設置時間・SLA・対応帯域幅を比較してそのまま注文を開始できるようになりました。ローンチ時点では Megaport がサポートされており、住所・必要帯域幅・接続先 AWS リージョンを入力するだけで結果を確認できます。
+
 ## 2026-12-18 · 前日のアップデート
 
 - **[Amazon CloudWatch が AWS Config 設定アイテムの取り込みをサポート](https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-aws-config-items/)** — Amazon CloudWatch が AWS Config の設定アイテム (CI) の取り込みをサポートし、リソース構成の変更履歴を CloudWatch の運用テレメトリと合わせて分析できるようになりました。CloudWatch Omni や Logs Insights で変更をクエリしたり、セキュリティグループルールの開放など特定の変更に対してアラームを設定したりすることが可能です。

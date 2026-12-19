@@ -8,6 +8,14 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-19 · 전일 업데이트
+
+- **[AWS Control Tower AFT 1.25.0, AWS European Sovereign Cloud 및 보안 제어 지원 추가](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-control-tower-aft/)** — AWS Control Tower Account Factory for Terraform(AFT) 버전 1.25.0이 AWS European Sovereign Cloud에서 사용 가능해졌으며, 신규 계정 생성 시 VPC 자동 구성 및 controls-only OU 벤딩 기능이 추가되었습니다. 이를 통해 네트워킹이 미리 설정된 상태로 계정을 프로비저닝할 수 있어 운영 효율성이 향상됩니다.
+- **[Amazon EC2 G7 인스턴스, AWS GovCloud (US-West) 리전에서 출시](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-g7-govcloud-west/)** — NVIDIA RTX PRO 4500 Blackwell Server Edition GPU를 탑재한 Amazon EC2 G7 인스턴스가 AWS GovCloud (US-West) 리전에서 사용 가능해졌습니다. G7 인스턴스는 G6 대비 최대 4.6배의 AI 추론 성능과 2.1배의 그래픽 성능을 제공합니다.
+- **[Amazon EC2 G7 인스턴스, 추가 리전에서 출시](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-g7-additional-regions/)** — Amazon EC2 G7 인스턴스가 이스라엘(텔아비브), 아시아 태평양(서울, 도쿄), 캐나다(중부) 리전으로 확대 제공됩니다. G6 대비 최대 4.6배의 AI 추론 성능을 제공하여 언어 번역, 영상 분석, 음성 인식 등 다양한 워크로드에 활용할 수 있습니다.
+- **[Amazon VPC IPAM 정책, Network Load Balancer 지원 추가](https://aws.amazon.com/about-aws/whats-new/2026/12/vpc-ipam-policies-support-nlb/)** — Amazon VPC IP Address Manager(IPAM) 정책이 인터넷 연결 Network Load Balancer(NLB)에서 사용하는 공인 IPv4 주소를 제어할 수 있도록 지원 범위가 확대되었습니다. 이를 통해 네트워크 관리자는 여러 AWS 계정과 리전에 걸쳐 NLB의 IP 할당 전략을 중앙 집중식으로 정의하고 적용할 수 있습니다.
+- **[AWS Interconnect 라스트 마일, 파트너 디스커버리 서비스 출시](https://aws.amazon.com/about-aws/whats-new/2026/12/interconnect-last-mile-discovery/)** — AWS Interconnect 라스트 마일에 파트너 디스커버리 서비스가 추가되어, 사용자가 자신의 위치에서 AWS까지 연결 가능한 라스트 마일 공급자를 한 번에 검색하고 설치 시간, SLA, 지원 대역폭을 비교할 수 있게 되었습니다. 출시 시점에는 Megaport가 지원되며, 주소와 필요 대역폭, 목적지 AWS 리전을 입력하면 즉시 결과를 확인할 수 있습니다.
+
 ## 2026-12-18 · 전일 업데이트
 
 - **[Amazon CloudWatch, AWS Config 구성 항목 수집 지원](https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-aws-config-items/)** — Amazon CloudWatch가 AWS Config 구성 항목(CI) 수집을 지원하여, 리소스 구성 변경 이력을 CloudWatch의 운영 텔레메트리와 함께 분석할 수 있게 되었습니다. CloudWatch Omni, Logs Insights를 통한 변경 쿼리 및 보안 그룹 규칙 개방 등 특정 변경에 대한 알람 설정이 가능합니다.

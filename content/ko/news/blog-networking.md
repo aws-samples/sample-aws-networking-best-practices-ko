@@ -8,6 +8,10 @@ hide:
 
 <!-- NEWS:INSERT -->
 
+## 2026-12-19 · 주간 요약
+
+- **[Peco Foods, Amazon VPC SSE Connect과 Cisco로 AWS에 Zero Trust 확장](https://aws.amazon.com/blogs/networking-and-content-delivery/peco-foods-extends-zero-trust-to-aws-with-amazon-vpc-sse-connect-and-cisco/)** — 23개 이상의 SD-WAN 사이트를 운영하는 식품 생산업체 Peco Foods가 Amazon VPC SSE Connect와 Cisco Secure Access를 활용해 사용자, 지사, AWS 워크로드 전반에 단일 Zero Trust 정책을 적용하는 방법을 소개합니다. 이 사례는 기존 SD-WAN 환경을 유지하면서 AWS 워크로드까지 Zero Trust를 일관되게 확장할 수 있음을 보여줍니다.
+
 ## 2026-12-16 · 주간 요약
 
 - **[AWS Cloud WAN Dry Run 소개](https://aws.amazon.com/blogs/networking-and-content-delivery/introducing-aws-cloud-wan-dry-run/)** — AWS Cloud WAN Dry Run은 코어 네트워크 정책 변경 사항이 실제 적용되기 전에 라우팅에 미치는 영향을 미리 확인할 수 있는 기능입니다. AWS Transit Gateway 네트워크 연결 시 경로 누출 감지, 리전 간 트래픽 검사 위치 제어 등 두 가지 시나리오를 통해 활용 방법을 설명합니다.
