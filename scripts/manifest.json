@@ -20,7 +20,7 @@
     "content/connectivity/hybrid-multicloud.md": "11764e77b8d83c29c886324dd69fbd14dcc0e0a77b48f1b82b5926fc2a4725a8",
     "content/foundation/cidr.md": "c062585802ba75d243bbc92c8b0e535da040407931f2dbb34497fab8feb9d7e8",
     "content/foundation/index.md": "43711df92c7554b72b38e2c030d0f53ab4503115d9269f1416a8f24dd54814fa",
-    "content/foundation/dns.md": "8175467ab5c2efe6122b34970c121cfc0680cc43cd0d8b512176fe3780957273",
+    "content/foundation/dns.md": "4b82ae2e989f7918a1464b6a0aa7b2cdb1ad1608bafb8aafbf9fc2f31efd35dc",
     "content/foundation/organizations.md": "aefd79764df7032f5c54289be4488148cb8ad8a33a2cc2fbabfd812f5a86d26f",
     "content/foundation/regions-azs.md": "11a0d2dc7ca8e318cc513334ae137332ace506947bf507b8604701fd1b284aab",
     "content/foundation/ipam.md": "049c02d5796a128dd3e09f2246777bfdbf7649676414238b5c6c0c321e38f0fd",
@@ -39,7 +39,7 @@
     "content/security/perimeter-inbound.md": "e47241050f6c6448f43eac87dba443e190a52817588ded56c55a82987b8f96a3",
     "content/changelog.md": "ed76802b3d7b1c532e1953af00e6a6d2970a0d272260c4cf58640008432a1260",
     "content/observability/network-performance.md": "11f20349c901faa33949c3f2dd1c89d76654dccc4c21b3dc299ef5568aae1592",
-    "content/decision-framework.md": "e5f20ae5bfb4d2384a23632e447a12df55f7570af78659a8a97318abdcd5f8be"
+    "content/decision-framework.md": "c527e4cf38826c3143da5fe3b56c84646a8c310dd398d6e184360f6cf57e7b59"
   },
   "nav_labels": {
     "Introduction": "소개",
